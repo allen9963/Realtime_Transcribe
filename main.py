@@ -16,9 +16,9 @@ import wave
 # MODEL_PATH = "models/whisper-small-F16.gguf"
 # MODEL_PATH = "models/Qwen3-ASR-0.6B-Q8_0.gguf"
 # MODEL_PATH = "models/whisper-small-Q4_K_M.gguf"
-# MODEL_PATH = "models/Qwen3-ASR-0.6B-Q6_K.gguf"
+MODEL_PATH = "models/Qwen3-ASR-0.6B-Q6_K.gguf"
 # MODEL_PATH = "models/Qwen3-ASR-1.7B-Q4_K_M.gguf"
-MODEL_PATH = "models/Qwen3-ASR-0.6B-Q5_K_M.gguf"
+# MODEL_PATH = "models/Qwen3-ASR-0.6B-Q5_K_M.gguf"
 # MODEL_PATH = "models/Qwen3-ASR-0.6B-Q4_K_M.gguf"
 print("CUDA 是否可用：", transcribe_cpp.backend_available("cuda"))
 devices = transcribe_cpp.backends()
@@ -82,8 +82,8 @@ start = time.time()
 
 with transcribe_cpp.Model(
     MODEL_PATH,
-    backend="vulkan",
-    device=selected_device,
+    backend="cpu",#"vulkan",
+    # device=selected_device,
 ) as model:
     op = None
     print(model.capabilities)
@@ -94,12 +94,44 @@ with transcribe_cpp.Model(
         # print(text)
         # print(time.time() - start)
 
-        for i in range(0, len(audio), chunk):
-            start = time.time()
-            text = transcribe_audio(session, audio[0 : i+chunk], op)
+        # for i in range(0, len(audio), chunk):
+        #     start = time.time()
+        #     text = transcribe_audio(session, audio[0 : i+chunk], op)
+        #
+        #     print(f"[0~{len(audio[0 : i+chunk]) / 16000}]: {text}")
+        #     print(time.time() - start)
 
-            print(f"[0~{len(audio[0 : i+chunk]) / 16000}]: {text}")
-            print(time.time() - start)
+        with transcribe_cpp.Model(
+            "models/silero-vad-v6.2-F32.gguf", backend="cpu",
+        ) as vad:
+            # seg = audio[480800:1440000]
+            # # seg = audio[512800:1440000]
+            # print(seg.dtype, seg.shape, seg.flags["C_CONTIGUOUS"])
+            # print(seg.min(), seg.max(), np.abs(seg).mean(), np.isfinite(seg).all())
+            # text = transcribe_audio(session, seg, op)
+            # print(text)
+            # sf.write("seg2.wav", seg, 16000)  # 實際聽聽看，或丟給別的 ASR 跑
+            with vad.vad_session(n_threads=1) as v:
+                result = v.run(
+                    audio,
+                    threshold=0.5,
+                    min_speech_ms=250,
+                    min_silence_ms=100,
+                    speech_pad_ms=30,
+                    max_speech_ms=30000,
+                )
+                segments = []
+                print(result.segments)
+                final_result = ""
+                for segment in result.segments:
+                    start = segment.start_sample / 16000
+                    end = segment.end_sample / 16000
+                    speech_pcm = audio[segment.start_sample:segment.end_sample]
+                    print(f"語音 {start:.3f}～{end:.3f} 秒，{len(speech_pcm)} samples")
+                    text = transcribe_audio(session, speech_pcm, op)
+                    print(text)
+                    final_result += text
+                    print(final_result)
 
 # import transcribe_cpp as tc
 #

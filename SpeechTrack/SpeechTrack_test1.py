@@ -222,7 +222,7 @@ def asr_commands(name: str):
         None,
     )
     with ExitStack() as models, ExitStack() as recording:
-        print("Model_name: ", name)
+        # print("Model_name: ", name)
         asr_model = models.enter_context(transcribe_cpp.Model(
             MODEL_DIR / f"{name}.gguf", backend="vulkan", device=selected_device,
         ))
@@ -264,9 +264,9 @@ def asr_commands(name: str):
             audio = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
             result = vad.run(
                 audio,
-                threshold=0.7,
-                min_speech_ms=500,
-                min_silence_ms=500,
+                threshold=0.5,
+                min_speech_ms=250,
+                min_silence_ms=100,
                 speech_pad_ms=30,
                 max_speech_ms=30000,
             )
@@ -306,16 +306,16 @@ def translation_commands():
         language = LANGUAGE_RELATION[target]
         # prompt = f"Translate the following segment into {language}, without additional explanation：{text}"
         prompt = f"Translate the following text into {language}. Note that you should only output the translated result without any additional explanation:\n\n{text}"
-        print(prompt)
-        print("target: ", target)
-        print("LANGUAGE_RELATION: ", language)
+        # print(prompt)
+        # print("target: ", target)
+        # print("LANGUAGE_RELATION: ", language)
         result = model.create_chat_completion(
             messages=[{"role": "user", "content": prompt}],
             temperature=0.0,
         )
         translation = result["choices"][0]["message"]["content"]
-        print(result)
-        print(translation)
+        # print(result)
+        # print(translation)
         return translation.strip()
 
     try:
@@ -530,8 +530,8 @@ async def file_transcribe(payload: FileTranscribeRequest, request: Request):
     """檔案轉錄和即時錄音輪流使用 ASR 子程序中的辨識 session。"""
     state: ModelState = request.app.state.asr
     async with state.lock:
-        if state.recording:
-            raise HTTPException(status_code=409, detail="請先停止錄音再轉錄檔案。")
+        # if state.recording:
+        #     raise HTTPException(status_code=409, detail="請先停止錄音再轉錄檔案。")
         file_path = payload.file_path.strip()
         if not file_path:
             raise HTTPException(status_code=422, detail="請提供要翻譯的文字。")
@@ -591,6 +591,7 @@ async def receive_audio(websocket: WebSocket, recording: Recording) -> None:
         # print("message: ", message)
         frame = message.get("bytes")
         try:
+            # print("frame len: ", len(frame))
             if frame is not None:
                 if recording.stopping:
                     raise ValueError("錄音已停止接收音訊。")
@@ -650,6 +651,7 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
 
     while True:
         frame = await recording.frames.get()
+        print("frame len: ", len(frame))
         while frame is not None:
             probability = await run_in_threadpool(model.call, "score", frame)
             if probability is not None:

@@ -40,7 +40,7 @@
 # print(results[0].language)
 # print(results[0].text)
 # import llama_cpp
-from crispasr import Session
+from crispasr import Session, set_gpu_backend
 
 import numpy as np
 import soundfile as sf
@@ -71,8 +71,8 @@ def load_audio(audio_path: str) -> np.ndarray:
 
 # audio = load_audio("audio\\10s_test.wav")
 # audio = load_audio("audio\\20260408140049_20m_3.wav")
-# audio = load_audio("audio\\Batch3266636984.wav")
-audio = load_audio("audio\\Batch3266636984_clean.wav")
+audio = load_audio("audio\\Batch3266636984.wav")
+# audio = load_audio("audio\\Batch3266636984_clean.wav")
 
 start = time.time()
 # s = Session("./models/qwen3-asr-0.6b-q4_k.gguf")
@@ -81,25 +81,44 @@ s = Session(
     "./models/qwen3-asr-0.6b-q4_k.gguf",
     backend="qwen3",
     n_threads=4,
-    use_gpu=True,
+    use_gpu=False,
     flash_attn=True,
     n_gpu_layers=-1,
 )
 s.set_beam_size(1)
-print(f"backend: {s.backend}")
+# set_gpu_backend("vulkan")
+# print(f"backend: {s.backend}")
 chunk_ms = 1
-for i in range(0, len(audio), chunk_ms*16000):
-    speech_pcm = audio[0:i+chunk_ms*16000]
-
-    print("speech_pcm length: ", len(speech_pcm))
-    text = ""
-    start = time.time()
-    for seg in s.transcribe(speech_pcm, sample_rate=16000):
-        # print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
-        text += seg.text
-    print(text)
-    print(time.time() - start)
+# for i in range(0, len(audio), chunk_ms*16000):
+#     speech_pcm = audio[0:i+chunk_ms*16000]
+#
+#     print("speech_pcm length: ", len(speech_pcm))
+#     text = ""
+#     start = time.time()
+#     for seg in s.transcribe(speech_pcm, sample_rate=16000):
+#         # print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+#         text += seg.text
+#     print(text)
+#     print(time.time() - start)
     # segments.append({"start": round(start, 3), "end": round(end, 3), "text": text})
+# for seg in s.transcribe(audio, sample_rate=16000):
+#     print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+start_time = time.time()
+s.set_autochunk(enabled=True, chunk_seconds=30)
+chunked = s.transcribe(audio, sample_rate=16000)
+final_str = ""
+for seg in chunked:
+    print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+    final_str += seg.text
+print(time.time() - start_time)
+print(final_str)
+
+# start_time = time.time()
+# s.set_autochunk(enabled=False)
+# single_pass = s.transcribe(audio, sample_rate=16000)
+# for seg in single_pass:
+#     print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+# print(time.time() - start_time)
 #
 # text = transcribe_audio(session, audio, op)
 # text = ""
