@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 import httpx
 from pydantic import BaseModel
 import opencc
+import time
 # from model_worker import (
 #     run_model_process,
 #     asr_commands,
@@ -201,6 +202,7 @@ class ModelProcess:
 
 def resolve_model_file(filename: str, shared_model_dir: Path) -> Path:
     """從程式旁或工作區既有的模型目錄取得 CrispASR 相容權重。"""
+    print("shared_model_dir: ",shared_model_dir)
     for model_dir in (MODEL_DIR, shared_model_dir):
         model_path = model_dir / filename
         if model_path.is_file():
@@ -262,6 +264,8 @@ def open_streaming_vad(library: ctypes.CDLL, model_path: Path):
         first_frame = False
         if count_probabilities(handle) == 0:
             return None
+        # print(f"count_probabilities(handle): {count_probabilities(handle)}")
+        # print(f"get_probabilities(handle)[0]: {get_probabilities(handle)[0]}")
         return float(get_probabilities(handle)[0])
 
     try:
@@ -271,8 +275,8 @@ def open_streaming_vad(library: ctypes.CDLL, model_path: Path):
 
 
 @contextmanager
-def asr_commands(name: str):
-    """在 ASR 子程序載入 CrispASR，提供即時和音檔辨識指令。"""
+def asr_commands(name: str, file_only: bool = False):
+    """在子程序載入 CrispASR，提供即時或音檔辨識指令。"""
     import numpy as np
     import soundfile as sf
     from crispasr import Session, set_gpu_backend, vad_slices
@@ -308,9 +312,15 @@ def asr_commands(name: str):
     with ExitStack() as resources, ExitStack() as recording:
         set_log_callback(report_native_log, None)
         resources.callback(set_log_callback, log_callback_type(), None)
-        set_gpu_backend("vulkan", lib_path=library_path)
+        # 各子程序各自設定後端。音檔模式使用 CPU，GPU 層數設為 0。
+        set_gpu_backend("cpu" if file_only else "vulkan", lib_path=library_path)
         session = resources.enter_context(
-            Session(str(asr_path), lib_path=library_path, use_gpu=True)
+            Session(
+                str(asr_path),
+                lib_path=library_path,
+                use_gpu=not file_only,
+                n_gpu_layers=0 if file_only else None,
+            )
         )
         vad_score = None
 
@@ -354,7 +364,7 @@ def asr_commands(name: str):
                 raise ValueError("音訊必須先重新取樣為 16 kHz。")
             if audio.size == 0:
                 return []
-
+            start_time = time.time()
             samples = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
             spans = vad_slices(
                 samples,
@@ -380,14 +390,19 @@ def asr_commands(name: str):
                         "end": round(end_sample / SAMPLE_RATE, 3),
                         "text": transcribe_samples(samples[start_sample:end_sample]),
                     })
+            print("File Transcribe Cost Time: ", time.time() - start_time)
             return segments
+
+        # 音檔子程序只接收音檔辨識指令。
+        if file_only:
+            yield {"recognize_file": recognize_file}
+            return
 
         yield {
             "start": start,
             "stop": stop,
             "score": score,
             "recognize": recognize,
-            "recognize_file": recognize_file,
         }
 
 
@@ -433,6 +448,27 @@ class ModelState:
         self.model = model
         self.lock = asyncio.Lock()
         self.recording = False
+        # 首次收到音檔時才啟動子程序，音檔請求用自己的鎖排隊。
+        self.file_model: ModelProcess | None = None
+        self.file_model_name: str | None = None
+        self.file_lock = asyncio.Lock()
+
+    async def recognize_file(self, file_path: str) -> list[dict]:
+        """用目前選定的模型在 CPU 子程序辨識音檔。"""
+        async with self.file_lock:
+            name = self.name
+            model = self.file_model
+            # 模型名稱改變或子程序停止時，重新載入音檔模型。
+            if model is None or self.file_model_name != name or not model.is_alive():
+                if model is not None:
+                    await run_in_threadpool(model.close)
+                    self.file_model, self.file_model_name = None, None
+                model = await run_in_threadpool(
+                    ModelProcess, "SpeechTrack-File-ASR", asr_commands, name,
+                    True,  # file_only
+                )
+                self.file_model, self.file_model_name = model, name
+            return await run_in_threadpool(self.file_model.call, "recognize_file", file_path)
 
     async def select(self, name: str) -> None:
         """完成新模型載入後才更新設定並釋放舊模型。"""
@@ -494,7 +530,12 @@ async def lifespan(app: FastAPI):
             if translation_model is not None:
                 await run_in_threadpool(translation_model.close)
         finally:
-            await run_in_threadpool(state.model.close)
+            try:
+                # 服務結束時釋放已啟動的音檔子程序。
+                if state.file_model is not None:
+                    await run_in_threadpool(state.file_model.close)
+            finally:
+                await run_in_threadpool(state.model.close)
 
 
 @asynccontextmanager
@@ -569,7 +610,9 @@ async def translate_text(payload: TranslationRequest, request: Request) -> dict[
             #         ModelProcess, "SpeechTrack-MT", translation_commands
             #     )
             #     state.translation_model = model
+        start_time = time.time()
         translation = await run_in_threadpool(model.call, "translate", text, payload.target_lang)
+        print("File Translation Time: ", time.time() - start_time)
     except ModelWorkerError as error:
         logger.exception("翻譯子程序執行失敗")
         raise HTTPException(status_code=503, detail="翻譯失敗。") from error
@@ -634,14 +677,13 @@ async def file_transcribe(payload: FileTranscribeRequest, request: Request):
         raise HTTPException(status_code=422, detail="請提供音檔路徑。")
 
     state: ModelState = request.app.state.asr
-    async with state.lock:
-        try:
-            # 全檔 VAD 由 recognize_file 管理，這裡直接發送音檔辨識指令。
-            transcription = await run_in_threadpool(state.model.call, "recognize_file", file_path)
-        except ModelWorkerError as error:
-            logger.exception("檔案轉錄子程序執行失敗")
-            raise HTTPException(status_code=503, detail="音檔轉錄失敗。") from error
-        return {"type": "Result", "job_id": payload.job_id, "transcription": transcription}
+    try:
+        # 將音檔交給獨立的 CPU 子程序。
+        transcription = await state.recognize_file(file_path)
+    except ModelWorkerError as error:
+        logger.exception("檔案轉錄子程序執行失敗")
+        raise HTTPException(status_code=503, detail="音檔轉錄失敗。") from error
+    return {"type": "Result", "job_id": payload.job_id, "transcription": transcription}
 
 
 @dataclass

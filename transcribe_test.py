@@ -89,29 +89,30 @@ s.set_beam_size(1)
 # set_gpu_backend("vulkan")
 # print(f"backend: {s.backend}")
 chunk_ms = 1
-# for i in range(0, len(audio), chunk_ms*16000):
-#     speech_pcm = audio[0:i+chunk_ms*16000]
-#
-#     print("speech_pcm length: ", len(speech_pcm))
-#     text = ""
-#     start = time.time()
-#     for seg in s.transcribe(speech_pcm, sample_rate=16000):
-#         # print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
-#         text += seg.text
-#     print(text)
-#     print(time.time() - start)
+for i in range(0, len(audio), chunk_ms*16000):
+    speech_pcm = audio[0:i+chunk_ms*16000]
+
+    # print("speech_pcm length: ", len(speech_pcm))
+    print(f"Second {len(speech_pcm)/16000}")
+    text = ""
+    start = time.time()
+    for seg in s.transcribe(speech_pcm, sample_rate=16000):
+        # print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+        text += seg.text
+    print(text)
+    print(time.time() - start)
     # segments.append({"start": round(start, 3), "end": round(end, 3), "text": text})
 # for seg in s.transcribe(audio, sample_rate=16000):
 #     print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
-start_time = time.time()
-s.set_autochunk(enabled=True, chunk_seconds=30)
-chunked = s.transcribe(audio, sample_rate=16000)
-final_str = ""
-for seg in chunked:
-    print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
-    final_str += seg.text
-print(time.time() - start_time)
-print(final_str)
+# start_time = time.time()
+# s.set_autochunk(enabled=True, chunk_seconds=30)
+# chunked = s.transcribe(audio, sample_rate=16000)
+# final_str = ""
+# for seg in chunked:
+#     print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+#     final_str += seg.text
+# print(time.time() - start_time)
+# print(final_str)
 
 # start_time = time.time()
 # s.set_autochunk(enabled=False)
