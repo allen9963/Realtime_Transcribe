@@ -103,7 +103,7 @@ LANGUAGE_RELATION = {
 }
 TRANSLATION_TARGETS = tuple(LANGUAGE_RELATION.keys())
 logger = logging.getLogger("uvicorn.error")
-
+os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
 
 class ModelWorkerError(RuntimeError):
     """模型子程序載入、推論或通訊失敗。"""
@@ -287,8 +287,8 @@ def open_streaming_vad(library: ctypes.CDLL, model_path: Path):
 def asr_commands(name: str, file_only: bool = False):
     """在子程序載入 CrispASR，提供即時或音檔辨識指令。"""
     import numpy as np
-    import soundfile as sf
-    from crispasr import Session, set_gpu_backend, vad_slices
+    # import soundfile as sf
+    from crispasr import Session, set_gpu_backend, vad_slices, load_audio
     from crispasr._binding import _find_lib
 
     # 優先用程式旁的 models，開發環境可以直接使用已驗證的既有檔案。
@@ -369,38 +369,48 @@ def asr_commands(name: str, file_only: bool = False):
 
         def recognize_file(file_path: str) -> list[dict]:
             """用 CrispASR 做全檔 VAD，再逐段辨識並回傳原始時間戳。"""
-            audio, sample_rate = sf.read(file_path, dtype="float32", always_2d=True)
+            # audio, sample_rate = sf.read(file_path, dtype="float32", always_2d=True)
+            audio_load_obj = load_audio(file_path)
+            audio, sample_rate = audio_load_obj.samples, audio_load_obj.sample_rate
             if sample_rate != SAMPLE_RATE:
                 raise ValueError("音訊必須先重新取樣為 16 kHz。")
             if audio.size == 0:
                 return []
             start_time = time.time()
-            samples = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
-            spans = vad_slices(
-                samples,
-                str(vad_path),
-                sample_rate=SAMPLE_RATE,
-                threshold=0.5,
-                min_speech_ms=250,
-                min_silence_ms=100,
-                speech_pad_ms=30,
-                max_chunk_duration_s=30.0,
-                n_threads=1,
-                lib_path=library_path,
-            )
+            # samples = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
+            # spans = vad_slices(
+            #     samples,
+            #     str(vad_path),
+            #     sample_rate=SAMPLE_RATE,
+            #     threshold=0.5,
+            #     min_speech_ms=250,
+            #     min_silence_ms=100,
+            #     speech_pad_ms=30,
+            #     max_chunk_duration_s=30.0,
+            #     n_threads=1,
+            #     lib_path=library_path,
+            # )
 
+            # segments = []
+            # for span in spans:
+            #     # CrispASR VAD 使用秒數，轉回取樣位置後裁切原始音訊。
+            #     start_sample = max(0, round(span.start * SAMPLE_RATE))
+            #     end_sample = min(samples.size, round(span.end * SAMPLE_RATE))
+            #     if start_sample < end_sample:
+            #         segments.append({
+            #             "start": round(start_sample / SAMPLE_RATE, 3),
+            #             "end": round(end_sample / SAMPLE_RATE, 3),
+            #             "text": transcribe_samples(samples[start_sample:end_sample]),
+            #         })
             segments = []
-            for span in spans:
-                # CrispASR VAD 使用秒數，轉回取樣位置後裁切原始音訊。
-                start_sample = max(0, round(span.start * SAMPLE_RATE))
-                end_sample = min(samples.size, round(span.end * SAMPLE_RATE))
-                if start_sample < end_sample:
-                    segments.append({
-                        "start": round(start_sample / SAMPLE_RATE, 3),
-                        "end": round(end_sample / SAMPLE_RATE, 3),
-                        "text": transcribe_samples(samples[start_sample:end_sample]),
-                    })
-            print("File Transcribe Cost Time: ", time.time() - start_time)
+            segs = session.transcribe(audio, sample_rate=sample_rate)
+            for seg in segs:
+                segments.append({
+                    "start": seg.start,
+                    "end": seg.end,
+                    "text": seg.text,
+                })
+            # print("File Transcribe Cost Time: ", time.time() - start_time)
             logger.info("File Transcribe Cost Time: ", time.time() - start_time)
             return segments
 
@@ -420,12 +430,22 @@ def asr_commands(name: str, file_only: bool = False):
 @contextmanager
 def translation_commands():
     """在獨立的翻譯子程序中載入 Hy-MT2。"""
-    from llama_cpp import Llama
+    # from llama_cpp import Llama
 
+    from llama_cpp import Llama, LLAMA_SPLIT_MODE_NONE
+
+    # model = Llama(
+    #     model_path=str(MODEL_DIR / "Hy-MT2-1.8B-Q4_K_M.gguf"),
+    #     verbose=False,
+    #     enable_thinking=False,
+    # )
     model = Llama(
         model_path=str(MODEL_DIR / "Hy-MT2-1.8B-Q4_K_M.gguf"),
-        verbose=False,
-        enable_thinking=False,
+        n_gpu_layers=-1,  # -1 使用GPU, 0:CPU
+        split_mode=LLAMA_SPLIT_MODE_NONE,
+        main_gpu=0,
+        n_ctx=2048,
+        verbose=False
     )
 
     def translate(text: str, target: str) -> str:
@@ -887,6 +907,7 @@ async def close_with_error(websocket: WebSocket, message: str, code: int, **deta
     """在連線仍可用時回覆錯誤後關閉。"""
     with suppress(WebSocketDisconnect):
         # await websocket.send_json({"type": "error", "message": message, **details})
+        print(message, code)
         await websocket.close(code=code)
 
 
@@ -941,18 +962,18 @@ async def audio_transcribe(websocket: WebSocket):
         logger.info(f"STT WS closed")
 
 
-@app.get("/app.js", include_in_schema=False)
-def frontend_script():
-    """共用既有網頁，並提供 SpeechTrack 的錄音與連線邏輯。"""
-    return FileResponse(
-        FRONTEND_DIR / "speechtrack.js",
-        media_type="text/javascript",
-        headers={"Cache-Control": "no-store"},
-    )
-
-
-# API 與新版腳本先配對，其他前端資源由原有目錄提供。
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+# @app.get("/app.js", include_in_schema=False)
+# def frontend_script():
+#     """共用既有網頁，並提供 SpeechTrack 的錄音與連線邏輯。"""
+#     return FileResponse(
+#         FRONTEND_DIR / "speechtrack.js",
+#         media_type="text/javascript",
+#         headers={"Cache-Control": "no-store"},
+#     )
+#
+#
+# # API 與新版腳本先配對，其他前端資源由原有目錄提供。
+# app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
 
 
 if __name__ == "__main__":
