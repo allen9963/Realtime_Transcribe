@@ -22,6 +22,7 @@ from pydantic import BaseModel
 import opencc
 import time
 import numpy as np
+from langdetect import detect
 # from model_worker import (
 #     run_model_process,
 #     asr_commands,
@@ -51,8 +52,8 @@ SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
 
-# PROJECT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = Path(sys.executable).parent
+PROJECT_DIR = Path(__file__).resolve().parent
+# PROJECT_DIR = Path(sys.executable).parent
 # print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
@@ -772,6 +773,7 @@ async def receive_audio(websocket: WebSocket, recording: Recording) -> None:
                     raise ValueError(f"每包 PCM 必須是 {FRAME_BYTES} bytes。")
                 if recording.frames.qsize() >= MAX_AUDIO_FRAMES:
                     raise asyncio.QueueFull
+                # print("recording.frames length: ", recording.frames.qsize())
                 recording.frames.put_nowait(frame)
                 continue
 
@@ -841,7 +843,7 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
                     silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
             pcm.extend(frame)
             if recording.frames.empty() or silence_chunk >= SILENCE_CHUNK:  # 後端先處理完這一包，下一包還沒進佇列。 12345 True False
-                # print(f"12345 {recording.frames.empty()} {silence_chunk >= SILENCE_CHUNK}")
+                # print(f"12345 {recording.frames.empty()} {silence_chunk >= SILENCE_CHUNK} {silence_chunk}")
                 break
             frame = recording.frames.get_nowait()
         # print(f"=========================")
@@ -860,9 +862,14 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
                 return
 
             revision += 1
+            # print(f"Transcribe Text: {converter.convert(last_text)}")
+            if last_text != "" and detect(last_text)=="zh-cn":
+                output_text = converter.convert(last_text)
+            else:
+                output_text = last_text
             await websocket.send_json({
                 "type": "transcript",
-                "text": converter.convert(last_text),
+                "text": output_text,
                 "final": final,
                 "segment_id": segment_id,
                 "revision": revision,
