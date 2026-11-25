@@ -21,6 +21,7 @@ import httpx
 from pydantic import BaseModel
 import opencc
 import time
+import numpy as np
 # from model_worker import (
 #     run_model_process,
 #     asr_commands,
@@ -29,6 +30,13 @@ import time
 # print("run_model_process:", run_model_process.__module__)
 # print("asr_commands:", asr_commands.__module__)
 # print("translation_commands:", translation_commands.__module__)
+
+import dotenv
+
+ENV_PATH = Path(__file__).resolve().parent / ".env"
+dotenv.load_dotenv(dotenv_path=ENV_PATH)
+
+
 
 converter = opencc.OpenCC('s2t.json')
 
@@ -43,9 +51,9 @@ SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
 
-PROJECT_DIR = Path(__file__).resolve().parent
-# PROJECT_DIR = Path(sys.executable).parent
-print(type(PROJECT_DIR))
+# PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(sys.executable).parent
+# print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 # 使用已驗證可由 CrispASR 開啟的 Qwen3-ASR 與 Silero 權重。
@@ -202,7 +210,8 @@ class ModelProcess:
 
 def resolve_model_file(filename: str, shared_model_dir: Path) -> Path:
     """從程式旁或工作區既有的模型目錄取得 CrispASR 相容權重。"""
-    print("shared_model_dir: ",shared_model_dir)
+    # print("shared_model_dir: ",shared_model_dir)
+    logger.info("shared_model_dir: ",shared_model_dir)
     for model_dir in (MODEL_DIR, shared_model_dir):
         model_path = model_dir / filename
         if model_path.is_file():
@@ -285,7 +294,8 @@ def asr_commands(name: str, file_only: bool = False):
     # 優先用程式旁的 models，開發環境可以直接使用已驗證的既有檔案。
     asr_path = resolve_model_file(f"{name}.gguf", PROJECT_DIR.parent / "models")
     vad_path = resolve_model_file(
-        VAD_MODEL_NAME, PROJECT_DIR.parent.parent / "mct-server-whisper" / "models"
+        # VAD_MODEL_NAME, PROJECT_DIR.parent.parent / "mct-server-whisper" / "models"
+        VAD_MODEL_NAME, PROJECT_DIR.parent / "models"
     )
 
     # 即時 VAD 使用與 Session、vad_slices() 相同的原生程式庫。
@@ -391,6 +401,7 @@ def asr_commands(name: str, file_only: bool = False):
                         "text": transcribe_samples(samples[start_sample:end_sample]),
                     })
             print("File Transcribe Cost Time: ", time.time() - start_time)
+            logger.info("File Transcribe Cost Time: ", time.time() - start_time)
             return segments
 
         # 音檔子程序只接收音檔辨識指令。
@@ -612,7 +623,7 @@ async def translate_text(payload: TranslationRequest, request: Request) -> dict[
             #     state.translation_model = model
         start_time = time.time()
         translation = await run_in_threadpool(model.call, "translate", text, payload.target_lang)
-        print("File Translation Time: ", time.time() - start_time)
+        # print("File Translation Time: ", time.time() - start_time)
     except ModelWorkerError as error:
         logger.exception("翻譯子程序執行失敗")
         raise HTTPException(status_code=503, detail="翻譯失敗。") from error
@@ -791,17 +802,29 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
     segment_id = 1
     revision = 0
 
+    def rms_db(audio_bytes):
+        audio_int16 = np.frombuffer(audio_bytes, dtype=np.int16)
+        audio_float32 = audio_int16.astype(np.float32)
+        rms = np.sqrt(np.mean(audio_float32 ** 2))
+        return 20 * np.log10(rms / 32768 + 1e-9)
+
     while True:
         frame = await recording.frames.get()
         while frame is not None:
-            probability = await run_in_threadpool(model.call, "score", frame)
-            if probability is not None:
-                silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
+            frame_db = rms_db(frame)
+            # print(frame_db)
+            if frame_db < -32:
+                silence_chunk += 1
+            else:
+                probability = await run_in_threadpool(model.call, "score", frame)
+                if probability is not None:
+                    silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
             pcm.extend(frame)
-            if recording.frames.empty() or silence_chunk >= SILENCE_CHUNK:
+            if recording.frames.empty() or silence_chunk >= SILENCE_CHUNK:  # 後端先處理完這一包，下一包還沒進佇列。 12345 True False
+                # print(f"12345 {recording.frames.empty()} {silence_chunk >= SILENCE_CHUNK}")
                 break
             frame = recording.frames.get_nowait()
-
+        # print(f"=========================")
         if recording.disconnected:
             return
         stopping = frame is None

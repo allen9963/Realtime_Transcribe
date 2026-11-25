@@ -183,8 +183,8 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 
 $projectPath = $PSScriptRoot
-$appName = 'SpeechTrack_test'
-$entryScript = Join-Path $projectPath 'SpeechTrack_test1.py'
+$appName = 'SpeechTrack_test_CrispASR'
+$entryScript = Join-Path $projectPath 'SpeechTrack_test_CrispASR.py'
 $resourceFolders = @('models', 'frontend')
 $pythonExe = Join-Path $projectPath 'SpeechTrack_Local.venv\Scripts\python.exe'
 
@@ -219,7 +219,29 @@ $buildId = [guid]::NewGuid().ToString('N').Substring(0, 12)
 $stagePath = [IO.Path]::GetFullPath((Join-Path $distPath ".pyi_$buildId"))
 $stageDist = Join-Path $stagePath 'out'
 $stagedApp = Join-Path $stageDist $appName
+$envFile = Join-Path $projectPath '.env'
 
+if (-not (Test-Path -LiteralPath $envFile -PathType Leaf)) {
+    throw ".env file not found: $envFile"
+}
+
+# $pyiArgs = @(
+#     '-D',
+#     '-n', $appName,
+#     '--clean',
+#     '--noconfirm',
+#     '--distpath', $stageDist,
+#     '--workpath', (Join-Path $stagePath 'work'),
+#     '--specpath', $stagePath,
+#     '--collect-all', 'opencc',
+#     '--hidden-import=opencc.clib.opencc_clib',
+#     '--collect-all', 'transcribe_cpp_native',
+#     '--copy-metadata', 'transcribe-cpp-native',
+#     '--copy-metadata', 'transcribe-cpp',
+#     '--hidden-import=model_worker',
+#     '--noupx'
+#     '--add-data ".env;."'
+# )
 $pyiArgs = @(
     '-D',
     '-n', $appName,
@@ -228,13 +250,23 @@ $pyiArgs = @(
     '--distpath', $stageDist,
     '--workpath', (Join-Path $stagePath 'work'),
     '--specpath', $stagePath,
+
+    # OpenCC
     '--collect-all', 'opencc',
     '--hidden-import=opencc.clib.opencc_clib',
-    '--collect-all', 'transcribe_cpp_native',
-    '--copy-metadata', 'transcribe-cpp-native',
-    '--copy-metadata', 'transcribe-cpp',
+
+    # CrispASR（取代 transcribe.cpp）
+    '--collect-all', 'crispasr',
+    '--copy-metadata', 'crispasr',
+
+    # Multiprocessing Worker
     '--hidden-import=model_worker',
-    '--noupx'
+
+    # 其他設定
+    '--noupx',
+
+    # .env
+    '--add-data', "$envFile;."
 )
 foreach ($dll in Get-ChildItem -LiteralPath $llamaLib -File -Filter '*.dll') {
     $pyiArgs += @('--add-binary', "$($dll.FullName);llama_cpp/lib")
