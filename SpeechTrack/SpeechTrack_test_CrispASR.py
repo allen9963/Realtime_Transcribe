@@ -35,6 +35,7 @@ from langdetect import detect
 import dotenv
 
 ENV_PATH = Path(__file__).resolve().parent / ".env"
+print(ENV_PATH)
 dotenv.load_dotenv(dotenv_path=ENV_PATH)
 
 
@@ -52,8 +53,8 @@ SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
 
-PROJECT_DIR = Path(__file__).resolve().parent
-# PROJECT_DIR = Path(sys.executable).parent
+# PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(sys.executable).parent
 # print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
@@ -171,7 +172,7 @@ class ModelProcess:
 
     def _receive(self):
         """等待單一回覆，讓呼叫端能處理模型推論逾時。"""
-        if not self._connection.poll(120):
+        if not self._connection.poll(None):
             raise TimeoutError("等待模型子程序回覆逾時")
         success, result = self._connection.recv()
         if not success:
@@ -288,7 +289,7 @@ def open_streaming_vad(library: ctypes.CDLL, model_path: Path):
 def asr_commands(name: str, file_only: bool = False):
     """在子程序載入 CrispASR，提供即時或音檔辨識指令。"""
     import numpy as np
-    # import soundfile as sf
+    import soundfile as sf
     from crispasr import Session, set_gpu_backend, vad_slices, load_audio
     from crispasr._binding import _find_lib
 
@@ -370,49 +371,50 @@ def asr_commands(name: str, file_only: bool = False):
 
         def recognize_file(file_path: str) -> list[dict]:
             """用 CrispASR 做全檔 VAD，再逐段辨識並回傳原始時間戳。"""
-            # audio, sample_rate = sf.read(file_path, dtype="float32", always_2d=True)
-            audio_load_obj = load_audio(file_path)
-            audio, sample_rate = audio_load_obj.samples, audio_load_obj.sample_rate
-            if sample_rate != SAMPLE_RATE:
-                raise ValueError("音訊必須先重新取樣為 16 kHz。")
-            if audio.size == 0:
-                return []
             start_time = time.time()
-            # samples = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
-            # spans = vad_slices(
-            #     samples,
-            #     str(vad_path),
-            #     sample_rate=SAMPLE_RATE,
-            #     threshold=0.5,
-            #     min_speech_ms=250,
-            #     min_silence_ms=100,
-            #     speech_pad_ms=30,
-            #     max_chunk_duration_s=30.0,
-            #     n_threads=1,
-            #     lib_path=library_path,
-            # )
+            audio, sample_rate = sf.read(file_path, dtype="float32", always_2d=True)
+            samples = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
+            spans = vad_slices(
+                samples,
+                str(vad_path),
+                sample_rate=SAMPLE_RATE,
+                threshold=0.5,
+                min_speech_ms=250,
+                min_silence_ms=100,
+                speech_pad_ms=30,
+                max_chunk_duration_s=30.0,
+                n_threads=1,
+                lib_path=library_path,
+            )
 
-            # segments = []
-            # for span in spans:
-            #     # CrispASR VAD 使用秒數，轉回取樣位置後裁切原始音訊。
-            #     start_sample = max(0, round(span.start * SAMPLE_RATE))
-            #     end_sample = min(samples.size, round(span.end * SAMPLE_RATE))
-            #     if start_sample < end_sample:
-            #         segments.append({
-            #             "start": round(start_sample / SAMPLE_RATE, 3),
-            #             "end": round(end_sample / SAMPLE_RATE, 3),
-            #             "text": transcribe_samples(samples[start_sample:end_sample]),
-            #         })
             segments = []
-            segs = session.transcribe(audio, sample_rate=sample_rate)
-            for seg in segs:
-                segments.append({
-                    "start": seg.start,
-                    "end": seg.end,
-                    "text": seg.text,
-                })
-            # print("File Transcribe Cost Time: ", time.time() - start_time)
-            logger.info("File Transcribe Cost Time: ", time.time() - start_time)
+            for span in spans:
+                # CrispASR VAD 使用秒數，轉回取樣位置後裁切原始音訊。
+                start_sample = max(0, round(span.start * SAMPLE_RATE))
+                end_sample = min(samples.size, round(span.end * SAMPLE_RATE))
+                if start_sample < end_sample:
+                    segments.append({
+                        "start": round(start_sample / SAMPLE_RATE, 3),
+                        "end": round(end_sample / SAMPLE_RATE, 3),
+                        "text": transcribe_samples(samples[start_sample:end_sample]),
+                    })
+            # audio_load_obj = load_audio(file_path)
+            # audio, sample_rate = audio_load_obj.samples, audio_load_obj.sample_rate
+            # if sample_rate != SAMPLE_RATE:
+            #     raise ValueError("音訊必須先重新取樣為 16 kHz。")
+            # if audio.size == 0:
+            #     return []
+            # start_time = time.time()
+            # segments = []
+            # segs = session.transcribe(audio, sample_rate=sample_rate)
+            # for seg in segs:
+            #     segments.append({
+            #         "start": seg.start,
+            #         "end": seg.end,
+            #         "text": seg.text,
+            #     })
+            print("File Transcribe Cost Time: ", time.time() - start_time)
+            # logger.info("File Transcribe Cost Time: ", time.time() - start_time)
             return segments
 
         # 音檔子程序只接收音檔辨識指令。
@@ -833,14 +835,14 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
     while True:
         frame = await recording.frames.get()
         while frame is not None:
-            frame_db = rms_db(frame)
-            # print(frame_db)
-            if frame_db < -32:
-                silence_chunk += 1
-            else:
-                probability = await run_in_threadpool(model.call, "score", frame)
-                if probability is not None:
-                    silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
+            # frame_db = rms_db(frame)
+            # # print(frame_db)
+            # if frame_db < -32:
+            #     silence_chunk += 1
+            # else:
+            probability = await run_in_threadpool(model.call, "score", frame)
+            if probability is not None:
+                silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
             pcm.extend(frame)
             if recording.frames.empty() or silence_chunk >= SILENCE_CHUNK:  # 後端先處理完這一包，下一包還沒進佇列。 12345 True False
                 # print(f"12345 {recording.frames.empty()} {silence_chunk >= SILENCE_CHUNK} {silence_chunk}")
