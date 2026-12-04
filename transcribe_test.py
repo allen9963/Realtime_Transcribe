@@ -100,7 +100,7 @@ for i in range(0, len(audio), chunk_ms*16000):
     text = ""
     start = time.time()
     for seg in s.transcribe(speech_pcm, sample_rate=16000):
-        # print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
+        print(f"[{seg.start:.1f}s - {seg.end:.1f}s] {seg.text}")
         text += seg.text
     print(text)
     print(time.time() - start)
