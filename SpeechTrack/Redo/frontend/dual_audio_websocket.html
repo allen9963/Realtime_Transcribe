@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雙路音訊錄製</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+      color: #162d32;
+      background: #f0f4f2;
+      font-synthesis: none;
+      --border: #d8e4df;
+      --muted: #4d6568;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; opacity: .65; }
+    :focus-visible { outline: 3px solid #1d947e; outline-offset: 3px; }
+    h1, h2, h3, p { margin: 0; }
+
+    .shell { max-width: 1056px; padding: 38px 26px 48px; margin: auto; }
+    .page-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 25px; }
+    .mark {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 13px;
+      background: #153b37;
+    }
+    .mark i { display: block; width: 3px; border-radius: 5px; background: #79dfbf; }
+    .mark i:nth-child(1), .mark i:nth-child(5) { height: 8px; }
+    .mark i:nth-child(2), .mark i:nth-child(4) { height: 15px; }
+    .mark i:nth-child(3) { height: 23px; }
+    h1 { font-size: clamp(23px, 4vw, 31px); letter-spacing: -.035em; }
+    h2 { font-size: 19px; }
+    h3 { font-size: 16px; }
+
+    .recorder {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 24px;
+      border-radius: 17px;
+      background: #153331;
+      color: #f4fbf7;
+    }
+    .recorder h2 { font-size: 20px; }
+    .recorder p { margin-top: 7px; color: #bedbd2; font-size: 14px; line-height: 1.55; }
+    #session-status[data-error="true"] { color: #ffd0c8; }
+    .record-actions { display: flex; align-items: center; gap: 16px; }
+    #elapsed { min-width: 5ch; color: #e1f4ed; font: 21px var(--mono); text-align: right; }
+    #record {
+      min-width: 132px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 14px;
+      background: #a9ecd3;
+      color: #133a32;
+      font-weight: 700;
+    }
+    #record:hover:not(:disabled) { background: #c3f6e4; }
+    #record::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    #record[data-mode="recording"] { background: #ffe0dc; color: #812e33; }
+    #record[data-mode="recording"]::before { border-radius: 2px; }
+    #record[data-mode="recording"]:hover { background: #fff0ec; }
+
+    .section { margin-top: 24px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .format { color: var(--muted); font: 12px/1.5 var(--mono); text-align: right; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { min-width: 0; border: 1px solid var(--border); border-radius: 13px; background: #fff; }
+    .connection { padding: 17px 18px 15px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      color: #4d6568;
+      background: #edf3f0;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .badge[data-state="open"] { background: #e1f5eb; color: #166044; }
+    .badge[data-state="pending"] { background: #fff1d3; color: #7c4d0d; }
+    .badge[data-state="error"] { background: #ffebe6; color: #8d3330; }
+    .url-label { display: block; margin-top: 13px; font-size: 13px; color: var(--muted); }
+    .url {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin: 5px 0 9px;
+      padding: 10px 11px;
+      border-radius: 7px;
+      border: 1px solid #cddbd5;
+      background: #f7faf8;
+      color: inherit;
+      font: 13px var(--mono);
+    }
+    .url::placeholder { color: #526967; }
+    .count { color: var(--muted); font-size: 12px; }
+    .count output { font: 13px var(--mono); }
+    .settings { display: grid; gap: 8px; margin-top: 13px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .settings label { display: flex; align-items: baseline; gap: 7px; color: #294844; }
+    .settings input { accent-color: #166a55; }
+    .settings code { font: 12px var(--mono); }
+
+    .reply-card .card-head { padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    .reply-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .reply-body { height: 220px; overflow: auto; overscroll-behavior: contain; }
+    .empty { padding: 17px 16px; color: var(--muted); font-size: 13px; }
+    .messages { margin: 0; padding: 0; list-style: none; }
+    .messages li { padding: 11px 16px; border-bottom: 1px solid #e4ebe7; }
+    .messages time { color: #35635a; font: 11px var(--mono); }
+    .messages pre { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 var(--mono); }
+
+    @media (max-width: 640px) {
+      .shell { padding: 26px 14px 35px; }
+      .recorder { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+      .record-actions { justify-content: space-between; }
+      .columns { grid-template-columns: 1fr; gap: 10px; }
+      .section-heading { flex-wrap: wrap; }
+      .format { text-align: left; }
+      .reply-body { height: 165px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-heading">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <h1>雙路音訊錄製</h1>
+    </header>
+
+    <form id="recorder-form">
+      <section class="recorder" aria-labelledby="recorder-title">
+        <div>
+          <h2 id="recorder-title">錄音控制</h2>
+          <p id="session-status" role="status">填入兩個 WebSocket URL，即可開始錄音。</p>
+        </div>
+        <div class="record-actions">
+          <span id="elapsed" aria-label="錄音時長">00:00</span>
+          <button id="record" type="submit"><span id="record-label">開始錄音</span></button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="connections-title">
+        <div class="section-heading">
+          <h2 id="connections-title">音訊來源</h2>
+          <p class="format">16 kHz · Mono PCM16 LE · 32 ms / 1,024 bytes</p>
+        </div>
+        <div class="columns">
+          <article class="card connection">
+            <div class="card-head">
+              <h3>喇叭 / 系統音訊</h3>
+              <span id="speaker-status" class="badge">未連線</span>
+            </div>
+            <label class="url-label" for="speaker-url">喇叭 WebSocket URL</label>
+            <input class="url" id="speaker-url" type="url" autocomplete="off" spellcheck="false" placeholder="ws://127.0.0.1:8000/v1/audio_transcribe" required>
+            <p class="count">已送出 <output id="speaker-packets">0</output> 包</p>
+          </article>
+          <article class="card connection">
+            <div class="card-head">
+              <h3>麥克風</h3>
+              <span id="mic-status" class="badge">未連線</span>
+            </div>
+            <label class="url-label" for="mic-url">麥克風 WebSocket URL</label>
+            <input class="url" id="mic-url" type="url" autocomplete="off" spellcheck="false" placeholder="ws://127.0.0.1:8000/v1/audio_transcribe" required>
+            <p class="count">已送出 <output id="mic-packets">0</output> 包</p>
+          </article>
+        </div>
+        <div class="settings">
+          <p>擷取喇叭時，在分享視窗勾選「分享系統音訊」或「分享分頁音訊」。</p>
+          <label><input type="checkbox" id="send-stop"> 停止時送出 <code>{"type":"stop"}</code> 並等待後端回覆</label>
+        </div>
+      </section>
+    </form>
+
+    <section class="section" aria-labelledby="replies-title">
+      <div class="section-heading"><h2 id="replies-title">WebSocket 回覆</h2></div>
+      <div class="columns">
+        <article class="card reply-card">
+          <div class="card-head">
+            <h3 id="speaker-replies-title">喇叭回覆</h3>
+            <span id="speaker-replies-count" class="reply-count">0 則</span>
+          </div>
+          <div id="speaker-replies" class="reply-body" role="region" tabindex="0" aria-labelledby="speaker-replies-title">
+            <p id="speaker-empty" class="empty">尚未收到回覆</p>
+            <ul id="speaker-messages" class="messages"></ul>
+          </div>
+        </article>
+        <article class="card reply-card">
+          <div class="card-head">
+            <h3 id="mic-replies-title">麥克風回覆</h3>
+            <span id="mic-replies-count" class="reply-count">0 則</span>
+          </div>
+          <div id="mic-replies" class="reply-body" role="region" tabindex="0" aria-labelledby="mic-replies-title">
+            <p id="mic-empty" class="empty">尚未收到回覆</p>
+            <ul id="mic-messages" class="messages"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 將 AudioWorklet 內嵌，讓這份 HTML 單檔即可載入。 -->
+  <script id="pcm-worklet" type="text/plain">
+    class PcmRecorder extends AudioWorkletProcessor {
+      constructor({processorOptions}) {
+        super();
+        this.frameSamples = processorOptions.frameSamples;
+        this.active = true;
+        this.resetFrame();
+        this.port.onmessage = ({data}) => {
+          if (data !== "stop" || !this.active) return;
+          this.active = false;
+          // 新建的 ArrayBuffer 已補零，尾包仍維持固定長度。
+          if (this.offset) this.sendFrame();
+          this.port.postMessage("stopped");
+        };
+      }
+
+      resetFrame() {
+        this.frame = new DataView(new ArrayBuffer(this.frameSamples * 2));
+        this.offset = 0;
+      }
+
+      sendFrame() {
+        const buffer = this.frame.buffer;
+        this.port.postMessage(buffer, [buffer]);
+        this.resetFrame();
+      }
+
+      process(inputs) {
+        if (!this.active) return false;
+        // 輸入已由 AudioWorkletNode 混合成單聲道。輸出保持靜音。
+        for (const sample of inputs[0][0] ?? []) {
+          const clipped = Math.max(-1, Math.min(1, sample));
+          const pcm = Math.round(clipped * (clipped < 0 ? 32768 : 32767));
+          this.frame.setInt16(this.offset * 2, pcm, true);
+          this.offset++;
+          if (this.offset === this.frameSamples) this.sendFrame();
+        }
+        return true;
+      }
+    }
+
+    registerProcessor("pcm-recorder", PcmRecorder);
+  </script>
+
+  <script>
+    const SAMPLE_RATE = 16000;
+    const FRAME_MS = 32;
+    const FRAME_SAMPLES = SAMPLE_RATE * FRAME_MS / 1000;
+    const MAX_BUFFERED_BYTES = SAMPLE_RATE * 2 * 2; // 最多約兩秒 PCM。
+    const CONNECT_TIMEOUT_MS = 10000;
+    const FINAL_REPLY_TIMEOUT_MS = 30000;
+    const MAX_VISIBLE_REPLIES = 100;
+
+    const byId = id => document.getElementById(id);
+    const form = byId("recorder-form");
+    const recordButton = byId("record");
+    const recordLabel = byId("record-label");
+    const sessionStatus = byId("session-status");
+    const elapsed = byId("elapsed");
+    const sendStop = byId("send-stop");
+    const sources = [
+      {id: "speaker", name: "喇叭"},
+      {id: "mic", name: "麥克風"},
+    ];
+    let currentSession = null;
+
+    function showSession(mode, message, isError = false) {
+      recordButton.dataset.mode = mode;
+      recordButton.disabled = mode === "stopping";
+      recordLabel.textContent = {
+        idle: "開始錄音", starting: "取消錄音", recording: "停止錄音", stopping: "正在結束",
+      }[mode];
+      for (const source of sources) byId(`${source.id}-url`).disabled = mode !== "idle";
+      sendStop.disabled = mode !== "idle";
+      sessionStatus.textContent = message;
+      sessionStatus.dataset.error = isError;
+    }
+
+    function showChannel(channel, state, message) {
+      const badge = byId(`${channel.id}-status`);
+      badge.dataset.state = state;
+      badge.textContent = message;
+    }
+
+    function readSocketUrl(source) {
+      const input = byId(`${source.id}-url`);
+      let url;
+      try {
+        url = new URL(input.value.trim());
+        if (!["ws:", "wss:"].includes(url.protocol) || url.hash) throw new Error();
+      } catch {
+        input.setCustomValidity("請輸入完整的 ws:// 或 wss:// 網址，且不要包含 # 片段。");
+        input.reportValidity();
+        input.setCustomValidity("");
+        throw new Error(`${source.name} WebSocket URL 格式錯誤。`);
+      }
+      return url.href;
+    }
+
+    function refreshCounters(session) {
+      const end = session.captureEndedAt ?? performance.now();
+      const seconds = session.startedAt ? Math.floor((end - session.startedAt) / 1000) : 0;
+      elapsed.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      for (const channel of session.channels) {
+        byId(`${channel.id}-packets`).textContent = channel.packets.toLocaleString("zh-TW");
+      }
+    }
+
+    function resetReplies(channel) {
+      byId(`${channel.id}-messages`).replaceChildren();
+      byId(`${channel.id}-empty`).hidden = false;
+      byId(`${channel.id}-replies-count`).textContent = "0 則";
+    }
+
+    function addReply(channel, data) {
+      const panel = byId(`${channel.id}-replies`);
+      const list = byId(`${channel.id}-messages`);
+      const atBottom = panel.scrollHeight - panel.scrollTop - panel.clientHeight < 24;
+      const frame = document.createElement("li");
+      const time = document.createElement("time");
+      const body = document.createElement("pre");
+      const now = new Date();
+      time.dateTime = now.toISOString();
+      time.textContent = now.toLocaleTimeString("zh-TW", {hour12: false});
+
+      const text = typeof data === "string" ? data : new TextDecoder().decode(data);
+      let message;
+      try { message = JSON.parse(text); } catch { /* 純文字回覆。 */ }
+      body.textContent = message === undefined ? text : JSON.stringify(message, null, 2);
+      frame.append(time, body);
+      list.append(frame);
+      if (list.childElementCount > MAX_VISIBLE_REPLIES) list.firstElementChild.remove();
+      byId(`${channel.id}-empty`).hidden = true;
+      byId(`${channel.id}-replies-count`).textContent = `${++channel.replies} 則`;
+      if (atBottom) panel.scrollTop = panel.scrollHeight;
+      return message;
+    }
+
+    function openSocket(session, channel) {
+      showChannel(channel, "pending", "連線中");
+      return new Promise((resolve, reject) => {
+        const socket = new WebSocket(channel.url);
+        socket.binaryType = "arraybuffer";
+        channel.socket = socket;
+        const connectTimer = setTimeout(() => {
+          const message = `${channel.name} WebSocket 連線逾時。`;
+          if (currentSession === session) showChannel(channel, "error", "連線逾時");
+          fail(message);
+        }, CONNECT_TIMEOUT_MS);
+        const fail = message => {
+          clearTimeout(connectTimer);
+          reject(new Error(message));
+          if (currentSession === session && session.phase !== "stopping") endSession(session, message, true);
+        };
+        socket.addEventListener("open", () => {
+          clearTimeout(connectTimer);
+          if (currentSession !== session) return;
+          showChannel(channel, "open", "已連線");
+          resolve();
+        });
+        socket.addEventListener("message", ({data}) => {
+          if (currentSession !== session) return;
+          const message = addReply(channel, data);
+          if (session.phase === "stopping" && message?.type === "stopped") channel.finishReply?.();
+        });
+        socket.addEventListener("error", () => {
+          if (currentSession !== session) return;
+          showChannel(channel, "error", "連線失敗");
+          fail(`${channel.name} WebSocket 無法連線或傳送資料。`);
+        });
+        socket.addEventListener("close", ({code, reason}) => {
+          clearTimeout(connectTimer);
+          if (currentSession !== session) {
+            reject(new Error(`${channel.name} WebSocket 已結束。`));
+            return;
+          }
+          if (session.phase === "stopping") {
+            showChannel(channel, code === 1000 ? "idle" : "error", `已關閉 (${code})`);
+            channel.finishReply?.(code !== 1000);
+            return;
+          }
+          showChannel(channel, "error", `已關閉 (${code})`);
+          fail(`${channel.name} WebSocket 已關閉 (${code})${reason ? `，${reason}` : ""}。`);
+        });
+      });
+    }
+
+    async function acquireStream(session, channel, streamPromise) {
+      const stream = await streamPromise;
+      if (currentSession !== session) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      channel.stream = stream;
+      if (!stream.getAudioTracks().some(track => track.readyState === "live")) {
+        throw new Error(channel.id === "speaker"
+          ? "這次分享沒有音訊。請重新選擇來源，並勾選分享音訊。"
+          : "找不到可錄製的麥克風音軌。");
+      }
+      for (const track of stream.getTracks()) {
+        track.addEventListener("ended", () => {
+          if (currentSession !== session) return;
+          if (session.phase === "recording") stopRecording(session, `${channel.name}已停止擷取。`);
+          if (session.phase === "starting") endSession(session, `${channel.name}已停止擷取。`, true);
+        });
+      }
+    }
+
+    async function captureSources(session) {
+      const [speaker, mic] = session.channels;
+      try {
+        // 必須由錄音按鈕的使用者操作觸發，不能等 WebSocket open 後才呼叫。
+        await acquireStream(session, speaker, navigator.mediaDevices.getDisplayMedia({
+          video: true, audio: true, systemAudio: "include", selfBrowserSurface: "exclude",
+        }));
+      } catch (error) {
+        if (error.name === "NotAllowedError") throw new Error("喇叭擷取未獲授權或已取消分享。");
+        throw error;
+      }
+      if (currentSession !== session) return;
+      showSession("starting", "已選擇喇叭來源。請允許網頁使用麥克風。");
+      try {
+        await acquireStream(session, mic, navigator.mediaDevices.getUserMedia({audio: true}));
+      } catch (error) {
+        if (error.name === "NotAllowedError") throw new Error("麥克風權限未獲授權。");
+        throw error;
+      }
+    }
+
+    function prepareWorklet(context) {
+      const source = encodeURIComponent(byId("pcm-worklet").textContent);
+      return context.audioWorklet.addModule(`data:text/javascript;charset=utf-8,${source}`);
+    }
+
+    function connectAudio(session, channel) {
+      const audioTrack = channel.stream.getAudioTracks().find(track => track.readyState === "live");
+      if (!audioTrack) throw new Error(`${channel.name}音軌已結束。`);
+      const source = session.context.createMediaStreamSource(new MediaStream([audioTrack]));
+      channel.source = source;
+      const node = new AudioWorkletNode(session.context, "pcm-recorder", {
+        channelCount: 1,
+        channelCountMode: "explicit",
+        processorOptions: {frameSamples: FRAME_SAMPLES},
+      });
+      channel.node = node;
+      node.port.onmessage = ({data}) => {
+        if (currentSession !== session) return;
+        if (data === "stopped") {
+          channel.finishFrame?.(true);
+          return;
+        }
+        if (channel.socket.readyState !== WebSocket.OPEN) return;
+        if (channel.socket.bufferedAmount + data.byteLength > MAX_BUFFERED_BYTES) {
+          endSession(session, `${channel.name}連線送出延遲過長，已停止錄音。`, true);
+          return;
+        }
+        try {
+          channel.socket.send(data);
+          channel.packets++;
+        } catch {
+          endSession(session, `${channel.name}音訊封包傳送失敗。`, true);
+        }
+      };
+      node.onprocessorerror = () => {
+        if (currentSession === session) endSession(session, `${channel.name}音訊處理失敗。`, true);
+      };
+      source.connect(node);
+      node.connect(session.context.destination);
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices?.getDisplayMedia || !navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) {
+        showSession("idle", "請使用桌面版 Chrome 或 Edge，以 localhost 或 HTTPS 開啟。", true);
+        return;
+      }
+      let channels;
+      try {
+        channels = sources.map(source => ({...source, url: readSocketUrl(source), packets: 0, replies: 0}));
+      } catch (error) {
+        showSession("idle", error.message, true);
+        return;
+      }
+
+      const session = {channels, phase: "starting", sendStop: sendStop.checked};
+      currentSession = session;
+      showSession("starting", "正在連線，請選擇並分享喇叭音訊。");
+      refreshCounters(session);
+      channels.forEach(resetReplies);
+
+      try {
+        session.context = new AudioContext({sampleRate: SAMPLE_RATE, latencyHint: "interactive"});
+        if (session.context.sampleRate !== SAMPLE_RATE) throw new Error("瀏覽器無法使用 16 kHz 的 AudioContext。");
+
+        // 同一次點擊啟動兩條 WebSocket，等兩個來源與兩條連線就緒才傳 PCM。
+        const socketsReady = channels.map(channel => openSocket(session, channel));
+        await Promise.all([
+          captureSources(session),
+          session.context.resume(),
+          prepareWorklet(session.context),
+          ...socketsReady,
+        ]);
+        if (currentSession !== session) return;
+        for (const channel of channels) {
+          if (channel.socket.readyState !== WebSocket.OPEN) throw new Error(`${channel.name} WebSocket 在錄音開始前已關閉。`);
+          connectAudio(session, channel);
+        }
+        session.phase = "recording";
+        session.startedAt = performance.now();
+        session.counterTimer = setInterval(() => refreshCounters(session), 250);
+        showSession("recording", "兩路音訊傳送中。");
+      } catch (error) {
+        if (currentSession === session) endSession(session, error.message, true);
+      }
+    }
+
+    function flushFrame(channel) {
+      return new Promise(resolve => {
+        const timeout = setTimeout(() => finish(false), 750);
+        function finish(flushed) {
+          clearTimeout(timeout);
+          channel.finishFrame = null;
+          resolve(flushed);
+        }
+        channel.finishFrame = finish;
+        channel.node.port.postMessage("stop");
+      });
+    }
+
+    function requestFinalReply(channel) {
+      const socket = channel.socket;
+      if (socket.readyState !== WebSocket.OPEN) return Promise.resolve(true);
+      return new Promise(resolve => {
+        const timeout = setTimeout(() => finish(true), FINAL_REPLY_TIMEOUT_MS);
+        function finish(incomplete = false) {
+          clearTimeout(timeout);
+          channel.finishReply = null;
+          resolve(incomplete);
+        }
+        channel.finishReply = finish;
+        try {
+          socket.send(JSON.stringify({type: "stop"}));
+        } catch {
+          finish(true);
+        }
+      });
+    }
+
+    function releaseAudio(session) {
+      for (const channel of session.channels) {
+        channel.stream?.getTracks().forEach(track => track.stop());
+        channel.finishFrame?.(false);
+        channel.source?.disconnect();
+        channel.node?.disconnect();
+        channel.node?.port.close();
+        channel.stream = channel.source = channel.node = null;
+      }
+      session.context?.close().catch(() => {});
+      session.context = null;
+    }
+
+    async function stopRecording(session, reason = "") {
+      session.phase = "stopping";
+      session.captureEndedAt = performance.now();
+      clearInterval(session.counterTimer);
+      refreshCounters(session);
+      showSession("stopping", "正在送出最後一包音訊。");
+      const frameResults = await Promise.all(session.channels.map(flushFrame));
+      if (currentSession !== session) return;
+      refreshCounters(session);
+      releaseAudio(session);
+      const frameWarning = frameResults.includes(false) ? "有音訊尾包未能確認送出。" : "";
+
+      let replyWarning = "";
+      if (session.sendStop) {
+        showSession("stopping", "錄音已停止，正在等待 WebSocket 最終回覆。");
+        const results = await Promise.all(session.channels.map(requestFinalReply));
+        if (results.includes(true)) replyWarning = "有連線中斷，或後端未在 30 秒內確認結束。";
+      }
+      if (currentSession === session) {
+        endSession(session, `${reason}錄音已結束。${frameWarning}${replyWarning}`, Boolean(frameWarning || replyWarning));
+      }
+    }
+
+    function endSession(session, message, isError = false) {
+      currentSession = null;
+      clearInterval(session.counterTimer);
+      refreshCounters(session);
+      releaseAudio(session);
+      for (const channel of session.channels) {
+        channel.finishReply?.(true);
+        if (channel.socket?.readyState < WebSocket.CLOSING) channel.socket.close(1000);
+        if (byId(`${channel.id}-status`).dataset.state !== "error") showChannel(channel, "idle", "已關閉");
+      }
+      showSession("idle", message, isError);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!currentSession) startRecording();
+      else if (currentSession.phase === "recording") stopRecording(currentSession);
+      else if (currentSession.phase === "starting") endSession(currentSession, "已取消錄音。");
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (currentSession) endSession(currentSession, "錄音已結束。");
+    });
+  </script>
+</body>
+</html>

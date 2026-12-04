@@ -53,8 +53,8 @@ SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
 
-# PROJECT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = Path(sys.executable).parent
+PROJECT_DIR = Path(__file__).resolve().parent
+# PROJECT_DIR = Path(sys.executable).parent
 # print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
@@ -313,6 +313,7 @@ def asr_commands(name: str, file_only: bool = False):
 
     @log_callback_type
     def report_native_log(level, message, _):
+        print(f"LOG LEVEL: {level}")
         if level in (3, 4) and message:
             severity = logging.ERROR if level == 4 else logging.WARNING
             logger.log(severity, "%s", message.decode("utf-8", errors="replace").rstrip())

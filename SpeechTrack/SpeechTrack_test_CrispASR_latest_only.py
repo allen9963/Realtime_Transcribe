@@ -51,7 +51,7 @@ SAMPLE_RATE = 16_000
 FRAME_SAMPLES = SAMPLE_RATE * 32 // 1000
 FRAME_BYTES = FRAME_SAMPLES * 2
 UPDATE_BYTES = FRAME_BYTES * 32
-SEGMENT_BYTES = FRAME_BYTES * 320
+SEGMENT_BYTES = FRAME_BYTES * 256#320
 SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
@@ -67,6 +67,7 @@ MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 # 使用已驗證可由 CrispASR 開啟的 Qwen3-ASR 與 Silero 權重。
 DEFAULT_ASR_MODEL = "qwen3-asr-0.6b-q4_k"
+# DEFAULT_ASR_MODEL = "rumble-2-flash-q4_k"
 MODEL_NAMES = (DEFAULT_ASR_MODEL,)
 VAD_MODEL_NAME = "ggml-silero-v5.1.2.bin"
 # 翻譯選單的語言代碼對應到 Hy-MT2 提示詞中的語言名稱。
@@ -282,7 +283,8 @@ class ASRScheduler:
             partial = jobs.latest_partial
             if partial is not None and partial.segment_id == task.segment_id:
                 jobs.latest_partial = None
-            jobs.final_queue.append(task)
+            if len(task.pcm) > SILENCE_BYTES:
+                jobs.final_queue.append(task)
         else:
             # 每一路只保留自己最新的 Partial，不覆蓋其他 Client。
             jobs.latest_partial = task
@@ -461,6 +463,22 @@ def open_streaming_vad(library: ctypes.CDLL, model_path: Path):
     finally:
         free_vad(handle)
 
+GGML_LOG_LEVEL_INFO = 2
+WhisperLogCallback = ctypes.CFUNCTYPE(
+    None, ctypes.c_int, ctypes.c_char_p, ctypes.c_void_p
+)
+
+
+# Keep the callback alive for as long as the native library can call it.
+@WhisperLogCallback
+def filter_whisper_log(level, message, _user_data):
+    if not message:
+        return
+    if level == GGML_LOG_LEVEL_INFO and message.startswith(
+        b"whisper_vad_detect_speech_impl:"
+    ):
+        return
+    sys.stderr.write(message.decode("utf-8", errors="replace"))
 
 class VADService:
     """獨立 CPU Thread 管理各路 VAD；不走 ASR Pipe。"""
@@ -477,8 +495,15 @@ class VADService:
     def _start(self, stream_id: str):
         from crispasr._binding import _find_lib
 
+        # if self.library is None:
+        #     self.library = ctypes.CDLL(_find_lib())
         if self.library is None:
-            self.library = ctypes.CDLL(_find_lib())
+            library = ctypes.CDLL(_find_lib())
+            set_log = library.whisper_log_set
+            set_log.argtypes = [WhisperLogCallback, ctypes.c_void_p]
+            set_log.restype = None
+            set_log(filter_whisper_log, None)
+            self.library = library
         vad_path = resolve_model_file(VAD_MODEL_NAME, PROJECT_DIR.parent / "models")
         if stream_id in self.contexts:
             raise RuntimeError("VAD Context 已存在")
@@ -520,6 +545,20 @@ class VADService:
         finally:
             await run_in_threadpool(self.executor.shutdown, wait=True)
 
+@contextmanager
+def suppress_c_stderr():
+    """在作業系統 fd=2 層級暫時靜音 C/C++ 的 stderr 輸出。"""
+    sys.stderr.flush()
+    stderr_fd = 2
+    saved_fd = os.dup(stderr_fd)
+    devnull_fd = os.open(os.devnull, os.O_WRONLY)
+    try:
+        os.dup2(devnull_fd, stderr_fd)
+        yield
+    finally:
+        os.dup2(saved_fd, stderr_fd)
+        os.close(devnull_fd)
+        os.close(saved_fd)
 
 @contextmanager
 def asr_commands(name: str, file_only: bool = False):
@@ -549,6 +588,7 @@ def asr_commands(name: str, file_only: bool = False):
 
     @log_callback_type
     def report_native_log(level, message, _):
+        # print(f"LOG LEVEL: {level}")
         if level in (3, 4) and message:
             severity = logging.ERROR if level == 4 else logging.WARNING
             logger.log(severity, "%s", message.decode("utf-8", errors="replace").rstrip())
@@ -991,7 +1031,7 @@ async def receive_message(websocket: WebSocket) -> dict:
 
 
 async def receive_audio(websocket: WebSocket, recording: Recording) -> None:
-    """收取ㄝ  PCM；收到 JSON stop 後保留連線等待 Final。"""
+    """收取 PCM；收到 JSON stop 後保留連線等待 Final。"""
     while True:
         message = await receive_message(websocket)
         frame = message.get("bytes")
@@ -1097,7 +1137,7 @@ async def send_results(websocket: WebSocket, result_queue: asyncio.Queue) -> Non
                 logger.warning("語言偵測失敗", exc_info=True)
 
         target = state.translate_target_language
-        print(f"Output Text: {output_text}")
+        print(f"websocket.id:{id(websocket)}    Output Text: {output_text}")
         await websocket.send_json({
             "type": "transcript",
             "text": output_text,

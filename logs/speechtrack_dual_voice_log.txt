@@ -1,0 +1,1712 @@
+
+
+-----Original Message-----
+From: jib.lin <jib.lin@mct.com.tw> 
+Sent: Thursday, December 3, 2026 9:52 AM
+To: allen326 <allen326@mct.com.tw>
+Subject: log
+
+C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\_internal\.env
+INFO:     Started server process [27124]
+INFO:     Waiting for application startup.
+C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\_internal\.env
+crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0
+C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\_internal\.env
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64925 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 54305292-3cb1-4034-a30b-04b10d4b772b
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Intel(R) Arc(TM) Pro Graphics (Intel Corporation) | uma: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     ASR stream=54305292 segment=1 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532119549456    Output Text:
+INFO:     127.0.0.1:64926 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: a2fbad9f-98e8-4e81-8739-60a91c88e230
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     127.0.0.1:64927 - "POST /v1/set_translate_target_language HTTP/1.1" 200 OK
+INFO:     ASR stream=54305292 segment=2 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532119549456    Output Text:
+INFO:     ASR stream=a2fbad9f segment=1 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=54305292 segment=3 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532119549456    Output Text:
+INFO:     ASR stream=a2fbad9f segment=2 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=54305292 segment=4 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532119549456    Output Text:
+INFO:     ASR stream=a2fbad9f segment=3 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=54305292 segment=5 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532119549456    Output Text:
+INFO:     ASR stream=a2fbad9f segment=4 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=5 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 54305292-3cb1-4034-a30b-04b10d4b772b
+INFO:     ASR stream=54305292 segment=6 revision=1 final=False wait=0.000s cost=9.000s
+INFO:     ASR stream=a2fbad9f segment=6 revision=1 final=True wait=8.812s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=7 revision=1 final=True wait=8.297s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=8 revision=1 final=True wait=7.797s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     127.0.0.1:64928 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 9cc683fc-0118-4125-aedd-8ed357cb7d88
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     ASR stream=a2fbad9f segment=9 revision=7 final=False wait=0.672s cost=2.813s
+websocket.id:1532120532240    Output Text: 的人讀在我們大學，現在可能不能不能這樣了吧？對，不能，就是雖然我們不說這個這個，講究說遇到這種情況或者。
+INFO:     ASR stream=a2fbad9f segment=9 revision=10 final=True wait=0.391s cost=3.078s
+INFO:     ASR stream=9cc683fc segment=1 revision=1 final=True wait=4.859s cost=0.000s
+websocket.id:1532120551184    Output Text:
+INFO:     ASR stream=a2fbad9f segment=10 revision=3 final=False wait=0.406s cost=0.922s
+INFO:     ASR stream=9cc683fc segment=2 revision=1 final=True wait=5.281s cost=0.000s
+websocket.id:1532120551184    Output Text:
+INFO:     ASR stream=a2fbad9f segment=10 revision=4 final=False wait=0.313s cost=1.219s
+INFO:     ASR stream=9cc683fc segment=3 revision=1 final=True wait=6.000s cost=0.000s
+websocket.id:1532120551184    Output Text:
+INFO:     ASR stream=a2fbad9f segment=10 revision=5 final=False wait=0.469s cost=1.515s
+INFO:     ASR stream=9cc683fc segment=4 revision=4 final=True wait=4.062s cost=0.844s
+websocket.id:1532120551184    Output Text: 哎，爲什麼？真是沒有？現在纔有啊。
+INFO:     ASR stream=a2fbad9f segment=10 revision=7 final=False wait=0.828s cost=1.734s
+INFO:     ASR stream=9cc683fc segment=5 revision=1 final=True wait=6.125s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=10 revision=9 final=False wait=0.468s cost=2.391s
+INFO:     ASR stream=9cc683fc segment=6 revision=1 final=True wait=8.016s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=10 revision=10 final=True wait=1.828s cost=2.656s
+INFO:     ASR stream=9cc683fc segment=7 revision=1 final=True wait=10.109s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=11 revision=4 final=False wait=0.406s cost=0.985s
+INFO:     ASR stream=9cc683fc segment=8 revision=1 final=True wait=10.579s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=11 revision=5 final=False wait=0.360s cost=1.437s
+INFO:     ASR stream=9cc683fc segment=9 revision=1 final=True wait=11.547s cost=0.000s
+websocket.id:1532120532240    Output Text: 的人讀在我們大學，現在可能不能不能這樣了吧？對，不能，就是雖然我們不說這個這個，講究說遇到這種情況，或者是初中啊、小學啊，就類似於這樣的孩子，得去什麼特殊學校。
+INFO:     ASR stream=a2fbad9f segment=11 revision=7 final=True wait=0.172s cost=1.609s
+INFO:     ASR stream=9cc683fc segment=10 revision=1 final=True wait=12.609s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=12 revision=1 final=False wait=0.781s cost=0.516s
+INFO:     ASR stream=9cc683fc segment=11 revision=1 final=True wait=12.641s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=12 revision=2 final=False wait=0.266s cost=0.719s
+INFO:     ASR stream=9cc683fc segment=12 revision=1 final=True wait=12.813s cost=0.000s
+INFO:     ASR stream=9cc683fc segment=13 revision=1 final=True wait=12.328s cost=0.000s
+INFO:     ASR stream=9cc683fc segment=14 revision=1 final=True wait=11.797s cost=0.000s
+INFO:     ASR stream=9cc683fc segment=15 revision=1 final=True wait=11.281s cost=0.000s
+INFO:     ASR stream=9cc683fc segment=16 revision=1 final=True wait=10.781s cost=0.000s
+INFO:     ASR stream=9cc683fc segment=17 revision=1 final=True wait=10.266s cost=0.000s
+INFO:     ASR stream=9cc683fc segment=18 revision=3 final=True wait=7.860s cost=0.500s
+INFO:     ASR stream=a2fbad9f segment=12 revision=3 final=False wait=0.469s cost=0.922s
+INFO:     ASR stream=9cc683fc segment=19 revision=1 final=True wait=8.719s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=12 revision=4 final=False wait=0.344s cost=1.265s
+INFO:     ASR stream=9cc683fc segment=20 revision=2 final=True wait=8.172s cost=0.782s
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text:
+websocket.id:1532120551184    Output Text: 哎，爲什麼這現在這麼慢？
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 9cc683fc-0118-4125-aedd-8ed357cb7d88
+websocket.id:1532120532240    Output Text: 這個事兒是比較殘酷的哈。呃，每個家長都希望自己的孩子能。
+INFO:     127.0.0.1:64949 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 6a811262-fd20-4a3b-ab03-dd2adf8c06b8
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     ASR stream=a2fbad9f segment=12 revision=6 final=False wait=0.344s cost=3.109s
+websocket.id:1532120532240    Output Text: 這個事兒是比較殘酷的哈。呃，每個家長都希望自己的孩子能上正正堂堂的學習。
+INFO:     ASR stream=a2fbad9f segment=12 revision=9 final=False wait=0.391s cost=2.687s
+INFO:     ASR stream=6a811262 segment=1 revision=1 final=True wait=2.328s cost=0.000s
+websocket.id:1532410570192    Output Text:
+INFO:     ASR stream=a2fbad9f segment=12 revision=10 final=True wait=2.062s cost=3.219s
+INFO:     ASR stream=6a811262 segment=2 revision=1 final=True wait=5.031s cost=0.000s
+websocket.id:1532410570192    Output Text:
+INFO:     ASR stream=a2fbad9f segment=13 revision=5 final=False wait=0.203s cost=1.547s
+INFO:     ASR stream=6a811262 segment=3 revision=1 final=True wait=6.031s cost=0.000s
+websocket.id:1532410570192    Output Text:
+INFO:     ASR stream=a2fbad9f segment=13 revision=6 final=False wait=0.703s cost=1.562s
+INFO:     ASR stream=6a811262 segment=4 revision=1 final=True wait=7.078s cost=0.000s
+websocket.id:1532410570192    Output Text:
+INFO:     ASR stream=a2fbad9f segment=13 revision=8 final=False wait=0.203s cost=2.219s
+INFO:     ASR stream=6a811262 segment=5 revision=1 final=True wait=8.797s cost=0.000s
+websocket.id:1532410570192    Output Text:
+websocket.id:1532120532240    Output Text: 這個事兒是比較殘酷的哈。呃，每個家長都希望自己的孩子能上正正長長的學校嘛。對，可以對吧？
+websocket.id:1532120532240    Output Text: 這個事兒是比較殘酷的哈。呃，每個家長都希望自己的孩子能上正正長長的學校嘛。對，可以對吧？但是如果遇到這種情況的話，躲過。
+INFO:     ASR stream=a2fbad9f segment=13 revision=9 final=True wait=2.125s cost=3.515s
+INFO:     ASR stream=6a811262 segment=6 revision=2 final=True wait=10.703s cost=0.781s
+websocket.id:1532410570192    Output Text: 還不知道在偷跑什麼。
+websocket.id:1532120532240    Output Text: 這個事兒是比較殘酷的哈。呃，每個家長都希望自己的孩子能上正正長長的學校嘛。對，可以對吧？但是如果遇到這種情況的話，躲過了這些的話，沒有去到特殊學校，那。
+INFO:     ASR stream=a2fbad9f segment=14 revision=6 final=False wait=0.312s cost=3.266s
+INFO:     ASR stream=6a811262 segment=7 revision=1 final=True wait=14.203s cost=0.000s
+websocket.id:1532410570192    Output Text:
+websocket.id:1532120532240    Output Text: 這個事兒是比較殘酷的哈。呃，每個家長都希望自己的孩子能上正正長長的學校嘛，對，可以，對吧？但是如果遇到這種情況的話，躲過了這些的話，沒有去遇到特殊學校，那班裏面的人偶爾就會。
+websocket.id:1532120532240    Output Text: 能看到這樣的同學在，對，而且當時我們學校不止。
+INFO:     ASR stream=a2fbad9f segment=14 revision=9 final=False wait=0.485s cost=4.343s
+INFO:     ASR stream=6a811262 segment=8 revision=1 final=True wait=18.046s cost=0.000s
+websocket.id:1532410570192    Output Text:
+websocket.id:1532120532240    Output Text: 能看到這樣的同學在，對，而且當時我們學校不止一個，因爲印象。
+INFO:     ASR stream=a2fbad9f segment=14 revision=10 final=True wait=3.781s cost=2.891s
+INFO:     ASR stream=6a811262 segment=9 revision=1 final=True wait=20.437s cost=0.000s
+websocket.id:1532410570192    Output Text:
+INFO:     ASR stream=a2fbad9f segment=15 revision=6 final=False wait=0.516s cost=1.422s
+websocket.id:1532120532240    Output Text: 能看到這樣的同學在，對，而且當時我們學校不止一個，因爲印象特別深，我們班有一個。
+INFO:     ASR stream=6a811262 segment=10 revision=6 final=True wait=16.328s cost=1.844s
+websocket.id:1532410570192    Output Text: 因爲這邊是GPU的嘛。因爲我回給你的，我回給你的時候是回給你的。
+websocket.id:1532120532240    Output Text: 有我們大一屆的，還有。
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 6a811262-fd20-4a3b-ab03-dd2adf8c06b8
+websocket.id:1532120532240    Output Text: 因爲我們大一屆的還有一個，因爲那陣兒。
+INFO:     ASR stream=a2fbad9f segment=15 revision=9 final=False wait=0.719s cost=3.953s
+INFO:     127.0.0.1:53971 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 601a60b2-3043-424d-91fe-db9502dbe28a
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+websocket.id:1532120532240    Output Text: 因爲我們大一屆的還有一個，因爲那陣兒我常年跑我們那個。
+INFO:     ASR stream=a2fbad9f segment=15 revision=10 final=True wait=3.672s cost=2.515s
+INFO:     ASR stream=a2fbad9f segment=16 revision=2 final=True wait=4.609s cost=0.563s
+INFO:     ASR stream=601a60b2 segment=1 revision=2 final=False wait=0.922s cost=0.578s
+websocket.id:1532408698320    Output Text: 他好像沒辦法同，很同。
+INFO:     ASR stream=a2fbad9f segment=17 revision=5 final=False wait=0.609s cost=1.141s
+INFO:     ASR stream=601a60b2 segment=1 revision=4 final=False wait=0.610s cost=1.218s
+websocket.id:1532120532240    Output Text: 有我們大一屆的，還有一個。因爲那陣兒，我常年跑我們那個什麼監控室啊，電教室。
+websocket.id:1532408698320    Output Text: 他好像沒辦法同，很同時，就是他好像要先處理哪。
+websocket.id:1532120532240    Output Text: 有我們大一屆的，還有一個。因爲那陣兒，我常年跑我們那個什麼監控室啊、電教室啊，都跑這種，就是，哎，會發現。
+INFO:     ASR stream=a2fbad9f segment=17 revision=7 final=False wait=0.890s cost=2.735s
+INFO:     ASR stream=601a60b2 segment=1 revision=6 final=True wait=2.860s cost=2.031s
+websocket.id:1532408698320    Output Text: 假設他好像沒辦法同，很同時，就是他好像要先處理哪一個，處理完。因爲我會輪流。
+websocket.id:1532120532240    Output Text: 有我們大一屆的，還有一個。因爲那陣兒，我常年跑我們那個什麼監控室啊、電教室啊，都跑這種。就是，哎，會發現這這個班那個攝像頭沒對着老師。一般那個攝像頭，比如裝在後面就。
+INFO:     ASR stream=a2fbad9f segment=17 revision=10 final=True wait=2.594s cost=4.500s
+INFO:     ASR stream=601a60b2 segment=2 revision=3 final=True wait=7.203s cost=1.000s
+websocket.id:1532408698320    Output Text: 哦，你是輪輪流處理嗎？對。
+websocket.id:1532120532240    Output Text: 有我們大一屆的，還有一個。因爲那陣兒，我常年跑我們那個什麼監控室啊、電教室啊，都跑這種。就是，哎，會發現這這個班那個攝像頭沒對着老師。一般那個攝像頭，比如裝在後邊的，肯定是對着前面。他就。
+C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\_internal\.env
+INFO:     ASR stream=a2fbad9f segment=18 revision=7 final=False wait=0.953s cost=3.547s
+INFO:     ASR stream=601a60b2 segment=3 revision=1 final=True wait=11.250s cost=0.000s
+websocket.id:1532408698320    Output Text:
+websocket.id:1532120532240    Output Text: 永遠對着那個同學。後來我就問老師：“我說這能說嗎？”他說：“就他有點兒那什麼。”就老師也不。
+websocket.id:1532120532240    Output Text: 永遠對着那個同學。後來我就問老師：“我說這能說嗎？”他說：“就他有點兒那什麼。”就老師也不敢跟學生說太明。
+INFO:     ASR stream=a2fbad9f segment=18 revision=10 final=True wait=1.406s cost=4.875s
+INFO:     ASR stream=601a60b2 segment=4 revision=1 final=True wait=15.625s cost=0.000s
+websocket.id:1532408698320    Output Text:
+websocket.id:1532120532240    Output Text: 永遠對着那個同學。後來我就問老師：“我說這能說嗎？”他說：“就他有點那什麼。”老師也不敢跟學生說太明瞭，他有點那什麼，所以我們就觀察一下。
+INFO:     ASR stream=a2fbad9f segment=19 revision=6 final=False wait=0.125s cost=2.812s
+INFO:     ASR stream=601a60b2 segment=5 revision=1 final=True wait=17.875s cost=0.000s
+websocket.id:1532408698320    Output Text:
+websocket.id:1532120532240    Output Text: 永遠對着那個同學。後來我就問老師：“我說這能說嗎？”他說：“就他有點那什麼。”老師也不敢跟學生說太明瞭，他有點那什麼。所以我們就觀察一下。
+websocket.id:1532120532240    Output Text: 就是後來就知道，這個這個孩子就，呃，我們班那好歹就說他還能把題做完吧，就別管這個分數怎麼樣，他好歹就是。
+INFO:     ASR stream=a2fbad9f segment=19 revision=8 final=False wait=0.937s cost=4.157s
+websocket.id:1532120532240    Output Text: 就是後來就知道，這個這個孩子就，呃，我們班那好歹就說他還能把題做完吧，就別管這個分數怎麼樣，他好歹就是，還有點正常的舉止，他就是每那個同學就是每天來了就往那兒一坐。
+websocket.id:1532120532240    Output Text: 就是後來就知道，這個這個孩子就，呃，我們班那好歹就說他還能把題做完吧，就別管這個分數怎麼樣，他好歹就是，還有點正常的舉止，他就是每那個同學就是每天來了就往那兒一坐，就呆呆的。
+INFO:     ASR stream=601a60b2 segment=6 revision=10 final=True wait=11.797s cost=4.703s
+websocket.id:1532408698320    Output Text: 目前說，我是上面先處理，在下面的，就是去別的，因爲他那個教材可能我們班都沒有，他要去別的班借，然後我們老師呃，找過其他的，問問你們班有沒有有人樂意幫他。
+websocket.id:1532120532240    Output Text: 看着黑板，你要說也能自理，上個廁所呀，喫個飯也都OK，喝個水，他也不會說自殘。但是就在班裏，他。
+INFO:     ASR stream=a2fbad9f segment=19 revision=10 final=True wait=8.516s cost=4.547s
+File Transcribe Cost Time:  25.38034152984619
+INFO:     127.0.0.1:53981 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+INFO:     ASR stream=601a60b2 segment=7 revision=5 final=True wait=16.219s cost=2.437s
+websocket.id:1532408698320    Output Text: 嗯，人也不知道是幫誰啊，反正就把這本書給他。他說：“那說正好我要過去，然後正好我就給。”
+websocket.id:1532120532240    Output Text: 看着黑板，你要說也能自理，上個廁所呀，喫個飯也都OK，喝個水，他也不會說自殘。但是就在班裏，他沒有一個學生，咱講可能該去看個書啊，也。
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 601a60b2-3043-424d-91fe-db9502dbe28a
+INFO:     127.0.0.1:59453 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 33060aeb-e493-437f-99a4-3efa2cba0eae
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     ASR stream=a2fbad9f segment=20 revision=10 final=True wait=5.250s cost=3.797s
+websocket.id:1532120532240    Output Text: 看着黑板，你要說也能自理，上個廁所呀，喫個飯也都 OK，喝個水，他也不會說自殘。但是就在班裏，他沒有一個學生，咱講可能該去看個書啊，也也不打開書，就把書往哪裏放。
+INFO:     ASR stream=a2fbad9f segment=21 revision=8 final=False wait=0.812s cost=3.359s
+websocket.id:1532120532240    Output Text: 然後放學就拎着書包就走。
+INFO:     ASR stream=33060aeb segment=1 revision=5 final=False wait=0.796s cost=1.579s
+websocket.id:1532408734352    Output Text: 這樣，他就是自己就不受控制，就要有些身體的這個。呃，一個太大身的人。
+websocket.id:1532120532240    Output Text: 就屬於那種，嗯，因爲我們之前班裏邊有一個，就破被破孩妄想症，啊，然後。
+websocket.id:1532120532240    Output Text: 就屬於那種，嗯，因爲我們之前班裏邊有一個，就破被破孩妄想症，啊，然後因爲他可能管別人要借一個東西，然後人家。
+INFO:     ASR stream=a2fbad9f segment=21 revision=10 final=True wait=3.781s cost=4.344s
+websocket.id:1532120532240    Output Text: 就屬於那種，嗯，因爲我們之前班裏邊有一個，就破被破孩妄想症，啊，然後因爲他可能管別人要借一個東西，然後人家給他，然後呢，這是一個你求別人幫忙哈，然後。
+INFO:     ASR stream=33060aeb segment=1 revision=10 final=True wait=2.172s cost=3.968s
+websocket.id:1532408734352    Output Text: 這樣他就是自己就不受控制，就要有一些身體的這個，呃，用力太大，真的，他就會傷到旁邊人。他有點亂，就是有些時候，他的一生都讓他，他也有什麼東西。
+websocket.id:1532120532240    Output Text: 當別人過來找他的時候，他就會跟我們說說這個，他會不會要傷害我什麼的。就是去別，因爲他那個教材可能我們班都沒有了，他要去別的班。
+websocket.id:1532120532240    Output Text: 當別人過來找他的時候，他就會跟我們說說這個，他會不會要傷害我什麼的。就是去別，因爲他那個教材可能我們班都沒有了，他要去別的班借。然後我們老師呃找了其他的班主任，問問你們班。
+INFO:     ASR stream=a2fbad9f segment=22 revision=10 final=True wait=1.781s cost=4.735s
+INFO:     ASR stream=33060aeb segment=2 revision=2 final=True wait=9.266s cost=0.765s
+websocket.id:1532408734352    Output Text: 因爲他沒有那個啊。
+INFO:     ASR stream=a2fbad9f segment=23 revision=4 final=True wait=3.984s cost=1.485s
+INFO:     ASR stream=33060aeb segment=3 revision=1 final=True wait=10.953s cost=0.000s
+websocket.id:1532120532240    Output Text: 有沒有有人樂意幫他？人也不知道是幫誰啊，反正就是把這本書給他。那人說：“他說正好我要過去，然後正好我就。”
+websocket.id:1532408734352    Output Text:
+INFO:     ASR stream=a2fbad9f segment=24 revision=5 final=False wait=0.328s cost=2.062s
+INFO:     ASR stream=33060aeb segment=4 revision=1 final=True wait=12.562s cost=0.000s
+websocket.id:1532408734352    Output Text:
+websocket.id:1532120532240    Output Text: 有沒有有人樂意幫他？嗯，人也不知道是幫誰啊。反正就是把這本書給他。那人說：“他說正好我要過去，然後正好我就給他。”然後這人就害怕了。然後每天。
+INFO:     ASR stream=a2fbad9f segment=24 revision=7 final=False wait=0.359s cost=2.735s
+INFO:     ASR stream=33060aeb segment=5 revision=2 final=True wait=13.360s cost=1.031s
+websocket.id:1532408734352    Output Text: 四六八，我們四六八可以打。
+websocket.id:1532120532240    Output Text: 有沒有有人樂意幫他？嗯，人也不知道是幫誰啊。反正就是把這本書給他。那人說：“他說正好我要過去，然後正好我就給他。”然後這人就害怕了。然後每天戴一個黑手套。
+websocket.id:1532120532240    Output Text: 一個女生，哇！這大學時候我們也覺得挺挺嚇人的，就是這被迫害妄想症。然後還一個男生，你看我們班有好多是，還有男生，就是時不時的就有暴力傾向。
+INFO:     ASR stream=a2fbad9f segment=24 revision=10 final=True wait=1.047s cost=4.578s
+websocket.id:1532120532240    Output Text: 就是，真打人就打強，打人。他不是打人，他不是說過去我把給這個上上課突然給同桌一拳啊。他是這樣，他就是自己就不受控制。
+INFO:     ASR stream=33060aeb segment=6 revision=4 final=True wait=14.906s cost=1.625s
+websocket.id:1532408734352    Output Text: 我們是六八會卡，但是他這個電腦奇怪，爲什麼都沒有卡啊？
+websocket.id:1532120532240    Output Text: 就是，呃，就打強打人。他不是打人，他不是說過去我把給這個上上上課突然給同桌一拳啊。他是這樣，他就是自己就不受控制，就要有一些身體的這種。
+INFO:     ASR stream=a2fbad9f segment=25 revision=7 final=False wait=0.094s cost=3.125s
+INFO:     ASR stream=33060aeb segment=7 revision=1 final=True wait=19.156s cost=0.000s
+websocket.id:1532408734352    Output Text:
+websocket.id:1532120532240    Output Text: 呃，狂甩抖動什麼的，他就會傷到旁邊人。他是無意識，要不就是有些時候，他的醫生都讓他捏一個什麼東西，然後來緩釋這個壓力嘛。時不時的，我們班經常就看到這大哥坐在。
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 33060aeb-e493-437f-99a4-3efa2cba0eae
+INFO:     ASR stream=a2fbad9f segment=25 revision=10 final=True wait=0.141s cost=4.453s
+INFO:     127.0.0.1:59475 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 123ca8a6-bd6a-4bd6-856c-c1d5818701ad
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+websocket.id:1532120532240    Output Text: 後面靠右側一角落裏面，然後就有追牆的聲音。嗯。
+websocket.id:1532120532240    Output Text: 很多是神經病。好好，現在確實是不容易出來。就是借用那個彭凱平彭老師著名的心理學。
+INFO:     ASR stream=a2fbad9f segment=26 revision=4 final=False wait=0.469s cost=1.891s
+websocket.id:1532120532240    Output Text: 很多神經病。好好，現在確實是不容易出來。就是借用那個彭凱平彭老師著名的心理學家，他就說了句話：“這個我們的心理。”
+INFO:     ASR stream=a2fbad9f segment=26 revision=6 final=False wait=0.344s cost=2.593s
+INFO:     ASR stream=123ca8a6 segment=1 revision=1 final=True wait=3.906s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532120532240    Output Text: 很多是神經病。啊，好，現在確實是不容易出來。就是借用那個彭凱平彭老師著名的心理學家，他就說了句話：“這個我們的心理疾病叫什麼？就給自己找麻煩。”那所謂的精神疾病，就是給別人找麻煩。
+websocket.id:1532120532240    Output Text: 啊，就是就是，你雖然這話有點殘酷，但是確實是可能會對大家是有影響的。嗯，這點確實是，而且確實挺可怕的。是的，是的。
+INFO:     ASR stream=a2fbad9f segment=26 revision=8 final=False wait=0.890s cost=3.766s
+INFO:     ASR stream=123ca8a6 segment=2 revision=1 final=True wait=7.125s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532120532240    Output Text: 啊，就是就是，你雖然這話有點殘酷，但是確實是可能會對大大家是有影響的。嗯，這點確實是，而且確實挺可怕的。是的，是的，對，嗯，就是因爲有一好多在社會上或者公共場所。
+websocket.id:1532120532240    Output Text: 的話，他從你身邊過，你不知道他是不是有問題的。對，就這就是定。
+INFO:     ASR stream=a2fbad9f segment=26 revision=10 final=True wait=2.594s cost=4.641s
+INFO:     ASR stream=123ca8a6 segment=3 revision=1 final=True wait=11.000s cost=0.562s
+websocket.id:1532408742288    Output Text: 前。
+websocket.id:1532120532240    Output Text: 的話，他從你身邊過，你不知道他是不是有問題的。對，就這就是定時炸彈嘛。對，所以有些時候，我之前。
+INFO:     ASR stream=a2fbad9f segment=27 revision=7 final=False wait=0.656s cost=1.672s
+INFO:     ASR stream=123ca8a6 segment=4 revision=2 final=True wait=11.969s cost=0.359s
+websocket.id:1532408742288    Output Text: 喫飯的時候，呃。
+websocket.id:1532120532240    Output Text: 的話，他從你身邊過，你不知道他是不是有問題的。對，就這就是定時炸彈嘛。對，所以有些時候，我之前我喫飯的時候，呃，我跟一個哥們兒。
+INFO:     ASR stream=a2fbad9f segment=27 revision=10 final=True wait=0.359s cost=3.016s
+INFO:     ASR stream=123ca8a6 segment=5 revision=3 final=True wait=12.562s cost=1.141s
+INFO:     ASR stream=a2fbad9f segment=28 revision=1 final=True wait=4.047s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=6 revision=1 final=True wait=13.219s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=29 revision=1 final=True wait=3.516s cost=0.000s
+websocket.id:1532408742288    Output Text: 跟一個哥們兒喫飯，好像比較慢呢。我們倆。
+INFO:     ASR stream=123ca8a6 segment=7 revision=3 final=True wait=10.375s cost=1.109s
+INFO:     ASR stream=a2fbad9f segment=30 revision=1 final=True wait=4.109s cost=0.000s
+websocket.id:1532120532240    Output Text: 的話，他從你身邊過，你不知道他是不是有問題的。對，就這就是定時炸彈嘛。對，所以有些時候，我之前我喫飯的時候，呃，我跟一個哥們兒喫飯，就是我們的健身的搭子，我們倆。
+INFO:     ASR stream=123ca8a6 segment=8 revision=1 final=True wait=10.484s cost=0.750s
+INFO:     ASR stream=a2fbad9f segment=31 revision=1 final=True wait=4.312s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=9 revision=1 final=True wait=10.734s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=32 revision=1 final=True wait=3.859s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text: 後面那桌兒，然後那個一個。
+INFO:     ASR stream=123ca8a6 segment=10 revision=4 final=True wait=7.422s cost=1.594s
+INFO:     ASR stream=a2fbad9f segment=33 revision=1 final=True wait=4.875s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=11 revision=2 final=True wait=7.766s cost=0.672s
+INFO:     ASR stream=a2fbad9f segment=34 revision=1 final=True wait=5.047s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=12 revision=1 final=True wait=7.937s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=35 revision=1 final=True wait=4.547s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=13 revision=1 final=True wait=7.453s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=36 revision=1 final=True wait=4.047s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=14 revision=1 final=True wait=6.953s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=37 revision=1 final=True wait=3.515s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=15 revision=1 final=True wait=6.390s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=38 revision=1 final=True wait=3.062s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=16 revision=1 final=True wait=5.890s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=39 revision=1 final=True wait=2.500s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=17 revision=1 final=True wait=5.406s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=40 revision=1 final=True wait=2.000s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=18 revision=1 final=True wait=4.859s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=41 revision=1 final=True wait=1.484s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=19 revision=1 final=True wait=4.359s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=42 revision=1 final=True wait=0.968s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=20 revision=1 final=True wait=3.843s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=43 revision=1 final=True wait=0.468s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=21 revision=1 final=True wait=3.343s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=22 revision=1 final=True wait=2.812s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=23 revision=1 final=True wait=2.312s cost=0.000s
+websocket.id:1532120532240    Output Text: 面對面嘛，我後面那桌兒，然後那個一個呃，男的吧，然後還有帶着他的一個，可能姐姐或者是。
+INFO:     ASR stream=123ca8a6 segment=24 revision=2 final=False wait=0.281s cost=0.891s
+INFO:     ASR stream=a2fbad9f segment=44 revision=1 final=True wait=0.859s cost=0.000s
+websocket.id:1532408742288    Output Text: 呃，男的吧，然後。
+INFO:     ASR stream=123ca8a6 segment=24 revision=3 final=False wait=0.141s cost=0.906s
+INFO:     ASR stream=a2fbad9f segment=45 revision=1 final=True wait=1.234s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=24 revision=4 final=True wait=0.625s cost=1.031s
+INFO:     ASR stream=a2fbad9f segment=46 revision=1 final=True wait=1.781s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=25 revision=1 final=True wait=1.141s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=47 revision=1 final=True wait=1.266s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=26 revision=1 final=True wait=0.641s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=48 revision=1 final=True wait=0.750s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=27 revision=1 final=True wait=0.141s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=49 revision=1 final=True wait=0.250s cost=0.000s
+websocket.id:1532120532240    Output Text: 面對面嘛，我後面那桌兒，然後那個一個呃男的吧，然後還有帶着他的一個，可能姐姐或者是媽媽，我們也不知道啊，反正就是一家人。
+INFO:     ASR stream=a2fbad9f segment=50 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=28 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text: 比如說他，他背後有一直講的話，就會這樣。
+INFO:     ASR stream=a2fbad9f segment=51 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=52 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=29 revision=1 final=False wait=0.000s cost=0.703s
+INFO:     ASR stream=a2fbad9f segment=53 revision=1 final=True wait=0.312s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=54 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=29 revision=2 final=False wait=0.000s cost=1.032s
+INFO:     ASR stream=a2fbad9f segment=55 revision=1 final=True wait=0.594s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 然後我就停。
+INFO:     ASR stream=123ca8a6 segment=29 revision=3 final=True wait=0.469s cost=0.859s
+INFO:     ASR stream=a2fbad9f segment=56 revision=1 final=True wait=0.953s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=30 revision=1 final=True wait=0.813s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=57 revision=1 final=True wait=0.438s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=31 revision=1 final=True wait=0.313s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=58 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=32 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=59 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=33 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=60 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=34 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=61 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=35 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=62 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=36 revision=1 final=True wait=0.000s cost=0.297s
+INFO:     ASR stream=a2fbad9f segment=63 revision=1 final=True wait=0.156s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=37 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=64 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text: 一二三四五六七。
+INFO:     ASR stream=123ca8a6 segment=38 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=65 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 一二三四五六七八九十。
+INFO:     ASR stream=123ca8a6 segment=39 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=66 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=40 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=67 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=41 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=68 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=42 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=69 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=43 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=70 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=44 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=71 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=45 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=72 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 一二三四五六七八九十。
+INFO:     ASR stream=123ca8a6 segment=46 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=73 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=47 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=74 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text: 哎，好像還在。
+INFO:     ASR stream=123ca8a6 segment=48 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text: 哎，好像還在跑，剛剛的。
+INFO:     ASR stream=a2fbad9f segment=75 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=49 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=76 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 哎，好像還在跑，剛剛的。誒。
+INFO:     ASR stream=123ca8a6 segment=50 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=77 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text: 對不對？
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=123ca8a6 segment=51 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=78 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=52 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=79 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=53 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=80 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=54 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=81 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=55 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=82 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=56 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=83 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=57 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=84 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=58 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=85 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=59 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=86 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=60 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=87 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=61 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=88 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=62 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=89 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=63 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=90 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=64 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=91 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=65 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=92 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=66 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=93 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=67 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=94 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=68 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=95 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=69 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=96 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=70 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=97 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=71 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=98 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=72 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=99 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=100 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=73 revision=1 final=False wait=0.000s cost=0.453s
+INFO:     ASR stream=a2fbad9f segment=101 revision=1 final=True wait=0.328s cost=0.000s
+websocket.id:1532408742288    Output Text: 會這麼講哈。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=102 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=73 revision=2 final=True wait=0.000s cost=0.563s
+INFO:     ASR stream=a2fbad9f segment=103 revision=1 final=True wait=0.172s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=74 revision=1 final=True wait=0.047s cost=0.000s
+websocket.id:1532408742288    Output Text: 會這麼久哈？他沒有輪流。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=104 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=75 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=105 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=76 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=106 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=77 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=107 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=78 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=108 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=79 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=109 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=80 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=110 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=111 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=81 revision=1 final=False wait=0.000s cost=0.438s
+INFO:     ASR stream=a2fbad9f segment=112 revision=1 final=True wait=0.031s cost=0.000s
+websocket.id:1532408742288    Output Text: 感覺他好像還。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=113 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=81 revision=2 final=False wait=0.000s cost=0.656s
+INFO:     ASR stream=a2fbad9f segment=114 revision=1 final=True wait=0.266s cost=0.000s
+websocket.id:1532408742288    Output Text: 感覺他好像還還沒有跑完。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=81 revision=3 final=True wait=0.531s cost=0.797s
+INFO:     ASR stream=a2fbad9f segment=115 revision=1 final=True wait=0.547s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=82 revision=1 final=True wait=0.797s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=116 revision=1 final=True wait=0.047s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=83 revision=1 final=True wait=0.297s cost=0.000s
+websocket.id:1532408742288    Output Text: 感覺他好像還還沒有跑完。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=84 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=117 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=85 revision=1 final=True wait=0.000s cost=0.328s
+INFO:     ASR stream=a2fbad9f segment=118 revision=1 final=True wait=0.265s cost=0.000s
+websocket.id:1532408742288    Output Text: 到底。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=86 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=119 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=120 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=87 revision=1 final=True wait=0.000s cost=0.390s
+INFO:     ASR stream=a2fbad9f segment=121 revision=1 final=True wait=0.203s cost=0.000s
+websocket.id:1532408742288    Output Text: 剛纔應該要回一下。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=88 revision=1 final=True wait=0.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=122 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=123ca8a6 segment=89 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=123 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=90 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=124 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=125 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=91 revision=1 final=False wait=0.000s cost=0.438s
+INFO:     ASR stream=a2fbad9f segment=126 revision=1 final=True wait=0.250s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後你看，剛剛是。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=127 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=91 revision=2 final=False wait=0.000s cost=0.625s
+INFO:     ASR stream=a2fbad9f segment=128 revision=1 final=True wait=0.437s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後你看，剛剛是，他講。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=129 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=91 revision=3 final=False wait=0.000s cost=0.796s
+INFO:     ASR stream=a2fbad9f segment=130 revision=1 final=True wait=0.625s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=131 revision=1 final=True wait=0.109s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後你看，剛剛是他講很久的那些。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=91 revision=4 final=False wait=0.000s cost=1.078s
+INFO:     ASR stream=a2fbad9f segment=132 revision=1 final=True wait=0.937s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後你看，剛剛是他講很久的那些話，還在跑。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=91 revision=5 final=False wait=0.047s cost=1.407s
+INFO:     ASR stream=a2fbad9f segment=133 revision=1 final=True wait=1.797s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後你看看，剛剛是他講很久的那些話，還在跑跑跑，然後。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=91 revision=7 final=True wait=0.047s cost=1.656s
+INFO:     ASR stream=a2fbad9f segment=134 revision=1 final=True wait=2.938s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後你看看，剛剛是他講很久的那些話，還在跑跑跑。然後他跑完之後，我。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=92 revision=1 final=False wait=0.703s cost=0.656s
+INFO:     ASR stream=a2fbad9f segment=135 revision=1 final=True wait=3.062s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 是，你前面。
+INFO:     ASR stream=123ca8a6 segment=92 revision=3 final=True wait=0.250s cost=1.031s
+INFO:     ASR stream=a2fbad9f segment=136 revision=1 final=True wait=3.578s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=93 revision=1 final=True wait=0.797s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=137 revision=1 final=True wait=3.078s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=138 revision=1 final=True wait=2.562s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=139 revision=1 final=True wait=2.047s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=140 revision=1 final=True wait=1.547s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=141 revision=1 final=True wait=1.031s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=142 revision=1 final=True wait=0.515s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=143 revision=1 final=True wait=0.015s cost=0.000s
+websocket.id:1532408742288    Output Text: 是你前面，他那個喇叭的。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=123ca8a6 segment=94 revision=1 final=False wait=0.000s cost=0.640s
+INFO:     ASR stream=a2fbad9f segment=144 revision=1 final=True wait=0.390s cost=0.000s
+websocket.id:1532408742288    Output Text: 那那，那方面。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=94 revision=2 final=True wait=0.250s cost=0.687s
+INFO:     ASR stream=a2fbad9f segment=145 revision=1 final=True wait=0.578s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=95 revision=1 final=True wait=0.375s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=146 revision=1 final=True wait=0.094s cost=0.000s
+websocket.id:1532408742288    Output Text: 那那那班人點做？
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=96 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=147 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=97 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=148 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=149 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=98 revision=1 final=False wait=0.000s cost=0.640s
+INFO:     ASR stream=a2fbad9f segment=150 revision=1 final=True wait=0.547s cost=0.000s
+websocket.id:1532408742288    Output Text: 對啊，就是他。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=98 revision=2 final=True wait=0.515s cost=0.657s
+INFO:     ASR stream=a2fbad9f segment=151 revision=1 final=True wait=1.079s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=99 revision=1 final=True wait=0.954s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=152 revision=1 final=True wait=0.829s cost=0.000s
+websocket.id:1532408742288    Output Text: 對啊，就是他，長得超帥。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=100 revision=1 final=False wait=0.016s cost=0.656s
+INFO:     ASR stream=a2fbad9f segment=153 revision=1 final=True wait=0.985s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text: 這兩天比較真。
+INFO:     ASR stream=123ca8a6 segment=100 revision=2 final=True wait=0.235s cost=0.515s
+INFO:     ASR stream=a2fbad9f segment=154 revision=1 final=True wait=1.000s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=155 revision=1 final=True wait=0.437s cost=0.000s
+websocket.id:1532408742288    Output Text: 這兩天比較熱。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=156 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=101 revision=1 final=False wait=0.000s cost=0.422s
+INFO:     ASR stream=a2fbad9f segment=157 revision=1 final=True wait=0.110s cost=0.000s
+websocket.id:1532408742288    Output Text: 真的啊，熱起來。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=101 revision=2 final=True wait=0.000s cost=0.594s
+INFO:     ASR stream=a2fbad9f segment=158 revision=1 final=True wait=0.219s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=102 revision=1 final=True wait=0.078s cost=0.000s
+websocket.id:1532408742288    Output Text: 真的啊，熱起來了。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=159 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=123ca8a6 segment=103 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=160 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=161 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=104 revision=1 final=False wait=0.000s cost=0.406s
+INFO:     ASR stream=a2fbad9f segment=162 revision=1 final=True wait=0.015s cost=0.000s
+websocket.id:1532408742288    Output Text: 穿這樣，幸好這一屆。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=104 revision=2 final=True wait=0.000s cost=0.531s
+INFO:     ASR stream=a2fbad9f segment=163 revision=1 final=True wait=0.390s cost=0.000s
+websocket.id:1532408742288    Output Text: 穿這樣，幸好這些是薄的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=164 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=105 revision=1 final=False wait=0.000s cost=0.406s
+INFO:     ASR stream=a2fbad9f segment=165 revision=1 final=True wait=0.297s cost=0.000s
+websocket.id:1532408742288    Output Text: 哦，我昨天也是穿。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=166 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=105 revision=2 final=True wait=0.000s cost=0.515s
+INFO:     ASR stream=a2fbad9f segment=167 revision=1 final=True wait=0.140s cost=0.000s
+websocket.id:1532408742288    Output Text: 哦，我昨天也是穿薄的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=168 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=106 revision=1 final=False wait=0.000s cost=0.390s
+INFO:     ASR stream=a2fbad9f segment=169 revision=1 final=True wait=0.015s cost=0.000s
+websocket.id:1532408742288    Output Text: 在那裏面就好的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=106 revision=2 final=True wait=0.140s cost=0.547s
+INFO:     ASR stream=a2fbad9f segment=170 revision=1 final=True wait=0.062s cost=0.000s
+websocket.id:1532408742288    Output Text: 在那裏面就好喫。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=107 revision=1 final=False wait=0.000s cost=0.437s
+INFO:     ASR stream=a2fbad9f segment=171 revision=1 final=True wait=0.234s cost=0.000s
+websocket.id:1532408742288    Output Text: 就是我這車在進。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=172 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=107 revision=2 final=True wait=0.000s cost=0.562s
+INFO:     ASR stream=a2fbad9f segment=173 revision=1 final=True wait=0.172s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=108 revision=1 final=True wait=0.047s cost=0.000s
+websocket.id:1532408742288    Output Text: 就是我這車在靜音時，好多人。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=174 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=123ca8a6 segment=109 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=175 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=110 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=176 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=177 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=111 revision=1 final=False wait=0.000s cost=0.531s
+INFO:     ASR stream=a2fbad9f segment=178 revision=1 final=True wait=0.140s cost=0.000s
+websocket.id:1532408742288    Output Text: 今天就穿短的，因爲。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=111 revision=2 final=True wait=0.000s cost=0.656s
+INFO:     ASR stream=a2fbad9f segment=179 revision=1 final=True wait=0.343s cost=0.000s
+websocket.id:1532408742288    Output Text: 今天就穿短的，因爲。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=180 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=112 revision=1 final=False wait=0.000s cost=0.375s
+INFO:     ASR stream=a2fbad9f segment=181 revision=1 final=True wait=0.079s cost=0.000s
+websocket.id:1532408742288    Output Text: 有時候在精神上。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=112 revision=2 final=True wait=0.000s cost=0.469s
+INFO:     ASR stream=a2fbad9f segment=182 revision=1 final=True wait=0.203s cost=0.000s
+websocket.id:1532408742288    Output Text: 有時候在精神里面幹。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=183 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=113 revision=1 final=False wait=0.000s cost=0.344s
+INFO:     ASR stream=a2fbad9f segment=184 revision=1 final=True wait=0.094s cost=0.000s
+websocket.id:1532408742288    Output Text: 準像。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=185 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=113 revision=2 final=False wait=0.000s cost=0.610s
+INFO:     ASR stream=a2fbad9f segment=186 revision=1 final=True wait=0.360s cost=0.000s
+websocket.id:1532408742288    Output Text: 總是想，總是想，就就裏面好。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=187 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=113 revision=3 final=False wait=0.000s cost=0.734s
+INFO:     ASR stream=a2fbad9f segment=188 revision=1 final=True wait=0.531s cost=0.000s
+websocket.id:1532408742288    Output Text: 昨天想，昨天想，就這裏面好熱。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=113 revision=4 final=True wait=0.485s cost=0.984s
+INFO:     ASR stream=a2fbad9f segment=189 revision=1 final=True wait=1.015s cost=0.000s
+websocket.id:1532408742288    Output Text: 昨天想，昨天想，就這裏面好熱。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=114 revision=1 final=False wait=0.469s cost=0.625s
+INFO:     ASR stream=a2fbad9f segment=190 revision=1 final=True wait=1.094s cost=0.000s
+websocket.id:1532408742288    Output Text: 這種車是。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=114 revision=2 final=False wait=0.047s cost=0.641s
+INFO:     ASR stream=a2fbad9f segment=191 revision=1 final=True wait=1.235s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=192 revision=1 final=True wait=0.703s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=193 revision=1 final=True wait=0.203s cost=0.000s
+websocket.id:1532408742288    Output Text: 這我們車是打開車窗再車。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=194 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=114 revision=3 final=False wait=0.000s cost=0.860s
+INFO:     ASR stream=a2fbad9f segment=195 revision=1 final=True wait=0.407s cost=0.000s
+websocket.id:1532408742288    Output Text: 熱，我們車也是打開車窗，再說，還是很熱。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=114 revision=4 final=True wait=0.172s cost=1.671s
+INFO:     ASR stream=a2fbad9f segment=196 revision=1 final=True wait=1.578s cost=0.000s
+websocket.id:1532408742288    Output Text: 熱，我們車也是打開車窗在說，還是很熱的。真的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=115 revision=1 final=False wait=0.828s cost=0.829s
+INFO:     ASR stream=a2fbad9f segment=197 revision=1 final=True wait=1.891s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 因爲我們這寶廠區。
+INFO:     ASR stream=123ca8a6 segment=115 revision=2 final=False wait=0.657s cost=0.953s
+INFO:     ASR stream=a2fbad9f segment=198 revision=1 final=True wait=2.328s cost=0.000s
+websocket.id:1532408742288    Output Text: 因爲我站寶場之後，我就拿起，還是。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=115 revision=3 final=False wait=0.547s cost=1.047s
+INFO:     ASR stream=a2fbad9f segment=199 revision=1 final=True wait=2.875s cost=0.000s
+websocket.id:1532408742288    Output Text: 因爲我站寶上去後，我就拉起來，還是這裏。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=115 revision=4 final=True wait=0.610s cost=1.296s
+INFO:     ASR stream=a2fbad9f segment=200 revision=1 final=True wait=3.671s cost=0.000s
+websocket.id:1532408742288    Output Text: 因爲我站寶場去後，我就拉起來，還是這裏，就讓我。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=116 revision=1 final=True wait=0.984s cost=0.485s
+INFO:     ASR stream=a2fbad9f segment=201 revision=1 final=True wait=3.641s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=117 revision=1 final=False wait=0.422s cost=0.703s
+INFO:     ASR stream=a2fbad9f segment=202 revision=1 final=True wait=3.828s cost=0.000s
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text: 嗯。
+websocket.id:1532408742288    Output Text: 或者那個包裝就。
+INFO:     ASR stream=123ca8a6 segment=117 revision=2 final=True wait=0.172s cost=0.844s
+INFO:     ASR stream=a2fbad9f segment=203 revision=1 final=True wait=4.188s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=118 revision=1 final=True wait=0.532s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=204 revision=1 final=True wait=3.625s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=119 revision=1 final=True wait=0.032s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=205 revision=1 final=True wait=3.110s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=206 revision=1 final=True wait=2.641s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=207 revision=1 final=True wait=2.094s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=208 revision=1 final=True wait=1.578s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=209 revision=1 final=True wait=1.063s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=210 revision=1 final=True wait=0.563s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=211 revision=1 final=True wait=0.032s cost=0.000s
+websocket.id:1532408742288    Output Text: 或者那個包廂就只穿內衣。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=212 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=120 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=213 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=214 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=121 revision=1 final=False wait=0.000s cost=0.343s
+websocket.id:1532408742288    Output Text: 還是。
+INFO:     ASR stream=a2fbad9f segment=215 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=216 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=121 revision=2 final=False wait=0.000s cost=0.578s
+INFO:     ASR stream=a2fbad9f segment=217 revision=1 final=True wait=0.109s cost=0.000s
+websocket.id:1532408742288    Output Text: 還是的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=121 revision=3 final=True wait=0.234s cost=0.563s
+INFO:     ASR stream=a2fbad9f segment=218 revision=1 final=True wait=0.109s cost=0.000s
+websocket.id:1532408742288    Output Text: 還是的，之間的成本。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=122 revision=1 final=False wait=0.000s cost=0.438s
+INFO:     ASR stream=a2fbad9f segment=219 revision=1 final=True wait=0.250s cost=0.000s
+websocket.id:1532408742288    Output Text: 哦，就本那。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=122 revision=2 final=True wait=0.000s cost=0.531s
+INFO:     ASR stream=a2fbad9f segment=220 revision=1 final=True wait=0.391s cost=0.000s
+websocket.id:1532408742288    Output Text: 哦，就本，那你再放。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=221 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=123 revision=1 final=False wait=0.000s cost=0.406s
+INFO:     ASR stream=a2fbad9f segment=222 revision=1 final=True wait=0.265s cost=0.000s
+websocket.id:1532408742288    Output Text: 我再播一次。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=223 revision=1 final=True wait=0.000s cost=0.000s
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=123 revision=2 final=False wait=0.000s cost=0.750s
+INFO:     ASR stream=a2fbad9f segment=224 revision=1 final=True wait=0.625s cost=0.000s
+websocket.id:1532408742288    Output Text: 我再播一次，然後我們再他們再這樣的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=123 revision=3 final=True wait=0.125s cost=1.078s
+INFO:     ASR stream=a2fbad9f segment=225 revision=1 final=True wait=1.187s cost=0.000s
+websocket.id:1532408742288    Output Text: 我再播一次，然後我們再他們再這樣聊一下。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=124 revision=1 final=True wait=0.672s cost=0.531s
+websocket.id:1532408742288    Output Text: 包。
+INFO:     ASR stream=a2fbad9f segment=226 revision=1 final=False wait=0.719s cost=0.563s
+websocket.id:1532120532240    Output Text: 年長一點。
+INFO:     ASR stream=123ca8a6 segment=125 revision=1 final=False wait=0.704s cost=0.500s
+websocket.id:1532408742288    Output Text: 好，我們就這樣聊。
+INFO:     ASR stream=a2fbad9f segment=226 revision=2 final=False wait=0.766s cost=0.812s
+websocket.id:1532120532240    Output Text: 年長一點兒，坐一個輪椅。輪椅。
+File Transcribe Cost Time:  102.04107975959778
+INFO:     127.0.0.1:63814 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+INFO:     ASR stream=123ca8a6 segment=125 revision=2 final=True wait=1.141s cost=0.781s
+websocket.id:1532408742288    Output Text: 好，我們就這樣聊。你看。
+INFO:     ASR stream=a2fbad9f segment=226 revision=4 final=False wait=0.343s cost=3.266s
+INFO:     ASR stream=123ca8a6 segment=126 revision=1 final=True wait=4.688s cost=0.000s
+websocket.id:1532120532240    Output Text: 年長一點，坐一個輪椅。輪椅，然後那個人邊喫飯，然後。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=226 revision=5 final=True wait=2.844s cost=1.359s
+INFO:     ASR stream=123ca8a6 segment=127 revision=1 final=True wait=5.547s cost=0.000s
+websocket.id:1532120532240    Output Text: 年長一點，坐一個輪椅。輪椅，然後那個人邊喫飯，然後。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=227 revision=4 final=False wait=0.062s cost=1.266s
+INFO:     ASR stream=123ca8a6 segment=128 revision=1 final=True wait=6.297s cost=0.000s
+websocket.id:1532120532240    Output Text: 罵罵咧咧，然後一直說一些胡言亂語啊什麼的，就很。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=227 revision=5 final=False wait=0.313s cost=1.312s
+INFO:     ASR stream=123ca8a6 segment=129 revision=1 final=True wait=6.718s cost=0.000s
+websocket.id:1532120532240    Output Text: 罵罵咧咧，然後一直說一些胡言亂語啊什麼的，就很可怕。然後。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=227 revision=6 final=False wait=0.546s cost=1.625s
+websocket.id:1532120532240    Output Text: 罵罵咧咧，然後一直說一些胡言亂語啊什麼的，就很可怕。然後那個我那個哥們兒就。
+INFO:     ASR stream=123ca8a6 segment=130 revision=2 final=True wait=6.359s cost=0.985s
+websocket.id:1532408742288    Output Text: 那麼，繼續聊點。然後。
+INFO:     ASR stream=a2fbad9f segment=227 revision=9 final=False wait=0.094s cost=2.437s
+websocket.id:1532120532240    Output Text: 罵罵咧咧，然後一直說一些胡言亂語啊什麼的，就很可怕。然後那個我那個哥們兒就說說這個，一看就是精神有問題，怎麼現在這個。
+INFO:     ASR stream=123ca8a6 segment=131 revision=2 final=True wait=8.062s cost=0.610s
+websocket.id:1532408742288    Output Text: 我們對。
+INFO:     ASR stream=a2fbad9f segment=227 revision=10 final=True wait=2.110s cost=2.609s
+INFO:     ASR stream=123ca8a6 segment=132 revision=1 final=True wait=10.766s cost=0.000s
+websocket.id:1532120532240    Output Text: 罵罵咧咧，然後一直說一些胡言亂語啊什麼的，就很可怕。然後那個我那個哥們兒就說說這個，一看就是精神有問題，怎麼現在這個精神有問題就還能。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=228 revision=4 final=False wait=0.672s cost=2.141s
+INFO:     ASR stream=123ca8a6 segment=133 revision=1 final=True wait=12.407s cost=0.000s
+websocket.id:1532120532240    Output Text: 出來，當然我就覺得你這人怎麼那麼不近人情啊！他就跟我說說，像這種人。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=228 revision=6 final=False wait=0.719s cost=1.890s
+INFO:     ASR stream=123ca8a6 segment=134 revision=1 final=True wait=13.734s cost=0.000s
+websocket.id:1532120532240    Output Text: 出來，當然我就覺得你這人怎麼那麼不近人情啊！他就跟我說說，像這種人，萬一他前面兒的一個男的出去點菜。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=228 revision=8 final=False wait=0.562s cost=2.703s
+INFO:     ASR stream=123ca8a6 segment=135 revision=1 final=True wait=15.937s cost=0.000s
+websocket.id:1532120532240    Output Text: 出來，當然我就覺得你這人怎麼那麼不近人情啊！他就跟我說說，像這種人，萬一他前面兒一個男的出去點菜，呃，然後他出來拿刀捅你一下。
+websocket.id:1532408742288    Output Text:
+File Transcribe Cost Time:  24.50701117515564
+INFO:     127.0.0.1:63814 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+INFO:     ASR stream=a2fbad9f segment=228 revision=10 final=True wait=1.234s cost=3.329s
+INFO:     ASR stream=123ca8a6 segment=136 revision=1 final=True wait=18.750s cost=0.000s
+websocket.id:1532120532240    Output Text: 出來，當然我就覺得你這人怎麼那麼不近人情啊！他就跟我說說，像這種人，萬一他前面兒一個男的出去點菜，呃，然後他出來拿刀捅你一下，你怎麼看這這個事兒？所以我才。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=229 revision=4 final=False wait=0.500s cost=1.765s
+INFO:     ASR stream=123ca8a6 segment=137 revision=1 final=True wait=20.000s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532120532240    Output Text: 講的就是，雖然我們對這種事兒不能那麼極端的來看哈，但是你就會覺得。
+INFO:     ASR stream=a2fbad9f segment=229 revision=6 final=False wait=0.219s cost=1.891s
+INFO:     ASR stream=123ca8a6 segment=138 revision=1 final=True wait=21.375s cost=0.000s
+websocket.id:1532120532240    Output Text: 講的就是，雖然我們對這種事兒不能那麼極端的來看哈，但是你就會覺得有一點點兒的風險，就是。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=229 revision=8 final=False wait=0.016s cost=1.984s
+websocket.id:1532120532240    Output Text: 講的就是，雖然我們對這種事兒不能那麼極端的來看哈，但是你就會覺得有一點點兒的風險，就是這種控制。包括有人說：“我坐公交車。”有一。
+INFO:     ASR stream=123ca8a6 segment=139 revision=10 final=True wait=13.125s cost=2.891s
+websocket.id:1532408742288    Output Text: 就是他一在播，一直在收的時候，我們講他可能有時候會，我們幾乎都沒有收進去。我那天以爲可以，高數應該可以。哎，我也以爲，真的很誇張。
+INFO:     ASR stream=a2fbad9f segment=229 revision=10 final=True wait=2.875s cost=2.828s
+websocket.id:1532120532240    Output Text: 想的就是，雖然我們對這種事兒不能那麼極端的來看哈，但是你就會覺得有一點點兒的風險，就是這種控制。包括有人說：“我坐公交車，有一個老頭帶着他的孩子，明顯感覺。”
+INFO:     ASR stream=123ca8a6 segment=140 revision=4 final=True wait=15.469s cost=1.531s
+websocket.id:1532408742288    Output Text: 還是出事吧。嗯，其實還是出蠻多的。我在想，就是。
+INFO:     ASR stream=a2fbad9f segment=230 revision=7 final=False wait=0.047s cost=2.485s
+websocket.id:1532120532240    Output Text: 這個老頭也就五十多歲，但是很滄桑。照顧這這孩子，就是帶着帶着，啊，就這樣，就嚇唬別人，就這樣，就有點嚇唬別人的那個狀態。
+INFO:     ASR stream=123ca8a6 segment=141 revision=5 final=True wait=14.438s cost=1.296s
+websocket.id:1532408742288    Output Text: 可能可能那些傳統的，比以前的傳統高懸寺。
+INFO:     ASR stream=a2fbad9f segment=230 revision=10 final=True wait=0.750s cost=3.000s
+websocket.id:1532120532240    Output Text: 這個老頭也就五十多歲，但是很滄桑。照顧這這孩子，就是帶着帶着，啊，就這樣，就伺候別人，就這樣，就有點兒嚇唬別人的那個狀態。然後那個他那個旁邊，他爸老頭就就老打他。
+INFO:     ASR stream=123ca8a6 segment=142 revision=4 final=True wait=15.593s cost=0.954s
+websocket.id:1532408742288    Output Text: 比如說什麼？前陣新星。
+INFO:     ASR stream=a2fbad9f segment=231 revision=4 final=False wait=0.766s cost=4.250s
+websocket.id:1532120532240    Output Text: 嗯，一看就是監護人嘛，對吧？我帶着這孩子，可能要出去去去哪兒一趟。
+INFO:     ASR stream=123ca8a6 segment=143 revision=6 final=True wait=15.000s cost=1.578s
+websocket.id:1532408742288    Output Text: 沒有，我覺得原來的高雄市可能都沒有。我覺得有有些人，因爲很多人沒有去投。
+INFO:     ASR stream=a2fbad9f segment=231 revision=10 final=True wait=0.078s cost=2.734s
+INFO:     ASR stream=123ca8a6 segment=144 revision=1 final=True wait=18.812s cost=0.000s
+websocket.id:1532120532240    Output Text: 嗯，我一看就是監護人嘛，對吧？我帶着這孩子，可能要出去出去哪兒一趟，那他就得又又比較簡樸，只能坐公路交通。嗯，但是你是他那個那天啊，他旁邊的都有。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=232 revision=2 final=False wait=0.766s cost=0.859s
+websocket.id:1532120532240    Output Text: 就是旁邊人都多了，有一個結界。
+INFO:     ASR stream=123ca8a6 segment=145 revision=10 final=True wait=8.156s cost=2.985s
+websocket.id:1532408742288    Output Text: 我我哥和我朋友他們，他們都要都想要科主任的，但是他們都沒有去投。你哥也沒去投，沒有去投。他本來他本來要投，他因爲他有上班。
+INFO:     ASR stream=a2fbad9f segment=232 revision=6 final=False wait=0.547s cost=2.031s
+websocket.id:1532120532240    Output Text: 就是旁邊人都多，有一個結界。對，恨不得前就是你車廂嘛，前前門後門啊，就是前。
+INFO:     ASR stream=123ca8a6 segment=146 revision=2 final=True wait=11.734s cost=0.844s
+websocket.id:1532408742288    Output Text: 然後當然，回來就懶了。
+INFO:     ASR stream=a2fbad9f segment=232 revision=9 final=False wait=0.344s cost=2.484s
+INFO:     ASR stream=123ca8a6 segment=147 revision=1 final=True wait=15.047s cost=0.000s
+websocket.id:1532120532240    Output Text: 就是旁邊人都多，有一個結界。對，恨不得前就是你車廂嘛，前前門後門啊。就是前，如果我們分三段的話，前三分之一就是基本上只有那兩兩人。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=232 revision=10 final=True wait=1.797s cost=3.063s
+websocket.id:1532120532240    Output Text: 就是旁邊人都多，有一個結界。對，恨不得前就是你車廂嘛，前前門後門啊。就是前，如果我們分三段的話，前三分之一就是基本上只有那兩兩人兩個人，加上司機。
+INFO:     ASR stream=123ca8a6 segment=148 revision=3 final=True wait=15.953s cost=1.125s
+websocket.id:1532408742288    Output Text: 中午就下班了，然後回來就懶了。
+INFO:     ASR stream=a2fbad9f segment=233 revision=4 final=True wait=2.219s cost=1.453s
+websocket.id:1532120532240    Output Text: 後面都沒，就都沒人。你不知道這人突然間這樣一想。
+INFO:     ASR stream=123ca8a6 segment=149 revision=5 final=True wait=14.188s cost=1.375s
+websocket.id:1532408742288    Output Text: 然後我朋友是，他一直在慢慢慢，然後結果還是沒有去成。
+INFO:     ASR stream=a2fbad9f segment=234 revision=4 final=False wait=0.938s cost=1.469s
+websocket.id:1532120532240    Output Text: 怎麼着啊？所以有些時候，你說咱們不近人情吧。
+INFO:     ASR stream=123ca8a6 segment=150 revision=6 final=True wait=11.688s cost=1.078s
+websocket.id:1532408742288    Output Text: 那个三三高高三凤翔旗山不就？
+INFO:     ASR stream=a2fbad9f segment=234 revision=7 final=False wait=0.438s cost=1.468s
+websocket.id:1532120532240    Output Text: 怎麼着啊？所以有的時候你說，咱們不近人情吧，也是。但是你說，遇到這種情況，你說你躲。
+INFO:     ASR stream=123ca8a6 segment=151 revision=1 final=True wait=13.406s cost=0.547s
+websocket.id:1532408742288    Output Text: 這樣子，這樣子。
+INFO:     ASR stream=a2fbad9f segment=234 revision=9 final=False wait=0.359s cost=2.235s
+websocket.id:1532120532240    Output Text: 怎麼着啊？所以有的時候你說，咱們不近人情吧，也是。但是你說，遇到這種情況，你說你躲着點兒，也也是需要，這很正常。
+INFO:     ASR stream=123ca8a6 segment=152 revision=1 final=True wait=15.172s cost=0.781s
+websocket.id:1532408742288    Output Text: 搞個車，搞個車。
+INFO:     ASR stream=a2fbad9f segment=234 revision=10 final=True wait=2.375s cost=2.594s
+websocket.id:1532120532240    Output Text: 怎麼着啊？所以有的時候你說，咱們不近人情吧，也是。但是你說，遇到這種情況，你說你躲着點兒，也也是需要，這很正常。是的，嗯。
+INFO:     ASR stream=123ca8a6 segment=153 revision=2 final=True wait=16.969s cost=0.797s
+websocket.id:1532408742288    Output Text: 是啊，那參加中學的。
+INFO:     ASR stream=a2fbad9f segment=235 revision=5 final=False wait=0.672s cost=1.953s
+INFO:     ASR stream=123ca8a6 segment=154 revision=1 final=True wait=19.203s cost=0.000s
+websocket.id:1532120532240    Output Text: 就舉個最身邊兒的例子，我住的房間的正樓下，那位大姐，就他們家就是他跟他媽。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=235 revision=7 final=False wait=0.547s cost=2.093s
+websocket.id:1532120532240    Output Text: 就舉個最身邊兒的例子，我住的房間的正樓下，那位大姐，就他們家就是他跟他媽，他媽八十多歲，他估計可能比咱。
+INFO:     ASR stream=123ca8a6 segment=155 revision=2 final=True wait=20.250s cost=0.829s
+websocket.id:1532408742288    Output Text: 突然間，這樣一想。
+INFO:     ASR stream=a2fbad9f segment=235 revision=8 final=True wait=2.625s cost=2.765s
+INFO:     ASR stream=123ca8a6 segment=156 revision=1 final=True wait=23.312s cost=0.000s
+websocket.id:1532120532240    Output Text: 就舉個最身邊兒的例子，我住的房間的正樓下，那位大姐，就他們家，就是他跟他媽，他媽八十多歲，他估計可能比咱大一些。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=236 revision=5 final=True wait=1.078s cost=2.031s
+websocket.id:1532120532240    Output Text: 嗯，到現在就是，倆人孤單的住着，正常，看見他們倆人都很正常。
+INFO:     ASR stream=123ca8a6 segment=157 revision=2 final=True wait=23.843s cost=0.704s
+websocket.id:1532408742288    Output Text: 對啊，所以。
+INFO:     ASR stream=a2fbad9f segment=237 revision=3 final=False wait=0.735s cost=1.328s
+websocket.id:1532120532240    Output Text: 但是，我在我們家是能清楚地聽見他。
+INFO:     ASR stream=123ca8a6 segment=158 revision=2 final=True wait=23.875s cost=0.843s
+websocket.id:1532408742288    Output Text: 就不知道啊，就是。
+INFO:     ASR stream=a2fbad9f segment=237 revision=4 final=True wait=1.890s cost=1.032s
+websocket.id:1532120532240    Output Text: 但是我在我們家是能清楚地聽見他天天在樓下喊。
+INFO:     ASR stream=123ca8a6 segment=159 revision=4 final=True wait=22.422s cost=0.984s
+websocket.id:1532408742288    Output Text: 我覺得太多了，沒有去投的關係呀。
+INFO:     ASR stream=a2fbad9f segment=238 revision=3 final=False wait=0.859s cost=1.250s
+INFO:     ASR stream=123ca8a6 segment=160 revision=1 final=True wait=24.109s cost=0.000s
+websocket.id:1532120532240    Output Text: 而且喊的，就是跟街上咱看的有些那種，就抽風狀態，就在。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=238 revision=5 final=False wait=0.031s cost=1.859s
+INFO:     ASR stream=123ca8a6 segment=161 revision=1 final=True wait=25.468s cost=0.000s
+websocket.id:1532120532240    Output Text: 而且喊的就是跟街上咱看的有些那種，就抽風狀態，就在道德道，喊喊喊，就那個狀態一樣，就在家裏。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=238 revision=6 final=False wait=0.890s cost=2.735s
+INFO:     ASR stream=123ca8a6 segment=162 revision=1 final=True wait=27.703s cost=0.000s
+websocket.id:1532120532240    Output Text: 而且喊的，就是跟街上咱看的有些那種，就抽風狀態，就在。到得到，喊喊喊，就那個狀態一樣，就在家裏，就是那樣。是能。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=238 revision=9 final=False wait=0.547s cost=3.328s
+websocket.id:1532120532240    Output Text: 而且喊的就是跟街上咱看的有些那種，就抽風狀態，就在，到得到，喊喊喊，就那個狀態一樣，就在家裏就是那樣，嗯，是能聽見的。所以在這個結束下一個之前啊，我覺。
+INFO:     ASR stream=123ca8a6 segment=163 revision=1 final=True wait=30.141s cost=0.531s
+websocket.id:1532408742288    Output Text: 不應該。
+INFO:     ASR stream=a2fbad9f segment=238 revision=10 final=True wait=3.375s cost=3.766s
+INFO:     ASR stream=123ca8a6 segment=164 revision=1 final=True wait=33.938s cost=0.000s
+websocket.id:1532120532240    Output Text: 而且喊的就是跟街上咱看的有些那種，就抽風狀態，就在，到得到，喊喊喊，就那個狀態一樣，就在家裏就是那樣，嗯，是能聽見的。所以在這個結束下一個之前啊，我覺得還是疊個假，就是。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=239 revision=6 final=False wait=0.985s cost=2.375s
+INFO:     ASR stream=123ca8a6 segment=165 revision=1 final=True wait=35.813s cost=0.000s
+websocket.id:1532408742288    Output Text:
+websocket.id:1532120532240    Output Text: 我覺得這是生病了。我覺得我們能理解，啊，我覺得還是希望大家就是能，呃，正常。
+INFO:     ASR stream=a2fbad9f segment=239 revision=9 final=False wait=0.328s cost=2.750s
+websocket.id:1532120532240    Output Text: 我覺得這是生病了。我覺得我們能理解，啊，我覺得還是希望大家就是能，呃，正視這件事情，然後也保護好自己，也善待身邊的朋友。
+INFO:     ASR stream=123ca8a6 segment=166 revision=1 final=True wait=37.547s cost=0.719s
+websocket.id:1532408742288    Output Text: 最身邊兒的鏡子。
+INFO:     ASR stream=a2fbad9f segment=239 revision=10 final=True wait=2.735s cost=2.515s
+websocket.id:1532120532240    Output Text: 我覺得這是生病了。我覺得我們能理解，啊，我覺得還是希望大家就是能，呃，正視這件事情，然後也保護好自己，也善待身邊的朋友吧。啊，對。
+INFO:     ASR stream=123ca8a6 segment=167 revision=2 final=True wait=39.547s cost=0.797s
+websocket.id:1532408742288    Output Text: 我以后烦吧。
+INFO:     ASR stream=a2fbad9f segment=240 revision=3 final=True wait=3.719s cost=1.234s
+websocket.id:1532120532240    Output Text: 嗯，好。那我們接下來下一個哈。好的。
+INFO:     ASR stream=123ca8a6 segment=168 revision=2 final=True wait=40.000s cost=0.844s
+INFO:     ASR stream=a2fbad9f segment=241 revision=1 final=True wait=5.328s cost=0.000s
+websocket.id:1532408742288    Output Text: 我也以爲是會奔跑的。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=169 revision=6 final=True wait=35.531s cost=1.235s
+INFO:     ASR stream=a2fbad9f segment=242 revision=1 final=True wait=6.032s cost=0.000s
+websocket.id:1532408742288    Output Text: 然後我我那個一直罵的朋友，他就覺得說：“說不定臺南也會搬吧。”
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=170 revision=4 final=True wait=33.344s cost=1.125s
+INFO:     ASR stream=a2fbad9f segment=243 revision=1 final=True wait=6.641s cost=0.000s
+websocket.id:1532408742288    Output Text: 啊，結果什麼都沒有，什麼都沒有，可能也。
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=123ca8a6 segment=171 revision=4 final=True wait=30.969s cost=1.140s
+INFO:     ASR stream=a2fbad9f segment=244 revision=1 final=True wait=7.265s cost=0.000s
+INFO:     ASR stream=123ca8a6 segment=172 revision=1 final=True wait=31.609s cost=0.000s
+websocket.id:1532408742288    Output Text: 可那個誰，謝東傑也拿了四十四萬多票。
+websocket.id:1532120532240    Output Text:
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=245 revision=4 final=True wait=4.187s cost=1.016s
+websocket.id:1532120532240    Output Text: 第四篇：媽媽，我是你女兒啊。
+INFO:     ASR stream=123ca8a6 segment=173 revision=3 final=True wait=30.313s cost=0.875s
+websocket.id:1532408742288    Output Text: 柯志正比上一次拿了还多票。
+INFO:     ASR stream=a2fbad9f segment=246 revision=3 final=True wait=3.391s cost=0.797s
+INFO:     ASR stream=123ca8a6 segment=174 revision=1 final=True wait=31.516s cost=0.000s
+websocket.id:1532120532240    Output Text: 這是我小學二三年級時發生的事兒。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=247 revision=4 final=False wait=0.078s cost=1.172s
+websocket.id:1532120532240    Output Text: 那時候我姥姥還在世，他家和我家住在同一個小區，因爲離得非常近。
+INFO:     ASR stream=123ca8a6 segment=175 revision=9 final=True wait=24.360s cost=2.328s
+websocket.id:1532408742288    Output Text: 第二季，他上一季也是有出來選的啊。真的，就是跟晨曦麥選，晨曦麥有聯動。這一季，哦，是啊。對，哎，我我不知道。
+INFO:     ASR stream=a2fbad9f segment=247 revision=7 final=True wait=1.047s cost=2.375s
+websocket.id:1532120532240    Output Text: 那時候我姥姥還在世，他家和我家住在同一個小區，因爲離得非常近。我小時候經常跑去他家玩兒。
+INFO:     ASR stream=123ca8a6 segment=176 revision=4 final=True wait=25.922s cost=1.344s
+websocket.id:1532408742288    Output Text: 他上次有出彩選啊，我以爲是這一次而已。
+INFO:     ASR stream=a2fbad9f segment=248 revision=4 final=False wait=0.687s cost=1.500s
+websocket.id:1532120532240    Output Text: 老道家住在一樓，二樓住着一戶四川人，一家三口。
+INFO:     ASR stream=123ca8a6 segment=177 revision=1 final=True wait=27.766s cost=0.547s
+websocket.id:1532408742288    Output Text: 自己現在。
+INFO:     ASR stream=a2fbad9f segment=248 revision=6 final=False wait=0.688s cost=1.594s
+INFO:     ASR stream=123ca8a6 segment=178 revision=1 final=True wait=29.407s cost=0.000s
+websocket.id:1532120532240    Output Text: 姥姥家住在一樓，二樓住着一戶四川人，一家三口，一對夫妻和他們的小女兒。女孩兒。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=248 revision=8 final=False wait=0.235s cost=2.406s
+websocket.id:1532120532240    Output Text: 姥姥家住在一樓，二樓住着一戶四川人，一家三口，一對夫妻和他們的小女兒。女孩兒當時還在上幼兒園，好像比我小几歲。
+INFO:     ASR stream=123ca8a6 segment=179 revision=5 final=True wait=27.594s cost=1.766s
+websocket.id:1532408742288    Output Text: 就是你，就來，就講，你目前大家就有點方便，就是。
+INFO:     ASR stream=a2fbad9f segment=248 revision=9 final=True wait=4.031s cost=2.578s
+websocket.id:1532120532240    Output Text: 姥姥家住在一樓，二樓住着一戶四川人，一家三口，一對夫妻和他們的小女兒。女孩兒當時還在上幼兒園，好像比我小几歲。
+INFO:     ASR stream=123ca8a6 segment=180 revision=2 final=True wait=30.203s cost=0.891s
+websocket.id:1532408742288    Output Text: 啊，一定大家都很不爽。
+INFO:     ASR stream=a2fbad9f segment=249 revision=7 final=False wait=0.344s cost=2.390s
+websocket.id:1532120532240    Output Text: 他們一家人都很和善，所以儘管那時候年紀還小，但是對他們的印象啊，卻一直非常好。我記得他們家給女兒買過很多。
+File Transcribe Cost Time:  70.55677461624146
+INFO:     127.0.0.1:59131 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+INFO:     ASR stream=123ca8a6 segment=181 revision=6 final=True wait=27.625s cost=2.266s
+websocket.id:1532408742288    Output Text: 應該很不爽。對啊，我敢，爲什麼？所以爲什麼不太能接受，對不對？沒有，我跟你講，我覺得這個都是。
+INFO:     ASR stream=a2fbad9f segment=249 revision=10 final=True wait=1.906s cost=2.922s
+websocket.id:1532120532240    Output Text: 他們一家人都很和善，所以儘管那時候年紀還小，但是對他們的印象啊，卻一直非常好。我記得他們家給女兒買過很多童話故事書，孩子看完以後啊，如果不再需要的。
+INFO:     ASR stream=123ca8a6 segment=182 revision=4 final=True wait=29.594s cost=1.047s
+websocket.id:1532408742288    Output Text: 你看嘛，假設你是縣市首長。
+INFO:     ASR stream=a2fbad9f segment=250 revision=2 final=True wait=4.297s cost=0.703s
+INFO:     ASR stream=123ca8a6 segment=183 revision=1 final=True wait=30.828s cost=0.000s
+websocket.id:1532120532240    Output Text: 就會送給我看看。
+INFO:     ASR stream=a2fbad9f segment=251 revision=3 final=True wait=2.188s cost=0.953s
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=123ca8a6 segment=184 revision=3 final=True wait=28.906s cost=0.672s
+websocket.id:1532408742288    Output Text: 你怎麼會讓你的地區？
+websocket.id:1532120532240    Output Text: 現在回想起來，還真是非常友善的一家人。
+INFO:     ASR stream=a2fbad9f segment=252 revision=3 final=False wait=0.703s cost=1.156s
+websocket.id:1532120532240    Output Text: 事情就發生在我小學某一天的中午。因爲學校離我家。
+INFO:     ASR stream=123ca8a6 segment=185 revision=9 final=True wait=21.672s cost=2.531s
+websocket.id:1532408742288    Output Text: 有光電，就是光電板，只能蓋在水部室。你知道，因爲我跟你講，因爲我如果我是縣市長的話，我也會知道啊，我也會知道。誒。
+INFO:     ASR stream=a2fbad9f segment=252 revision=7 final=False wait=0.219s cost=2.625s
+INFO:     ASR stream=123ca8a6 segment=186 revision=1 final=True wait=26.328s cost=0.000s
+websocket.id:1532120532240    Output Text: 事情就發生在我小學某一天的中午。因爲學校離我家很遠啊，平時中午放學之後，姥姥姥爺就會來接我。那天放學後，我一進。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=252 revision=9 final=False wait=0.797s cost=2.875s
+websocket.id:1532120532240    Output Text: 事情就發生在我小學某一天的中午。因爲學校離我家很遠啊，平時中午放學之後，姥姥姥爺就會來接我。那天放學後，我一進門兒，我就發現了，哎，怎麼家裏多了一個孩子。
+INFO:     ASR stream=123ca8a6 segment=187 revision=8 final=True wait=21.562s cost=2.453s
+websocket.id:1532408742288    Output Text: 那那爲什麼？爲什麼讓他幹？你們自己，你們搞建設。好水，搞搞搞。你們自己住那邊的人，你們根本就。
+INFO:     ASR stream=a2fbad9f segment=252 revision=10 final=True wait=5.093s cost=2.985s
+websocket.id:1532120532240    Output Text: 事情就發生在我小學某一天的中午。因爲學校離我家很遠啊，平時中午放學之後，姥姥姥爺就會來接我。那天放學後，我一進門兒，我就發現了，哎，怎麼家裏多了一個孩子？哎，我一看啊。
+INFO:     ASR stream=123ca8a6 segment=188 revision=2 final=True wait=25.532s cost=0.578s
+websocket.id:1532408742288    Output Text: 這也可以。
+INFO:     ASR stream=a2fbad9f segment=253 revision=2 final=True wait=7.031s cost=0.812s
+websocket.id:1532120532240    Output Text: 是樓上那家的小女兒。
+INFO:     ASR stream=123ca8a6 segment=189 revision=10 final=True wait=16.656s cost=2.875s
+websocket.id:1532408742288    Output Text: 對啊，因爲我覺得這個一定是什麼，一定是上面說要這樣做。對啊，然後你又你又推，你又推，不對啊。因爲都也都一起的嘛，啊，你叫。
+INFO:     ASR stream=a2fbad9f segment=254 revision=3 final=True wait=8.390s cost=1.047s
+websocket.id:1532120532240    Output Text: 他不知道为什么被带到了姥姥这里。
+INFO:     ASR stream=123ca8a6 segment=190 revision=2 final=True wait=18.484s cost=0.953s
+websocket.id:1532408742288    Output Text: 這樣做啊，我退不掉。
+INFO:     ASR stream=a2fbad9f segment=255 revision=10 final=True wait=0.125s cost=2.922s
+websocket.id:1532120532240    Output Text: 看起來也不像平時那樣。我覺得非常奇怪，我就問姥姥：“哎，他怎麼來了？”姥姥告訴我說：“他家裏出事兒了。那個女孩啊，上的幼兒園，在我家對面小區的後面。”說來也怪哈，我小時候。
+INFO:     ASR stream=123ca8a6 segment=191 revision=2 final=True wait=20.703s cost=0.688s
+websocket.id:1532408742288    Output Text: 他不是反對的。
+INFO:     ASR stream=a2fbad9f segment=256 revision=3 final=False wait=0.687s cost=1.469s
+INFO:     ASR stream=123ca8a6 segment=192 revision=2 final=True wait=21.094s cost=0.859s
+websocket.id:1532120532240    Output Text: 都一直覺得那個小區有些陰森，尤其到了晚上。
+websocket.id:1532408742288    Output Text: 除非你要跟他撕破臉。
+INFO:     ASR stream=a2fbad9f segment=256 revision=5 final=False wait=0.968s cost=2.000s
+INFO:     ASR stream=123ca8a6 segment=193 revision=1 final=True wait=23.453s cost=0.000s
+websocket.id:1532120532240    Output Text: 都一直覺得那個小區有些陰森，尤其到了晚上。每次從附近經過啊，我心裏都會產生。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=256 revision=7 final=False wait=0.906s cost=1.938s
+INFO:     ASR stream=123ca8a6 segment=194 revision=1 final=True wait=24.844s cost=0.000s
+websocket.id:1532120532240    Output Text: 都一直覺得那個小區有些陰森，尤其到了晚上。每次從附近經過啊，我心裏都會產生一種非常不舒服的感覺。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=256 revision=10 final=True wait=0.250s cost=2.297s
+INFO:     ASR stream=123ca8a6 segment=195 revision=1 final=True wait=26.656s cost=0.000s
+websocket.id:1532120532240    Output Text: 我一直覺得那個小區有些陰森，尤其到了晚上。每次從附近經過啊，我心裏都會產生一種非常不舒服的感覺。當然，這也是我小時候的一種主觀的感受。
+websocket.id:1532408742288    Output Text:
+INFO:     ASR stream=a2fbad9f segment=257 revision=2 final=False wait=0.485s cost=1.125s
+websocket.id:1532120532240    Output Text: 據姥姥說，前一天晚上，女孩的媽媽。
+INFO:     ASR stream=123ca8a6 segment=196 revision=4 final=True wait=24.625s cost=1.312s
+websocket.id:1532408742288    Output Text: 所以就變成這樣。就是，不然的話，他。
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 123ca8a6-bd6a-4bd6-856c-c1d5818701ad
+INFO:     127.0.0.1:58808 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 4b3d0bae-af8c-4d75-a1e3-f5237cff7315
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     ASR stream=a2fbad9f segment=257 revision=4 final=False wait=0.875s cost=1.532s
+websocket.id:1532120532240    Output Text: 據姥姥說，前一天晚上，女孩的媽媽穿過那個小區，去幼兒園接女兒。
+INFO:     ASR stream=a2fbad9f segment=257 revision=6 final=False wait=0.390s cost=1.860s
+INFO:     ASR stream=4b3d0bae segment=1 revision=1 final=True wait=2.219s cost=0.000s
+websocket.id:1532120532240    Output Text: 據姥姥說，前一天晚上，女孩的媽媽穿過那個小區去幼兒園接女兒。母女倆回家之後啊，一切都很正常。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=257 revision=8 final=False wait=0.219s cost=2.500s
+INFO:     ASR stream=4b3d0bae segment=2 revision=1 final=True wait=4.235s cost=0.000s
+websocket.id:1532120532240    Output Text: 據姥姥說，前一天晚上，女孩的媽媽穿過那個小區去幼兒園接女兒。母女倆回家之後啊，一切都很正常。可是到了快要睡覺的時候，女孩的。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=257 revision=10 final=True wait=0.672s cost=3.203s
+INFO:     ASR stream=4b3d0bae segment=3 revision=1 final=True wait=6.937s cost=0.000s
+websocket.id:1532120532240    Output Text: 據姥姥說，前一天晚上，女孩的媽媽穿過那個小區去幼兒園接女兒。母女倆回家之後啊，一切都很正常。可是到了快要睡覺的時候，女孩的媽媽好像就突然變了一個人似的。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=258 revision=3 final=False wait=0.828s cost=1.313s
+INFO:     ASR stream=4b3d0bae segment=4 revision=1 final=True wait=7.735s cost=0.000s
+websocket.id:1532408739344    Output Text:
+websocket.id:1532120532240    Output Text: 平時那麼和善的一個人，那天晚上卻好像不再。
+INFO:     ASR stream=a2fbad9f segment=258 revision=5 final=False wait=0.047s cost=2.140s
+INFO:     ASR stream=4b3d0bae segment=5 revision=1 final=True wait=9.390s cost=0.000s
+websocket.id:1532408739344    Output Text:
+websocket.id:1532120532240    Output Text: 平時那麼和善的一個人，那天晚上卻好像不再認識自己的家人一樣，無論看見誰。
+File Transcribe Cost Time:  36.976245164871216
+INFO:     127.0.0.1:58797 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+INFO:     ASR stream=a2fbad9f segment=258 revision=7 final=False wait=0.156s cost=2.047s
+INFO:     ASR stream=4b3d0bae segment=6 revision=1 final=True wait=10.937s cost=0.000s
+websocket.id:1532120532240    Output Text: 平時那麼和善的一個人，那天晚上卻好像不再認識自己的家人一樣，無論看見誰，都會衝上去打罵性格。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=258 revision=9 final=True wait=0.328s cost=2.407s
+websocket.id:1532120532240    Output Text: 平時那麼和善的一個人，那天晚上卻好像不再認識自己的家人一樣，無論看見誰，都會衝上去打罵，性格和往常完全相反。
+INFO:     ASR stream=4b3d0bae segment=7 revision=10 final=True wait=4.079s cost=2.390s
+websocket.id:1532408739344    Output Text: 一般都會有，一的你會覺得，多少還是會有點磕到的。對啊，你不可能說，雖然經濟部跟你就說，爸爸不給我頂工啊。
+INFO:     ASR stream=a2fbad9f segment=259 revision=4 final=False wait=1.015s cost=1.375s
+websocket.id:1532120532240    Output Text: 那一晚，他們一家究竟是怎麼熬過去的？姥姥並沒有詳細的告訴我。
+INFO:     ASR stream=4b3d0bae segment=8 revision=5 final=True wait=3.109s cost=1.313s
+websocket.id:1532408739344    Output Text: 我們測起來，水質都正常，可是總是會有個陰影的。
+INFO:     ASR stream=a2fbad9f segment=259 revision=7 final=False wait=0.625s cost=1.515s
+INFO:     ASR stream=4b3d0bae segment=9 revision=1 final=True wait=5.437s cost=0.000s
+websocket.id:1532120532240    Output Text: 那一晚，他們一家究竟是怎麼熬過去的？姥姥並沒有詳細的告訴我，我只知道，到了第二天，女孩的爸爸便跑來。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=259 revision=9 final=False wait=0.078s cost=2.360s
+websocket.id:1532120532240    Output Text: 那一晚，他們一家究竟是怎麼熬過去的？姥姥並沒有詳細的告訴我，我只知道，到了第二天，女孩的爸爸便跑來找我姥爺幫忙，兩個成年人。
+INFO:     ASR stream=4b3d0bae segment=10 revision=4 final=True wait=4.000s cost=1.203s
+websocket.id:1532408739344    Output Text: 所以，到底是誰？誰想說要做這件事情？
+INFO:     ASR stream=a2fbad9f segment=259 revision=10 final=True wait=2.610s cost=2.219s
+websocket.id:1532120532240    Output Text: 那一晚，他們一家究竟是怎麼熬過去的？姥姥並沒有詳細的告訴我，我只知道，到了第二天，女孩的爸爸便跑來找我姥爺幫忙，兩個成年人一起上前。
+INFO:     ASR stream=4b3d0bae segment=11 revision=4 final=True wait=3.688s cost=1.390s
+websocket.id:1532408739344    Output Text: 你看北部，是因爲正南不同，所以擋下。對。
+INFO:     ASR stream=a2fbad9f segment=260 revision=6 final=True wait=0.828s cost=1.719s
+INFO:     ASR stream=4b3d0bae segment=12 revision=1 final=True wait=6.266s cost=0.000s
+websocket.id:1532120532240    Output Text: 竟然很難控制住那個女人。她一邊劇烈掙扎，一邊不停地大喊：“我是個女鬼。”
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=261 revision=2 final=False wait=0.469s cost=0.891s
+INFO:     ASR stream=4b3d0bae segment=13 revision=1 final=True wait=6.657s cost=0.000s
+websocket.id:1532408739344    Output Text:
+websocket.id:1532120532240    Output Text: 後來似乎還喊了很多話。
+INFO:     ASR stream=a2fbad9f segment=261 revision=3 final=False wait=0.313s cost=0.843s
+websocket.id:1532120532240    Output Text: 後來似乎還喊了很多話，但具體內容我已經。
+INFO:     ASR stream=4b3d0bae segment=14 revision=8 final=True wait=0.015s cost=1.750s
+websocket.id:1532408739344    Output Text: 啊，對啊，是誰要提議說要蓋？用這個當然是經濟部啊。但是，他也會喝到啊，爲什麼他要這樣想？
+INFO:     ASR stream=a2fbad9f segment=261 revision=4 final=True wait=2.015s cost=1.328s
+websocket.id:1532120532240    Output Text: 後來似乎還喊了很多話，但具體內容我已經記不清了。
+INFO:     ASR stream=4b3d0bae segment=15 revision=3 final=False wait=0.015s cost=1.188s
+websocket.id:1532408739344    Output Text: 他他在北部啊，不是啊，但是他本來也想要。
+INFO:     ASR stream=a2fbad9f segment=262 revision=4 final=False wait=0.406s cost=1.187s
+websocket.id:1532120532240    Output Text: 小孩站在一旁，哭着對他說：“媽媽，我是你女兒啊！你不認識我。”
+INFO:     ASR stream=4b3d0bae segment=15 revision=5 final=True wait=0.781s cost=1.454s
+websocket.id:1532408739344    Output Text: 他他他，在北部啊，不是啊，但是他本來也想要北部，也要蓋啊。
+INFO:     ASR stream=a2fbad9f segment=262 revision=6 final=False wait=1.047s cost=1.750s
+websocket.id:1532120532240    Output Text: 小孩站在一旁，哭着對他說：“媽媽，我是你女兒啊，你不認識我了嗎？”可是那個女人還是不認他。
+INFO:     ASR stream=4b3d0bae segment=16 revision=3 final=False wait=0.875s cost=1.171s
+websocket.id:1532408739344    Output Text: 你不覺得沒有電呢？你不覺得那個人真的很白。
+INFO:     ASR stream=a2fbad9f segment=262 revision=9 final=False wait=0.812s cost=2.704s
+websocket.id:1532120532240    Output Text: 小孩站在一旁，哭着對他說：“媽媽，我是你女兒啊，你不認識我了嗎？”可是那個女人還是不認他。當時他險些傷到身邊的人，後來啊，只能被送。
+INFO:     ASR stream=4b3d0bae segment=16 revision=7 final=True wait=1.032s cost=2.421s
+websocket.id:1532408739344    Output Text: 你不覺得？因爲沒有電呢。你不覺得那個人真的很白癡？因爲沒有電，他們一定要這樣子。他們把核能去掉。
+INFO:     ASR stream=a2fbad9f segment=262 revision=10 final=True wait=4.921s cost=2.860s
+websocket.id:1532120532240    Output Text: 小孩站在一旁，哭着對他說：“媽媽，我是你女兒啊，你不認識我了嗎？”可是那個女人還是不認他。當時他險些傷到身邊的人，後來啊，只能被送去醫院。家裏。
+INFO:     ASR stream=4b3d0bae segment=17 revision=2 final=True wait=4.453s cost=0.953s
+websocket.id:1532408739344    Output Text: 是啊，節目多帶一點水，比較重要。
+INFO:     ASR stream=a2fbad9f segment=263 revision=8 final=False wait=0.531s cost=2.797s
+INFO:     ASR stream=4b3d0bae segment=18 revision=1 final=True wait=7.688s cost=0.000s
+websocket.id:1532120532240    Output Text: 時間啊，沒人照顧這個孩子，所以小女孩兒被暫時接到了我姥姥家。她在這裏住了大概三五天啊，之後纔回到自己的家。又過了一段時間，那個女。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=263 revision=10 final=True wait=1.297s cost=2.984s
+websocket.id:1532120532240    Output Text: 時間啊，沒人照顧這個孩子，所以小女孩兒被暫時接到了我姥姥家。她在這裏住了大概三五天啊，之後纔回到自己的家。又過了一段時間，那個女人也回來了。姥姥擔心她身。
+INFO:     ASR stream=4b3d0bae segment=19 revision=10 final=True wait=0.375s cost=24.000s
+websocket.id:1532408739344    Output Text: 那個那個，這光電視，那個，這光電視，對，光電視，光電視泡的啥？一個，好，好
+INFO:     ASR stream=a2fbad9f segment=264 revision=10 final=True wait=18.015s cost=3.172s
+websocket.id:1532120532240    Output Text: 體沒有完全恢復啊，便去樓上照顧他。我當時不懂事兒，也跟着上去看了。那是整件事情裏我親眼看到的一幕。他精神狀態非常非常差，整個人看起來非常疲憊。
+INFO:     ASR stream=4b3d0bae segment=20 revision=4 final=True wait=23.578s cost=1.578s
+websocket.id:1532408739344    Output Text: 真的有，真的有，有些實在確實是這樣子，真的沒。
+INFO:     ASR stream=a2fbad9f segment=265 revision=10 final=True wait=12.547s cost=2.985s
+websocket.id:1532120532240    Output Text: 見到我以後，他似乎像往常一樣對我笑了一下，但也只是僵硬地擠出了一個笑容。我站在那兒，突然就覺得眼前這個人既熟悉又陌生。我沒有敢多問，便很。
+INFO:     ASR stream=4b3d0bae segment=21 revision=10 final=True wait=17.907s cost=3.250s
+websocket.id:1532408739344    Output Text: 唐山也就習慣是這樣，就剩就剩叫我帶一瓶那個方便水給他喝啊。就他說：“看你拿杯子，想倒一瓶，倒一杯水給你，倒一杯茶給你，你知道嗎？”
+INFO:     ASR stream=a2fbad9f segment=266 revision=10 final=True wait=8.469s cost=3.515s
+websocket.id:1532120532240    Output Text: 快離開了。從那以後，大人們好像都在刻意迴避這件事兒，沒有人再主動提起了。那一家人的生活似乎也慢慢恢復了正常。後來我實在忍不住啊，又問過姥姥和。
+INFO:     ASR stream=4b3d0bae segment=22 revision=10 final=True wait=14.453s cost=3.203s
+websocket.id:1532408739344    Output Text: 他講講而已哈。你昨天他去拿了一個紙杯裝一堆水，我說：“來，我光念水，我從那邊帶過來，給我喝。”
+File Transcribe Cost Time:  36.51085376739502
+INFO:     127.0.0.1:55717 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+INFO:     ASR stream=a2fbad9f segment=267 revision=7 final=True wait=8.172s cost=2.485s
+INFO:     ASR stream=4b3d0bae segment=23 revision=1 final=True wait=19.625s cost=0.000s
+websocket.id:1532120532240    Output Text: 老爺，樓上的阿姨的事情，最後到底是怎麼解決的？他們只告訴我，家裏後來請了一個高僧啊，做法事。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=268 revision=10 final=True wait=0.453s cost=2.750s
+INFO:     ASR stream=4b3d0bae segment=24 revision=1 final=True wait=21.860s cost=0.000s
+websocket.id:1532120532240    Output Text: 除此之外，他們便不肯再多說了。至於法師是在哪兒請的人，具體做了什麼，我一直都不清楚。我也把這件事情講給過媽媽聽，媽媽聽完之後啊，告訴我那個女人可能是因爲。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=269 revision=3 final=False wait=0.078s cost=1.297s
+websocket.id:1532120532240    Output Text: 壓力太大了，精神狀態出現了問題。但我一直覺得。
+INFO:     ASR stream=4b3d0bae segment=25 revision=5 final=True wait=18.204s cost=1.546s
+websocket.id:1532408739344    Output Text: 他故意裏面還用一點顏色，光綠色就這個顏色啊。
+INFO:     ASR stream=a2fbad9f segment=269 revision=5 final=False wait=0.828s cost=1.594s
+websocket.id:1532120532240    Output Text: 壓力太大了，精神狀態出現了問題。但我一直覺得，媽媽那樣說，是因爲擔心我年齡比較小。
+INFO:     ASR stream=4b3d0bae segment=26 revision=5 final=True wait=16.734s cost=1.125s
+websocket.id:1532408739344    Output Text: 黃好面，姜好面。
+INFO:     ASR stream=a2fbad9f segment=269 revision=8 final=False wait=0.484s cost=2.094s
+websocket.id:1532120532240    Output Text: 壓力太大了，精神狀態出現了問題。但我一直覺得媽媽那樣說，是因爲擔心我年齡比較小啊，年紀比較小，聽了以後會害怕。當時。
+INFO:     ASR stream=4b3d0bae segment=27 revision=1 final=True wait=18.906s cost=0.437s
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=269 revision=10 final=True wait=1.031s cost=2.766s
+INFO:     ASR stream=4b3d0bae segment=28 revision=1 final=True wait=21.625s cost=0.000s
+websocket.id:1532120532240    Output Text: 壓力太大了，精神狀態出現了問題。但我一直覺得，媽媽那樣說，是因爲擔心我年齡比較小啊，年紀比較小，聽了以後會害怕。當時，這究竟是不是一次由壓力會。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=270 revision=3 final=False wait=0.703s cost=1.312s
+INFO:     ASR stream=4b3d0bae segment=29 revision=1 final=True wait=22.437s cost=0.000s
+websocket.id:1532408739344    Output Text:
+websocket.id:1532120532240    Output Text: 疾病引起的異常，我無法判斷。那做法是和他。
+INFO:     ASR stream=a2fbad9f segment=270 revision=4 final=False wait=1.000s cost=1.641s
+websocket.id:1532120532240    Output Text: 疾病引起的異常，我無法判斷。那做法是和他後來恢復之間。
+INFO:     ASR stream=4b3d0bae segment=30 revision=3 final=True wait=21.203s cost=1.047s
+websocket.id:1532408739344    Output Text: 唉，很不爽。唉，說唉。
+INFO:     ASR stream=a2fbad9f segment=270 revision=7 final=False wait=0.563s cost=1.734s
+websocket.id:1532120532240    Output Text: 疾病引起的異常，我無法判斷。那做法是和他後來恢復之間是否真的存在關係，我同樣無法確認。我只。
+INFO:     ASR stream=4b3d0bae segment=31 revision=8 final=True wait=16.578s cost=2.250s
+websocket.id:1532408739344    Output Text: 哎，好像還不錯哦，蠻甘甜的，還蠻甜的啊，它是有彈力。好啊，這是天冷名茶。
+INFO:     ASR stream=a2fbad9f segment=270 revision=10 final=True wait=1.500s cost=2.578s
+websocket.id:1532120532240    Output Text: 疾病引起的異常，我無法判斷。那做法是和他後來恢復之間是否真的存在關係，我同樣無法確認。我只知道，姥姥是一個非常實在的人，他平時從來不編故。
+INFO:     ASR stream=4b3d0bae segment=32 revision=2 final=True wait=19.828s cost=0.610s
+websocket.id:1532408739344    Output Text: 對啊。
+INFO:     ASR stream=a2fbad9f segment=271 revision=3 final=True wait=2.110s cost=0.921s
+INFO:     ASR stream=4b3d0bae segment=33 revision=1 final=True wait=20.828s cost=0.000s
+websocket.id:1532120532240    Output Text: 故事也不會拿這種事情嚇唬孩子。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=272 revision=2 final=False wait=0.937s cost=0.985s
+INFO:     ASR stream=4b3d0bae segment=34 revision=1 final=True wait=21.313s cost=0.000s
+websocket.id:1532408739344    Output Text:
+websocket.id:1532120532240    Output Text: 所以，他當年告訴我那些經過。
+INFO:     ASR stream=a2fbad9f segment=272 revision=3 final=False wait=0.891s cost=1.187s
+websocket.id:1532120532240    Output Text: 所以，他當年告訴我那些經過，我一直都很。
+INFO:     ASR stream=4b3d0bae segment=35 revision=2 final=True wait=21.297s cost=0.438s
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=272 revision=5 final=False wait=0.500s cost=1.187s
+INFO:     ASR stream=4b3d0bae segment=36 revision=1 final=True wait=22.437s cost=0.000s
+websocket.id:1532120532240    Output Text: 所以他當年告訴我那些經過，我一直都很相信。直到現在，每當我想起。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=272 revision=6 final=False wait=0.625s cost=1.563s
+INFO:     ASR stream=4b3d0bae segment=37 revision=1 final=True wait=23.515s cost=0.000s
+websocket.id:1532120532240    Output Text: 所以他當年告訴我那些經過，我一直都很相信。直到現在，每當我想起這件事兒，腦海裏。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=272 revision=8 final=False wait=0.218s cost=1.938s
+websocket.id:1532120532240    Output Text: 所以他當年告訴我那些經過，我一直都很相信。直到現在，每當我想起這件事兒，腦海裏最先出現的還是那個平時。
+INFO:     ASR stream=4b3d0bae segment=38 revision=5 final=True wait=20.453s cost=1.344s
+websocket.id:1532408739344    Output Text: 人家是那個咖啡豆，說是浙江嘛，那個吧。
+INFO:     ASR stream=a2fbad9f segment=272 revision=10 final=True wait=1.406s cost=2.328s
+websocket.id:1532120532240    Output Text: 所以，他當年告訴我那些經過，我一直都很相信。直到現在，每當我想起這件事兒，腦海裏最先出現的還是那個平時十分和善的女人，以及她恢復。
+INFO:     ASR stream=4b3d0bae segment=39 revision=7 final=True wait=17.562s cost=1.875s
+websocket.id:1532408739344    Output Text: 丟一點，昨天沒喝完的那個咖啡。啊，我是喝喝了茶，然後你要給。
+INFO:     ASR stream=a2fbad9f segment=273 revision=4 final=True wait=2.406s cost=1.156s
+INFO:     ASR stream=4b3d0bae segment=40 revision=1 final=True wait=20.093s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=274 revision=1 final=True wait=3.047s cost=0.000s
+INFO:     ASR stream=4b3d0bae segment=41 revision=1 final=True wait=19.531s cost=0.000s
+INFO:     ASR stream=a2fbad9f segment=275 revision=1 final=True wait=2.515s cost=0.000s
+INFO:     ASR stream=4b3d0bae segment=42 revision=1 final=True wait=19.031s cost=0.000s
+websocket.id:1532120532240    Output Text: 後看見我，是勉強擠出的那個笑容。
+websocket.id:1532408739344    Output Text:
+websocket.id:1532408739344    Output Text:
+websocket.id:1532408739344    Output Text:
+websocket.id:1532120532240    Output Text:
+websocket.id:1532120532240    Output Text:
+INFO:     ASR stream=a2fbad9f segment=276 revision=2 final=False wait=0.437s cost=1.000s
+websocket.id:1532120532240    Output Text: 嗯，像這種，我覺得，嗯。
+INFO:     ASR stream=4b3d0bae segment=43 revision=7 final=True wait=13.062s cost=1.625s
+websocket.id:1532408739344    Output Text: 有嗎？他講，OK嗎？我剛，我剛想看那個用二十四年的轉率，很棒。
+INFO:     ASR stream=a2fbad9f segment=276 revision=4 final=False wait=1.031s cost=1.500s
+INFO:     ASR stream=4b3d0bae segment=44 revision=1 final=True wait=15.718s cost=0.000s
+websocket.id:1532120532240    Output Text: 嗯，像這種，我覺得，嗯，有些時候你會不會也有那種，就是。
+websocket.id:1532408739344    Output Text:
+INFO:     ASR stream=a2fbad9f segment=276 revision=6 final=False wait=0.484s cost=1.750s
+websocket.id:1532120532240    Output Text: 嗯，像這種，我覺得，嗯，有些時候你會不會也有那種，就是呃，路過一片區域或者什麼，我。
+INFO:     ASR stream=4b3d0bae segment=45 revision=6 final=True wait=11.625s cost=1.782s
+websocket.id:1532408739344    Output Text: 二十四秒。對啊，是去命的嗎？誒，對，這邊cost，它有一個二十四秒。
+待處理音訊或結果過多。 1013
+INFO:     STT WS closed: 4b3d0bae-af8c-4d75-a1e3-f5237cff7315
+INFO:     127.0.0.1:49363 - "WebSocket /v1/audio_transcribe" [accepted]
+INFO:     connection open
+INFO:     Client connected: 18f39cf5-1e1c-4852-9e5c-a60e130aa9b0
+INFO:     shared_model_dir: C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\models
+whisper_vad_init_from_file_with_params: loading VAD model from 'C:\maochun\mct-winui-speechtrack\mct-winui-speechtrack\SpeechTrack\SpeechTrack\SpeechTrack\models\ggml-silero-v5.1.2.bin'
+whisper_vad_init_with_params: model type: silero-16k
+whisper_vad_init_with_params: model version: 5.1.2
+whisper_vad_init_with_params: n_encoder_layers = 4
+whisper_vad_init_with_params: encoder_in_channels[0] = 129
+whisper_vad_init_with_params: encoder_in_channels[1] = 128
+whisper_vad_init_with_params: encoder_in_channels[2] = 64
+whisper_vad_init_with_params: encoder_in_channels[3] = 64
+whisper_vad_init_with_params: encoder_out_channels[0] = 128
+whisper_vad_init_with_params: encoder_out_channels[1] = 64
+whisper_vad_init_with_params: encoder_out_channels[2] = 64
+whisper_vad_init_with_params: encoder_out_channels[3] = 128
+whisper_vad_init_with_params: lstm_input_size = 128
+whisper_vad_init_with_params: lstm_hidden_size = 128
+whisper_vad_init_with_params: final_conv_in = 128
+whisper_vad_init_with_params: final_conv_out = 1
+whisper_vad_init_with_params:          CPU total size =     0.88 MB
+whisper_vad_init_with_params: model size    =    0.88 MB
+whisper_backend_init_gpu: no GPU found
+whisper_vad_init_context: compute buffer (VAD)   =    2.12 MB
+INFO:     ASR stream=a2fbad9f segment=276 revision=9 final=True wait=1.704s cost=2.281s
+websocket.id:1532120532240    Output Text: 嗯，像這種，我覺得，嗯，有些時候你會不會也有那種，就是呃，路過一片區域或者什麼，我小區，你覺得這地兒的磁場。
+INFO:     ASR stream=a2fbad9f segment=277 revision=3 final=False wait=0.922s cost=1.234s
+INFO:     ASR stream=18f39cf5 segment=1 revision=1 final=True wait=1.969s cost=0.000s
+websocket.id:1532120659728    Output Text:
+websocket.id:1532120532240    Output Text: 呃，感覺不太一樣。我不知道你第一次接觸到這個。
+INFO:     ASR stream=a2fbad9f segment=277 revision=5 final=False wait=0.094s cost=1.797s
+INFO:     ASR stream=18f39cf5 segment=2 revision=1 final=True wait=3.266s cost=0.000s
+websocket.id:1532120532240    Output Text: 呃，感覺不太一樣。我不知道你第一次接觸到這個網生的人是什麼時候。你要說真的。
+websocket.id:1532120659728    Output Text:
+INFO:     ASR stream=a2fbad9f segment=277 revision=6 final=False wait=0.875s cost=1.953s
+websocket.id:1532120532240    Output Text: 呃，感覺不太一樣。我不知道你第一次接觸到這個網生的人是什麼時候。你要說，真的有一點印象了。
+INFO:     ASR stream=18f39cf5 segment=3 revision=4 final=True wait=1.781s cost=1.360s
+websocket.id:1532120659728    Output Text: 你看這邊這一句就很很久。哎，爲什麼？
+INFO:     Client disconnected: a2fbad9f-98e8-4e81-8739-60a91c88e230, code=1000
+INFO:     STT WS closed: a2fbad9f-98e8-4e81-8739-60a91c88e230
+INFO:     Client disconnected: 18f39cf5-1e1c-4852-9e5c-a60e130aa9b0, code=1000
+INFO:     STT WS closed: 18f39cf5-1e1c-4852-9e5c-a60e130aa9b0
+INFO:     ASR stream=a2fbad9f segment=277 revision=9 final=False wait=1.063s cost=2.328s
+File Transcribe Cost Time:  31.999451398849487
+INFO:     127.0.0.1:49364 - "POST /v1/file_transcribe HTTP/1.1" 200 OK
+File Transcribe Cost Time:  0.8874111175537109
+INFO:     127.0.0.1:49364 - "POST /v1/file_transcribe HTTP/1.1" 200 OK

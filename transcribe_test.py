@@ -46,6 +46,7 @@ import numpy as np
 import soundfile as sf
 import time
 import os
+from crispasr._binding import _find_lib
 
 # 限制 ggml Vulkan 只能看到 Intel GPU
 os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
@@ -70,20 +71,22 @@ def load_audio(audio_path: str) -> np.ndarray:
 
 
 # audio = load_audio("audio\\10s_test.wav")
-# audio = load_audio("audio\\20260408140049_20m_3.wav")
-audio = load_audio("audio\\Batch3266636984.wav")
+audio = load_audio("audio\\20260408140049_20m_3.wav")
+# audio = load_audio("audio\\Batch3266636984.wav")
 # audio = load_audio("audio\\Batch3266636984_clean.wav")
 
 start = time.time()
 # s = Session("./models/qwen3-asr-0.6b-q4_k.gguf")
+library_path = _find_lib()
 s = Session(
-    # "./models/rumble-2-flash-q4_k.gguf",
-    "./models/qwen3-asr-0.6b-q4_k.gguf",
-    backend="qwen3",
-    n_threads=4,
-    use_gpu=False,
+    "./models/rumble-2-flash-q4_k.gguf",
+    # "./models/qwen3-asr-0.6b-q4_k.gguf",
+    # backend="qwen3",
+    # n_threads=4,
+    use_gpu=True,
+    lib_path=library_path,
     flash_attn=True,
-    n_gpu_layers=-1,
+    n_gpu_layers=None,
 )
 s.set_beam_size(1)
 # set_gpu_backend("vulkan")

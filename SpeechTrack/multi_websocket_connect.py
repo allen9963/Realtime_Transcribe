@@ -3,7 +3,8 @@
 import asyncio
 import ctypes
 import sys
-from contextlib import ExitStack, asynccontextmanager, contextmanager, suppress
+from collections import deque
+from contextlib import ExitStack, asynccontextmanager, contextmanager, suppress, AsyncExitStack
 from dataclasses import dataclass, field
 import json
 import logging
@@ -34,6 +35,7 @@ from langdetect import detect
 # print("translation_commands:", translation_commands.__module__)
 
 import dotenv
+from concurrent.futures import ThreadPoolExecutor
 
 ENV_PATH = Path(__file__).resolve().parent / ".env"
 print(ENV_PATH)
@@ -53,9 +55,12 @@ SEGMENT_BYTES = FRAME_BYTES * 320
 SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
+MAX_PENDING_RESULTS = 32
+MAX_PENDING_FINALS = 16
+REALTIME_ASR_TIMEOUT = 30.0
 
-# PROJECT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = Path(sys.executable).parent
+PROJECT_DIR = Path(__file__).resolve().parent
+# PROJECT_DIR = Path(sys.executable).parent
 # print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
@@ -211,6 +216,176 @@ class ModelProcess:
         self._process = None
 
 
+@dataclass(frozen=True)
+class ASRTask:
+    stream_id: str
+    segment_id: int
+    revision: int
+    pcm: bytes
+    final: bool
+    created_at: float = field(default_factory=time.monotonic)
+
+
+@dataclass(frozen=True)
+class ASRResult:
+    task: ASRTask
+    text: str
+
+
+@dataclass
+class StreamJobs:
+    latest_partial: ASRTask | None = None
+    final_queue: deque[ASRTask] = field(default_factory=deque)
+    results: asyncio.Queue = field(
+        default_factory=lambda: asyncio.Queue(maxsize=MAX_PENDING_RESULTS)
+    )
+    in_flight: bool = False
+    input_done: bool = False
+    end_sent: bool = False
+    failed: bool = False
+
+
+class ASRScheduler:
+    """主程序單一 Event Loop 使用；只有一個 ASR 消費者。"""
+
+    def __init__(self, state):
+        self.state = state
+        self.streams: dict[str, StreamJobs] = {}
+        self.event = asyncio.Event()
+        self.worker: asyncio.Task | None = None
+        self.stopping = False
+        self.running_task: ASRTask | None = None
+
+    def start(self):
+        self.worker = asyncio.create_task(self.run())
+
+    def register(self, stream_id: str) -> asyncio.Queue:
+        if self.stopping or stream_id in self.streams:
+            raise ModelWorkerError("無法註冊音訊串流")
+        jobs = StreamJobs()
+        self.streams[stream_id] = jobs
+        return jobs.results
+
+    def unregister(self, stream_id: str):
+        self.streams.pop(stream_id, None)
+
+    def submit(self, task: ASRTask):
+        jobs = self.streams[task.stream_id]
+        if self.stopping or jobs.failed or jobs.input_done:
+            raise ModelWorkerError("此音訊串流已停止接收任務")
+
+        if task.final:
+            if len(jobs.final_queue) >= MAX_PENDING_FINALS:
+                raise asyncio.QueueFull("Final 任務積壓過多")
+            # 只丟棄同段落、尚未執行的 Partial。
+            partial = jobs.latest_partial
+            if partial is not None and partial.segment_id == task.segment_id:
+                jobs.latest_partial = None
+            jobs.final_queue.append(task)
+        else:
+            # 每一路只保留自己最新的 Partial，不覆蓋其他 Client。
+            jobs.latest_partial = task
+        self.event.set()
+
+    def next_task(self):
+        # Dictionary 保留插入順序；選中的 Client 移到最後。
+        for stream_id in list(self.streams):
+            jobs = self.streams[stream_id]
+            if jobs.failed or jobs.in_flight:
+                continue
+            if jobs.final_queue:
+                task = jobs.final_queue.popleft()
+            elif jobs.latest_partial is not None:
+                task = jobs.latest_partial
+                jobs.latest_partial = None
+            else:
+                continue
+            self.streams.pop(stream_id)  # 取出第一個stream_id的task
+            self.streams[stream_id] = jobs # 把第一個stream_id的task放到最後面
+            jobs.in_flight = True
+            return task, jobs
+        return None
+
+    def fail_stream(self, jobs: StreamJobs, error: Exception):
+        jobs.failed = True
+        jobs.latest_partial = None
+        jobs.final_queue.clear()
+        # 過載或故障時明確終止該路，避免阻塞全域 Scheduler。
+        while not jobs.results.empty():
+            jobs.results.get_nowait()
+        jobs.results.put_nowait(error)
+
+    def deliver(self, jobs: StreamJobs, result):
+        if jobs.failed:
+            return
+        if jobs.results.full():
+            self.fail_stream(jobs, asyncio.QueueFull("轉錄結果積壓過多"))
+        else:
+            jobs.results.put_nowait(result)
+
+    def finish_stream(self, stream_id: str):
+        jobs = self.streams.get(stream_id)
+        if jobs is not None:
+            jobs.input_done = True
+            self.maybe_finish(jobs)
+
+    def maybe_finish(self, jobs: StreamJobs):
+        if (
+            jobs.input_done and not jobs.in_flight
+            and jobs.latest_partial is None and not jobs.final_queue
+            and not jobs.end_sent and not jobs.failed
+        ):
+            jobs.end_sent = True
+            self.deliver(jobs, None)
+
+    async def run(self):
+        while not self.stopping:
+            selected = self.next_task()
+            if selected is None:
+                self.event.clear()
+                await self.event.wait()
+                continue
+
+            task, jobs = selected
+            self.running_task = task
+            model = self.state.model
+            start_time = time.monotonic()
+            try:
+                # 保留原本極短 Final 不送入模型的行為。
+                if task.final and len(task.pcm) <= SILENCE_BYTES:
+                    text = ""
+                else:
+                    text = await run_in_threadpool(
+                        model.call, "recognize", task.pcm,
+                        timeout=REALTIME_ASR_TIMEOUT,
+                    )
+                logger.info(
+                    "ASR stream=%s segment=%s revision=%s final=%s wait=%.3fs cost=%.3fs",
+                    task.stream_id[:8], task.segment_id, task.revision, task.final,
+                    start_time - task.created_at, time.monotonic() - start_time,
+                )
+                if self.streams.get(task.stream_id) is jobs:
+                    self.deliver(jobs, ASRResult(task, text))
+            except Exception as error:
+                # 共用模型已死亡時，所有已註冊的 Client 都應收到錯誤。
+                if not model.is_alive():
+                    for active in self.streams.values():
+                        self.fail_stream(active, ModelWorkerError(str(error)))
+                elif self.streams.get(task.stream_id) is jobs:
+                    self.fail_stream(jobs, ModelWorkerError(str(error)))
+            finally:
+                jobs.in_flight = False
+                self.running_task = None
+                if self.streams.get(task.stream_id) is jobs:
+                    self.maybe_finish(jobs)
+
+    async def close(self):
+        self.stopping = True
+        self.event.set()
+        if self.worker is not None:
+            await self.worker
+
+
 def resolve_model_file(filename: str, shared_model_dir: Path) -> Path:
     """從程式旁或工作區既有的模型目錄取得 CrispASR 相容權重。"""
     # print("shared_model_dir: ",shared_model_dir)
@@ -285,6 +460,64 @@ def open_streaming_vad(library: ctypes.CDLL, model_path: Path):
     finally:
         free_vad(handle)
 
+
+class VADService:
+    """獨立 CPU Thread 管理各路 VAD；不走 ASR Pipe。"""
+
+    def __init__(self):
+        self.library = None
+        self.contexts = {}
+        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="VAD")
+
+    async def _run(self, function, *args):
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(self.executor, function, *args)
+
+    def _start(self, stream_id: str):
+        from crispasr._binding import _find_lib
+
+        if self.library is None:
+            self.library = ctypes.CDLL(_find_lib())
+        vad_path = resolve_model_file(VAD_MODEL_NAME, PROJECT_DIR.parent / "models")
+        if stream_id in self.contexts:
+            raise RuntimeError("VAD Context 已存在")
+        resources = ExitStack()
+        try:
+            score = resources.enter_context(open_streaming_vad(self.library, vad_path))
+        except Exception:
+            resources.close()
+            raise
+        self.contexts[stream_id] = resources, score
+
+    def _score(self, stream_id: str, frame: bytes):
+        _, score = self.contexts[stream_id]
+        samples = np.frombuffer(frame, dtype="<i2").astype(np.float32) / 32768.0
+        return score(samples)
+
+    def _stop(self, stream_id: str):
+        context = self.contexts.pop(stream_id, None)
+        if context is not None:
+            resources, _ = context
+            resources.close()
+
+    async def start(self, stream_id: str):
+        await self._run(self._start, stream_id)
+
+    async def score(self, stream_id: str, frame: bytes):
+        return await self._run(self._score, stream_id, frame)
+
+    async def stop(self, stream_id: str):
+        await self._run(self._stop, stream_id)
+
+    def _close_all(self):
+        for stream_id in list(self.contexts):
+            self._stop(stream_id)
+
+    async def close(self):
+        try:
+            await self._run(self._close_all)
+        finally:
+            await run_in_threadpool(self.executor.shutdown, wait=True)
 
 @contextmanager
 def asr_commands(name: str, file_only: bool = False):
@@ -483,6 +716,9 @@ class ModelState:
         self.model = model
         self.lock = asyncio.Lock()
         self.recording = False
+        self.vad = VADService()
+        self.scheduler = ASRScheduler(self)
+        self.active_recordings: dict[str, "Recording"] = {}
         # 首次收到音檔時才啟動子程序，音檔請求用自己的鎖排隊。
         self.file_model: ModelProcess | None = None
         self.file_model_name: str | None = None
@@ -530,47 +766,81 @@ class ModelState:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """服務啟動時只預載預設 ASR 模型。"""
-    asr = await run_in_threadpool(ModelProcess, "SpeechTrack-ASR", asr_commands, DEFAULT_ASR_MODEL)
-    # asr = await run_in_threadpool(
-    #     ModelProcess,
-    #     "SpeechTrack-ASR",
-    #     asr_commands,
-    #     DEFAULT_ASR_MODEL,
-    #     str(MODEL_DIR),
-    #     SAMPLE_RATE,
-    # )
-    state = ModelState(asr, DEFAULT_ASR_MODEL)
-    app.state.asr = state
-    # 空字串代表不翻譯，翻譯模型在第一筆翻譯時才載入。
-    app.state.translate_target_language = ""
-    app.state.translation_model = await run_in_threadpool(ModelProcess, "SpeechTrack-MT", translation_commands)
-    # app.state.translation_model = await run_in_threadpool(
-    #     ModelProcess,
-    #     "SpeechTrack-MT",
-    #     translation_commands,
-    #     str(MODEL_DIR),
-    #     LANGUAGE_RELATION,
-    # )
-    app.state.translation_lock = asyncio.Lock()
+    # asr = await run_in_threadpool(ModelProcess, "SpeechTrack-ASR", asr_commands, DEFAULT_ASR_MODEL)
+    # # asr = await run_in_threadpool(
+    # #     ModelProcess,
+    # #     "SpeechTrack-ASR",
+    # #     asr_commands,
+    # #     DEFAULT_ASR_MODEL,
+    # #     str(MODEL_DIR),
+    # #     SAMPLE_RATE,
+    # # )
+    # state = ModelState(asr, DEFAULT_ASR_MODEL)
+    # app.state.asr = state
+    # # 空字串代表不翻譯，翻譯模型在第一筆翻譯時才載入。
+    # app.state.translate_target_language = ""
+    # app.state.translation_model = await run_in_threadpool(ModelProcess, "SpeechTrack-MT", translation_commands)
+    # # app.state.translation_model = await run_in_threadpool(
+    # #     ModelProcess,
+    # #     "SpeechTrack-MT",
+    # #     translation_commands,
+    # #     str(MODEL_DIR),
+    # #     LANGUAGE_RELATION,
+    # # )
+    # app.state.translation_lock = asyncio.Lock()
+    #
+    # try:
+    #     # 即時轉錄的譯文走同一個 FastAPI 服務的翻譯端點。
+    #     transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
+    #     async with httpx.AsyncClient(transport=transport, base_url="http://speechtrack") as client:
+    #         app.state.translation_client = client
+    #         yield
+    # finally:
+    #     try:
+    #         translation_model = app.state.translation_model
+    #         if translation_model is not None:
+    #             await run_in_threadpool(translation_model.close)
+    #     finally:
+    #         try:
+    #             # 服務結束時釋放已啟動的音檔子程序。
+    #             if state.file_model is not None:
+    #                 await run_in_threadpool(state.file_model.close)
+    #         finally:
+    #             await run_in_threadpool(state.model.close)
+    async with AsyncExitStack() as resources:
+        asr = await run_in_threadpool(ModelProcess, "SpeechTrack-ASR", asr_commands, DEFAULT_ASR_MODEL)
 
-    try:
-        # 即時轉錄的譯文走同一個 FastAPI 服務的翻譯端點。
+        state = None
+
+        async def close_current_asr():
+            await run_in_threadpool((state.model if state is not None else asr).close)
+
+        resources.push_async_callback(close_current_asr)
+        state = ModelState(asr, DEFAULT_ASR_MODEL)
+        app.state.asr = state
+        resources.push_async_callback(state.vad.close)
+
+        async def close_file_model():
+            if state.file_model is not None:
+                await run_in_threadpool(state.file_model.close)
+
+        resources.push_async_callback(close_file_model)
+        app.state.translate_target_language = ""
+        app.state.translation_model = await run_in_threadpool(
+            ModelProcess, "SpeechTrack-MT", translation_commands
+        )
+        resources.push_async_callback(run_in_threadpool, app.state.translation_model.close)
+        app.state.translation_lock = asyncio.Lock()
+
+        app.state.translation_lock = asyncio.Lock()
         transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
-        async with httpx.AsyncClient(transport=transport, base_url="http://speechtrack") as client:
-            app.state.translation_client = client
-            yield
-    finally:
-        try:
-            translation_model = app.state.translation_model
-            if translation_model is not None:
-                await run_in_threadpool(translation_model.close)
-        finally:
-            try:
-                # 服務結束時釋放已啟動的音檔子程序。
-                if state.file_model is not None:
-                    await run_in_threadpool(state.file_model.close)
-            finally:
-                await run_in_threadpool(state.model.close)
+        app.state.translation_client = await resources.enter_async_context(
+            httpx.AsyncClient(transport=transport, base_url="http://speechtrack")
+        )
+        state.scheduler.start()
+        resources.push_async_callback(state.scheduler.close)
+        yield
+
 
 
 @asynccontextmanager
@@ -603,7 +873,6 @@ def health(request: Request):
 
 class TranslationTargetRequest(BaseModel):
     """接收自動翻譯使用的目標語言。"""
-
     target_lang: str
 
 
@@ -622,7 +891,6 @@ async def set_translate_target_language(
 
 class TranslationRequest(BaseModel):
     """接收要翻譯的原文和目標語言代碼。"""
-
     text: str
     target_lang: str
 
@@ -654,52 +922,8 @@ async def translate_text(payload: TranslationRequest, request: Request) -> dict[
     return {"translation": translation}
 
 
-def recording_settings(app: FastAPI) -> dict:
-    """提供模型清單、目前的翻譯語言和 PCM 封包規格。"""
-    return {
-        **app.state.asr.settings(),
-        "target_lang": app.state.translate_target_language,
-        "config": {
-            "sampleRate": SAMPLE_RATE,
-            "frameSamples": FRAME_SAMPLES,
-            "models": MODEL_NAMES,
-        },
-    }
-
-
-@app.get("/v1/audio_transcribe/config")
-async def get_recording_settings(request: Request):
-    """頁面載入時透過 HTTP 讀取錄音設定。"""
-    return recording_settings(request.app)
-
-
-class ModelSelection(BaseModel):
-    """指定待機時要載入的轉錄模型。"""
-
-    model: str
-
-
-@app.post("/v1/audio_transcribe/model")
-async def select_model(payload: ModelSelection, request: Request):
-    """先切換模型，再回覆目前可用的錄音設定。"""
-    state: ModelState = request.app.state.asr
-    if payload.model not in MODEL_NAMES:
-        raise HTTPException(status_code=422, detail="未知的轉錄模型。")
-
-    async with state.lock:
-        if state.recording:
-            raise HTTPException(status_code=409, detail="請先停止錄音再切換模型。")
-        try:
-            await state.select(payload.model)
-        except ModelWorkerError as error:
-            logger.exception("無法載入選擇的模型")
-            raise HTTPException(status_code=503, detail="模型載入失敗。") from error
-        return recording_settings(request.app)
-
-
 class FileTranscribeRequest(BaseModel):
     """接收檔案轉錄的工作編號與音檔路徑。"""
-
     job_id: str
     file_path: str
 
@@ -817,7 +1041,7 @@ async def send_translation(
     await websocket.send_json(message)
 
 
-async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording: Recording) -> None:
+async def prepare_asr_tasks(websocket: WebSocket, model: ModelState, recording: Recording) -> None:
     """以既有的 VAD 和音訊長度規則更新暫定與定稿結果。"""
     state = websocket.app.state
     pcm = bytearray()
@@ -841,7 +1065,7 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
             # if frame_db < -32:
             #     silence_chunk += 1
             # else:
-            probability = await run_in_threadpool(model.call, "score", frame)
+            probability = await state.vad.score(str(id(websocket)), frame)
             if probability is not None:
                 silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
             pcm.extend(frame)
@@ -859,29 +1083,36 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
             if new_audio_bytes > 0 and (
                 new_audio_bytes >= UPDATE_BYTES or (final and len(pcm) > SILENCE_BYTES)
             ):
-                last_text = await run_in_threadpool(model.call, "recognize", bytes(pcm))
+                # last_text = await run_in_threadpool(model.call, "recognize", bytes(pcm))
+                state.scheduler.submit(ASRTask(
+                    stream_id=str(id(websocket)),
+                    segment_id=segment_id,
+                    revision=revision,
+                    pcm=bytes(pcm),
+                    final=final,
+                ))
                 last_size = len(pcm)
             if recording.disconnected:
                 return
 
             revision += 1
             # print(f"Transcribe Text: {converter.convert(last_text)}")
-            if last_text != "" and detect(last_text)=="zh-cn":
-                output_text = converter.convert(last_text)
-            else:
-                output_text = last_text
-            await websocket.send_json({
-                "type": "transcript",
-                "text": output_text,
-                "final": final,
-                "segment_id": segment_id,
-                "revision": revision,
-                "target": state.translate_target_language,
-            })
-            # 呼叫翻譯 API 前讀取服務目前的語言設定。
-            target = state.translate_target_language
-            if last_text and target and not recording.disconnected:
-                await send_translation(websocket, final, segment_id, revision, last_text, target)
+            # if last_text != "" and detect(last_text)=="zh-cn":
+            #     output_text = converter.convert(last_text)
+            # else:
+            #     output_text = last_text
+            # await websocket.send_json({
+            #     "type": "transcript",
+            #     "text": output_text,
+            #     "final": final,
+            #     "segment_id": segment_id,
+            #     "revision": revision,
+            #     "target": state.translate_target_language,
+            # })
+            # # 呼叫翻譯 API 前讀取服務目前的語言設定。
+            # target = state.translate_target_language
+            # if last_text and target and not recording.disconnected:
+            #     await send_translation(websocket, final, segment_id, revision, last_text, target)
 
             if final:
                 pcm.clear()
@@ -892,25 +1123,85 @@ async def send_transcripts(websocket: WebSocket, model: ModelProcess, recording:
         if stopping:
             return
 
+async def send_results(websocket: WebSocket, result_queue: asyncio.Queue) -> None:
+    """每個 Client 只有一個結果發送者，保留原本 JSON 格式。"""
+    state = websocket.app.state
+    while True:
+        result = await result_queue.get()
+        if result is None:
+            return
+        if isinstance(result, Exception):
+            raise result
 
-async def stream_recording(websocket: WebSocket, model: ModelProcess, recording: Recording) -> None:
-    """收音與辨識並行，等最後一筆結果送出後清理錄音。"""
-    async with asr_recording(model):
-        # await websocket.send_json({"type": "started"})
-        receiver = asyncio.create_task(receive_audio(websocket, recording))
-        transcriber = asyncio.create_task(send_transcripts(websocket, model, recording))
-        try:
-            finished, _ = await asyncio.wait(
-                (receiver, transcriber), return_when=asyncio.FIRST_COMPLETED
+        task = result.task
+        text = result.text
+        output_text = text
+        if text:
+            try:
+                if detect(text) == "zh-cn":
+                    output_text = converter.convert(text)
+            except Exception:
+                logger.warning("語言偵測失敗", exc_info=True)
+
+        target = state.translate_target_language
+        print(f"websocket.id:{id(websocket)}    Output Text: {output_text}")
+        await websocket.send_json({
+            "type": "transcript",
+            "text": output_text,
+            "final": task.final,
+            "segment_id": task.segment_id,
+            "revision": task.revision,
+            "target": target,
+        })
+        if text and target:
+            await send_translation(
+                websocket, task.final, task.segment_id, task.revision, text, target
             )
-            for task in finished:
+
+
+async def stream_recording(websocket: WebSocket, state: ModelState, recording: Recording, result_queue: asyncio.Queue, stream_id: str) -> None:
+    """收音與辨識並行，等最後一筆結果送出後清理錄音。"""
+    # async with asr_recording(model):
+    #     # await websocket.send_json({"type": "started"})
+    #     receiver = asyncio.create_task(receive_audio(websocket, recording))
+    #     transcriber = asyncio.create_task(send_transcripts(websocket, model, recording))
+    #     try:
+    #         finished, _ = await asyncio.wait(
+    #             (receiver, transcriber), return_when=asyncio.FIRST_COMPLETED
+    #         )
+    #         for task in finished:
+    #             task.result()
+    #     finally:
+    #         receiver.cancel()
+    #         if not transcriber.done():
+    #             # 等已開始的推論結束，再讓共用子程序釋放這場錄音。
+    #             recording.discard_audio()
+    #         await asyncio.gather(receiver, transcriber, return_exceptions=True)
+    tasks = set()
+    try:
+        await state.vad.start(stream_id)
+        receiver = asyncio.create_task(receive_audio(websocket, recording))
+        tasks.add(receiver)
+        producer = asyncio.create_task(prepare_asr_tasks(websocket, state, recording))
+        tasks.add(producer)
+        sender = asyncio.create_task(send_results(websocket, result_queue))
+        tasks.add(sender)
+
+        pending = tasks.copy()
+        while pending:
+            done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+            for task in done:
                 task.result()
-        finally:
-            receiver.cancel()
-            if not transcriber.done():
-                # 等已開始的推論結束，再讓共用子程序釋放這場錄音。
-                recording.discard_audio()
-            await asyncio.gather(receiver, transcriber, return_exceptions=True)
+            # producer 正常結束不代表 ASR 已完成；等待 sender。
+            if sender in done:  # sender的function有call return結束才會觸發
+                return
+    finally:
+        state.scheduler.unregister(stream_id)
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        await state.vad.stop(stream_id)
 
 
 async def close_with_error(websocket: WebSocket, message: str, code: int, **details) -> None:
@@ -926,7 +1217,7 @@ async def audio_transcribe(websocket: WebSocket):
     """每條 WebSocket 處理一次錄音並使用已載入的模型。"""
     await websocket.accept()
     state: ModelState = websocket.app.state.asr
-    stream_id = str(uuid4())
+    stream_id = str(id(websocket))
     recording = Recording()
     try:
 
@@ -937,6 +1228,10 @@ async def audio_transcribe(websocket: WebSocket):
 
         # 最後一段的原文與譯文已送出，再通知前端並關閉連線。
         # await websocket.send_json({"type": "stopped"})
+        try:
+            await stream_recording(websocket, state, recording, result_queue)
+        finally:
+            state.recording = False
 
     except WebSocketDisconnect as exc:
         # pass
@@ -958,19 +1253,6 @@ async def audio_transcribe(websocket: WebSocket):
         # print("STT WS closed")
         logger.info(f"STT WS closed")
 
-
-# @app.get("/app.js", include_in_schema=False)
-# def frontend_script():
-#     """共用既有網頁，並提供 SpeechTrack 的錄音與連線邏輯。"""
-#     return FileResponse(
-#         FRONTEND_DIR / "speechtrack.js",
-#         media_type="text/javascript",
-#         headers={"Cache-Control": "no-store"},
-#     )
-#
-#
-# # API 與新版腳本先配對，其他前端資源由原有目錄提供。
-# app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
 
 
 if __name__ == "__main__":
