@@ -25,7 +25,7 @@ from pydantic import BaseModel
 import opencc
 import time
 import numpy as np
-from langdetect import detect
+from langdetect import detect, DetectorFactory
 # from model_worker import (
 #     run_model_process,
 #     asr_commands,
@@ -42,7 +42,7 @@ print(ENV_PATH)
 dotenv.load_dotenv(dotenv_path=ENV_PATH)
 
 
-
+DetectorFactory.seed = 0
 converter = opencc.OpenCC('s2t.json')
 
 
@@ -60,8 +60,8 @@ MAX_PENDING_FINALS = 16
 MAX_PENDING_RESULTS = 32
 REALTIME_ASR_TIMEOUT = 30.0
 
-PROJECT_DIR = Path(__file__).resolve().parent
-# PROJECT_DIR = Path(sys.executable).parent
+# PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(sys.executable).parent
 # print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
@@ -72,45 +72,99 @@ DEFAULT_ASR_MODEL = "cohere-transcribe-2-nano-q8_0"
 MODEL_NAMES = (DEFAULT_ASR_MODEL,)
 VAD_MODEL_NAME = "ggml-silero-v5.1.2.bin"
 # 翻譯選單的語言代碼對應到 Hy-MT2 提示詞中的語言名稱。
+# LANGUAGE_RELATION = {
+#     "zh-Hans": "Chinese",
+#     "en": "English",
+#     "fr": "French",
+#     "pt": "Portuguese",
+#     "es": "Spanish",
+#     "ja": "Japanese",
+#     "tr": "Turkish",
+#     "ru": "Russian",
+#     "ar": "Arabic",
+#     "ko": "Korean",
+#     "th": "Thai",
+#     "it": "Italian",
+#     "de": "German",
+#     "vi": "Vietnamese",
+#     "ms": "Malay",
+#     "id": "Indonesian",
+#     "tl": "Filipino",
+#     "hi": "Hindi",
+#     "zh-Hant": "Traditional Chinese",
+#     "pl": "Polish",
+#     "cs": "Czech",
+#     "nl": "Dutch",
+#     "km": "Khmer",
+#     "my": "Burmese",
+#     "fa": "Persian",
+#     "gu": "Gujarati",
+#     "ur": "Urdu",
+#     "te": "Telugu",
+#     "mr": "Marathi",
+#     "he": "Hebrew",
+#     "bn": "Bengali",
+#     "ta": "Tamil",
+#     "uk": "Ukrainian",
+#     "bo": "Tibetan",
+#     "kk": "Kazakh",
+#     "mn": "Mongolian",
+#     "ug": "Uyghur",
+#     "yue": "Cantonese",
+# }
 LANGUAGE_RELATION = {
-    "zh-Hans": "Chinese",
-    "en": "English",
-    "fr": "French",
-    "pt": "Portuguese",
-    "es": "Spanish",
-    "ja": "Japanese",
-    "tr": "Turkish",
-    "ru": "Russian",
     "ar": "Arabic",
-    "ko": "Korean",
-    "th": "Thai",
-    "it": "Italian",
-    "de": "German",
-    "vi": "Vietnamese",
-    "ms": "Malay",
-    "id": "Indonesian",
-    "tl": "Filipino",
-    "hi": "Hindi",
-    "zh-Hant": "Traditional Chinese",
-    "pl": "Polish",
-    "cs": "Czech",
-    "nl": "Dutch",
-    "km": "Khmer",
-    "my": "Burmese",
-    "fa": "Persian",
-    "gu": "Gujarati",
-    "ur": "Urdu",
-    "te": "Telugu",
-    "mr": "Marathi",
-    "he": "Hebrew",
+    "az": "Azerbaijani",
+    "be": "Belarusian",
+    "bg": "Bulgarian",
     "bn": "Bengali",
-    "ta": "Tamil",
-    "uk": "Ukrainian",
-    "bo": "Tibetan",
+    "ca": "Catalan",
+    "ceb": "Cebuano",
+    "de": "German",
+    "en": "English",
+    "es": "Spanish",
+    "et": "Estonian",
+    "eu": "Basque",
+    "fa": "Persian",
+    "fr": "French",
+    "gu": "Gujarati",
+    "he": "Hebrew",
+    "hi": "Hindi",
+    "hr": "Croatian",
+    "hu": "Hungarian",
+    "hy": "Armenian",
+    "id": "Indonesian",
+    "it": "Italian",
+    "ja": "Japanese",
+    "jv": "Javanese",
+    "ka": "Georgian",
     "kk": "Kazakh",
-    "mn": "Mongolian",
-    "ug": "Uyghur",
-    "yue": "Cantonese",
+    "km": "Khmer",
+    "ko": "Korean",
+    "lt": "Lithuanian",
+    "lv": "Latvian",
+    "ml": "Malayalam",
+    "mr": "Marathi",
+    "ms": "Malay",
+    "my": "Burmese",
+    "ne": "Nepali",
+    "nl": "Dutch",
+    "pa": "Panjabi",
+    "pl": "Polish",
+    "ru": "Russian",
+    "sk": "Slovak",
+    "sl": "Slovenian",
+    "sr": "Serbian",
+    "sw": "Swahili",
+    "ta": "Tamil",
+    "te": "Telugu",
+    "th": "Thai",
+    "tl": "Tagalog",
+    "ur": "Urdu",
+    "uz": "Uzbek",
+    "vi": "Vietnamese",
+    "zh-Hant": "Traditional Chinese",
+    "zh-Hans": "Chinese",
 }
 TRANSLATION_TARGETS = tuple(LANGUAGE_RELATION.keys())
 logger = logging.getLogger("uvicorn.error")
@@ -706,6 +760,10 @@ def asr_commands(name: str, file_only: bool = False):
             # logger.info("File Transcribe Cost Time: ", time.time() - start_time)
             return segments
 
+        def warmup():
+            dummy_audio = np.zeros(16000, dtype=np.float32)
+            segments = session.transcribe(dummy_audio, sample_rate=SAMPLE_RATE)
+
         # 音檔子程序只接收音檔辨識指令。
         if file_only:
             yield {"recognize_file": recognize_file}
@@ -716,6 +774,7 @@ def asr_commands(name: str, file_only: bool = False):
             "stop": stop,
             "score": score,
             "recognize": recognize,
+            "warmup": warmup,
         }
 
 
@@ -855,8 +914,8 @@ async def lifespan(app: FastAPI):
         asr = await run_in_threadpool(
             ModelProcess, "SpeechTrack-ASR", asr_commands, DEFAULT_ASR_MODEL
         )
-        state = None
 
+        state = None
         async def close_current_asr():
             await run_in_threadpool((state.model if state is not None else asr).close)
 
@@ -864,6 +923,7 @@ async def lifespan(app: FastAPI):
         state = ModelState(asr, DEFAULT_ASR_MODEL)
         app.state.asr = state
         resources.push_async_callback(state.vad.close)
+        await run_in_threadpool(app.state.asr.model.call, "warmup")
 
         async def close_file_model():
             if state.file_model is not None:

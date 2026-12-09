@@ -183,8 +183,8 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 
 $projectPath = $PSScriptRoot
-$appName = 'SpeechTrack'
-$entryScript = Join-Path $projectPath 'SpeechTrack_test_CrispASR_latest_only.py'
+$appName = 'SpeechTrackEdge'
+$entryScript = Join-Path $projectPath 'SpeechTrack_test_CrispASR_latest_only_cohere_v2.py'
 $resourceFolders = @('models', 'frontend')
 $pythonExe = Join-Path $projectPath 'SpeechTrack_Local.venv\Scripts\python.exe'
 

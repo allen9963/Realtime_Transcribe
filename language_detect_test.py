@@ -19,7 +19,7 @@ import time
 #     .with_low_accuracy_mode()
 #     .build()
 # )
-# DetectorFactory.seed = 0
+DetectorFactory.seed = 0
 start = time.time()
 print(detect("这是一段简体中文测试文本。"))  # 'zh-cn'
 # print(detector.detect_language_of("这是一段简体中文测试文本"))  # Language.FRENCH
