@@ -66,8 +66,8 @@ PROJECT_DIR = Path(__file__).resolve().parent
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 # 使用已驗證可由 CrispASR 開啟的 Qwen3-ASR 與 Silero 權重。
-DEFAULT_ASR_MODEL = "qwen3-asr-0.6b-q4_k"
-# DEFAULT_ASR_MODEL = "rumble-2-flash-q4_k"
+# DEFAULT_ASR_MODEL = "qwen3-asr-0.6b-q4_k"
+DEFAULT_ASR_MODEL = "funasr-mlt-nano-2512-q8_0"
 MODEL_NAMES = (DEFAULT_ASR_MODEL,)
 VAD_MODEL_NAME = "ggml-silero-v5.1.2.bin"
 # 翻譯選單的語言代碼對應到 Hy-MT2 提示詞中的語言名稱。

@@ -79,7 +79,7 @@ start = time.time()
 # s = Session("./models/qwen3-asr-0.6b-q4_k.gguf")
 library_path = _find_lib()
 s = Session(
-    "./models/rumble-2-flash-q4_k.gguf",
+    "./models/funasr-mlt-nano-2512-q4_k.gguf",
     # "./models/qwen3-asr-0.6b-q4_k.gguf",
     # backend="qwen3",
     # n_threads=4,
