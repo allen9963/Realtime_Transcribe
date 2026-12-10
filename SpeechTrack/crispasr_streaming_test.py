@@ -2,7 +2,7 @@
 # import time
 # import os
 # # MODEL_PATH = "models/qwen3-asr-0.6b-q4_k.gguf"
-# MODEL_PATH = "models/funasr-mlt-nano-2512-q8_0.gguf"
+# MODEL_PATH = "models/qwen3-asr-0.6b-q4_k.gguf"
 # AUDIO_PATH = "audio/20260408140049_20m_3.wav"
 #
 # FEED_MS = 32
@@ -36,7 +36,7 @@
 #         for offset in range(0, 160000, chunk_size):
 #
 #             chunk = audio.samples[offset:offset + chunk_size]
-#             print(f"{offset // audio.sample_rate} ~ {(offset + chunk_size) // audio.sample_rate}")
+#             # print(f"{offset // audio.sample_rate} ~ {(offset + chunk_size) // audio.sample_rate}")
 #             # print("Now processed audio length:")
 #
 #             status = stream.feed(chunk)
@@ -165,93 +165,96 @@
 #         print(confirmed_text)
 
 
-# from crispasr import Session, load_audio
-# import time
-# import os
-# from crispasr._binding import _find_lib
-#
-# os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
-#
-# audio = load_audio("audio/output.wav")
-# # library_path = _find_lib()
-# file_only = False
-# with Session("models/cohere-transcribe-2-nano-q5_0.gguf",
-#                 # lib_path=library_path,
-#                 use_gpu=not file_only,
-#              ) as session:
-#     for offset in range(0, len(audio.samples), 16000):
-#         start = time.time()
-#         chunk = audio.samples[0:offset + 16000]
-#         segments = session.transcribe(
-#             chunk,
-#             sample_rate=audio.sample_rate,
-#         )
-#
-#         for segment in segments:
-#             print(segment.text)
-#         print(f"[{len(chunk) // 16000}] Cost Time: {time.time() - start}")
-
-from crispasr import Session, load_audio, vad_slices
+from crispasr import Session, load_audio
 import time
 import os
 from crispasr._binding import _find_lib
 
 os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
-os.environ["CRISPASR_COHERE_V2_TIMESTAMPSS"] = "ctc"
-# audio = load_audio("audio/output.wav")
-audio = load_audio("audio/20260408140049_20m_3.wav")
-library_path = _find_lib()
-file_only = True
-with Session("models/cohere-transcribe-2-nano-q8_0.gguf",
+
+audio = load_audio("audio/output.wav")
+# library_path = _find_lib()
+file_only = False
+with Session("models/cohere-transcribe-2-q4_k.gguf",
                 # lib_path=library_path,
                 use_gpu=not file_only,
              ) as session:
-    # for offset in range(0, len(audio.samples), 16000):
-    #     start = time.time()
-    #     chunk = audio.samples[0:offset + 16000]
-    #     segments = session.transcribe(
-    #         chunk,
-    #         sample_rate=audio.sample_rate,
-    #     )
-    #
-    #     for segment in segments:
-    #         print(segment.text)
-    #     print(f"[{len(chunk) // 16000}] Cost Time: {time.time() - start}")
-    spans = vad_slices(
-        audio.samples,
-        "models\\ggml-silero-v5.1.2.bin",
-        sample_rate=audio.sample_rate,
-        threshold=0.5,
-        min_speech_ms=250,
-        min_silence_ms=1500,
-        speech_pad_ms=200,
-        # max_chunk_duration_s=30.0,
-        n_threads=1,
-        lib_path=library_path,
-    )
+    session.set_transcript_mode("clean")
+    session.set_word_timestamps(False)
+    for offset in range(0, len(audio.samples), 16000):
+        start = time.time()
+        chunk = audio.samples[0:offset + 16000]
 
-    vad_segments = []
-    segment_text = ""
-    for span in spans:
-        # CrispASR VAD 使用秒數，轉回取樣位置後裁切原始音訊。
-        start_sample = max(0, round(span.start * audio.sample_rate))
-        end_sample = min(audio.samples.size, round(span.end * audio.sample_rate))
-        if start_sample < end_sample:
-            segs = session.transcribe(audio.samples[start_sample:end_sample])
-            vad_segments.append({
-                "start": round(start_sample / audio.sample_rate, 3),
-                "end": round(end_sample / audio.sample_rate, 3),
-                "text": session.transcribe(audio.samples[start_sample:end_sample]),
-            })
-            for t in segs:
-                segment_text += t.text
-    # segments = session.transcribe_vad(audio.samples)
+        segments = session.transcribe(
+            chunk,
+            sample_rate=audio.sample_rate,
+        )
 
-    # print(vad_segments)
-    for seg in vad_segments:
-        print(seg)
+        for segment in segments:
+            print(segment.text)
+        print(f"[{len(chunk) // 16000}] Cost Time: {time.time() - start}")
 
-    segments = session.transcribe(audio.samples)
-    for segment in segments:
-        print(segment.text, [(w.text, w.start, w.end) for w in segment.words])
-    print(f"VAD: {segment_text}")
+# from crispasr import Session, load_audio, vad_slices
+# import time
+# import os
+# from crispasr._binding import _find_lib
+#
+# os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
+# os.environ["CRISPASR_COHERE_V2_TIMESTAMPSS"] = "ctc"
+# # audio = load_audio("audio/output.wav")
+# audio = load_audio("audio/20260408140049_20m_3.wav")
+# library_path = _find_lib()
+# file_only = True
+# with Session("models/cohere-transcribe-2-nano-q8_0.gguf",
+#                 # lib_path=library_path,
+#                 use_gpu=not file_only,
+#              ) as session:
+#     # for offset in range(0, len(audio.samples), 16000):
+#     #     start = time.time()
+#     #     chunk = audio.samples[0:offset + 16000]
+#     #     segments = session.transcribe(
+#     #         chunk,
+#     #         sample_rate=audio.sample_rate,
+#     #     )
+#     #
+#     #     for segment in segments:
+#     #         print(segment.text)
+#     #     print(f"[{len(chunk) // 16000}] Cost Time: {time.time() - start}")
+#     spans = vad_slices(
+#         audio.samples,
+#         "models\\ggml-silero-v5.1.2.bin",
+#         sample_rate=audio.sample_rate,
+#         threshold=0.5,
+#         min_speech_ms=250,
+#         min_silence_ms=1500,
+#         speech_pad_ms=200,
+#         # max_chunk_duration_s=30.0,
+#         n_threads=1,
+#         lib_path=library_path,
+#     )
+#
+#     vad_segments = []
+#     segment_text = ""
+#     for span in spans:
+#         # CrispASR VAD 使用秒數，轉回取樣位置後裁切原始音訊。
+#         start_sample = max(0, round(span.start * audio.sample_rate))
+#         end_sample = min(audio.samples.size, round(span.end * audio.sample_rate))
+#         if start_sample < end_sample:
+#             segs = session.transcribe(audio.samples[start_sample:end_sample])
+#             vad_segments.append({
+#                 "start": round(start_sample / audio.sample_rate, 3),
+#                 "end": round(end_sample / audio.sample_rate, 3),
+#                 "text": session.transcribe(audio.samples[start_sample:end_sample]),
+#             })
+#             for t in segs:
+#                 segment_text += t.text
+#     # segments = session.transcribe_vad(audio.samples)
+#
+#     # print(vad_segments)
+#     for seg in vad_segments:
+#         print(seg)
+#
+#     segments = session.transcribe(audio.samples)
+#     for segment in segments:
+#         print(segment.text, [(w.text, w.start, w.end) for w in segment.words])
+#     print(f"VAD: {segment_text}")

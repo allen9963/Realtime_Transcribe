@@ -43,15 +43,15 @@ dotenv.load_dotenv(dotenv_path=ENV_PATH)
 
 
 DetectorFactory.seed = 0
-converter = opencc.OpenCC('s2t.json')
+converter = opencc.OpenCC("s2twp.json")
 
 
 # 每個音訊封包是 32 ms 的 16 kHz 單聲道 PCM16LE。
 SAMPLE_RATE = 16_000
 FRAME_SAMPLES = SAMPLE_RATE * 32 // 1000
 FRAME_BYTES = FRAME_SAMPLES * 2
-UPDATE_BYTES = FRAME_BYTES * 48#32
-SEGMENT_BYTES = FRAME_BYTES * 256#320
+UPDATE_BYTES = FRAME_BYTES * 56#32
+SEGMENT_BYTES = FRAME_BYTES * 320#256#320
 SILENCE_CHUNK = 16
 SILENCE_BYTES = SILENCE_CHUNK * FRAME_BYTES
 MAX_AUDIO_FRAMES = 2048
@@ -59,6 +59,7 @@ MAX_REALTIME_CLIENTS = 4
 MAX_PENDING_FINALS = 16
 MAX_PENDING_RESULTS = 32
 REALTIME_ASR_TIMEOUT = 30.0
+IDLE_TIMEOUT_SECONDS = 3
 
 # PROJECT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = Path(sys.executable).parent
@@ -68,7 +69,8 @@ FRONTEND_DIR = PROJECT_DIR / "frontend"
 # 使用已驗證可由 CrispASR 開啟的 Qwen3-ASR 與 Silero 權重。
 # DEFAULT_ASR_MODEL = "qwen3-asr-0.6b-q4_k"
 # DEFAULT_ASR_MODEL = "funasr-mlt-nano-2512-q8_0"
-DEFAULT_ASR_MODEL = "cohere-transcribe-2-nano-q8_0"
+# DEFAULT_ASR_MODEL = "cohere-transcribe-2-nano-q8_0"
+DEFAULT_ASR_MODEL = "cohere-transcribe-2-q4_k"
 MODEL_NAMES = (DEFAULT_ASR_MODEL,)
 VAD_MODEL_NAME = "ggml-silero-v5.1.2.bin"
 # 翻譯選單的語言代碼對應到 Hy-MT2 提示詞中的語言名稱。
@@ -418,9 +420,9 @@ class ASRScheduler:
                         timeout=REALTIME_ASR_TIMEOUT,
                     )
                 logger.info(
-                    "ASR stream=%s segment=%s revision=%s final=%s wait=%.3fs cost=%.3fs",
+                    "ASR stream=%s segment=%s revision=%s final=%s wait=%.3fs cost=%.3fs data_len=%.3fs",
                     task.stream_id[:8], task.segment_id, task.revision, task.final,
-                    start_time - task.created_at, time.monotonic() - start_time,
+                    start_time - task.created_at, time.monotonic() - start_time, len(task.pcm) / 32000,
                 )
                 if self.streams.get(task.stream_id) is jobs:
                     self.deliver(jobs, ASRResult(task, text))
@@ -665,6 +667,8 @@ def asr_commands(name: str, file_only: bool = False):
                 n_gpu_layers=0 if file_only else None,
             )
         )
+        session.set_transcript_mode("clean")
+        session.set_word_timestamps(False)
         vad_score = None
 
         def stop():
@@ -1127,7 +1131,12 @@ def read_control(message: dict) -> dict:
 
 async def receive_message(websocket: WebSocket) -> dict:
     """將斷線交給錄音流程統一清理。"""
-    message = await websocket.receive()
+    # message = await websocket.receive()
+    message = await asyncio.wait_for(
+        websocket.receive(),
+        timeout=IDLE_TIMEOUT_SECONDS,
+    )
+    # print(f"message is : {message}")
     if message["type"] == "websocket.disconnect":
         raise WebSocketDisconnect(message.get("code", 1000))
     return message
@@ -1135,25 +1144,48 @@ async def receive_message(websocket: WebSocket) -> dict:
 
 async def receive_audio(websocket: WebSocket, recording: Recording) -> None:
     """收取 PCM；收到 JSON stop 後保留連線等待 Final。"""
-    while True:
-        message = await receive_message(websocket)
-        frame = message.get("bytes")
-        if frame is not None:
-            if recording.stopping:
-                raise ValueError("錄音已停止接收音訊。")
-            if len(frame) != FRAME_BYTES:
-                raise ValueError(f"每包 PCM 必須是 {FRAME_BYTES} bytes。")
-            if recording.frames.qsize() >= MAX_AUDIO_FRAMES:
-                raise asyncio.QueueFull
-            recording.frames.put_nowait(frame)
-            continue
+    # while True:
+    #     message = await receive_message(websocket)
+    #     frame = message.get("bytes")
+    #     if frame is not None:
+    #         if recording.stopping:
+    #             raise ValueError("錄音已停止接收音訊。")
+    #         if len(frame) != FRAME_BYTES:
+    #             raise ValueError(f"每包 PCM 必須是 {FRAME_BYTES} bytes。")
+    #         if recording.frames.qsize() >= MAX_AUDIO_FRAMES:
+    #             raise asyncio.QueueFull
+    #         recording.frames.put_nowait(frame)
+    #         continue
+    #
+    #     control = read_control(message)
+    #     if control.get("type") != "stop":
+    #         raise ValueError("目前無法執行這個指令。")
+    #     if not recording.stopping:
+    #         recording.stopping = True
+    #         recording.frames.put_nowait(None)
+    try:
+        while True:
+            message = await receive_message(websocket)
+            frame = message.get("bytes")
+            if frame is not None:
+                if recording.stopping:
+                    raise ValueError("錄音已停止接收音訊。")
+                if len(frame) != FRAME_BYTES:
+                    raise ValueError(f"每包 PCM 必須是 {FRAME_BYTES} bytes。")
+                if recording.frames.qsize() >= MAX_AUDIO_FRAMES:
+                    raise asyncio.QueueFull
+                recording.frames.put_nowait(frame)
+                continue
 
-        control = read_control(message)
-        if control.get("type") != "stop":
-            raise ValueError("目前無法執行這個指令。")
-        if not recording.stopping:
-            recording.stopping = True
-            recording.frames.put_nowait(None)
+            control = read_control(message)
+            if control.get("type") != "stop":
+                raise ValueError("目前無法執行這個指令。")
+            if not recording.stopping:
+                recording.stopping = True
+                recording.frames.put_nowait(None)
+    except asyncio.TimeoutError:
+        recording.stopping = True
+        recording.frames.put_nowait(None)
 
 
 async def send_translation(
@@ -1232,7 +1264,7 @@ async def send_results(websocket: WebSocket, result_queue: asyncio.Queue) -> Non
         task = result.task
         text = result.text
         output_text = text
-        if text:
+        if len(text) > 0:
             try:
                 if detect(text) == "zh-cn":
                     output_text = converter.convert(text)
