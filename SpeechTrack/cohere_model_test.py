@@ -25,14 +25,18 @@ def on_progress(processed_samples, total_samples):
         percent = processed_samples / total_samples * 100
         print(f"{percent:.1f}%")
 with Session(
-    model_path="models/cohere-transcribe-2-nano-q8_0.gguf",
+    # model_path="models/cohere-transcribe-2-nano-q8_0.gguf",
+    # model_path="models/cohere-transcribe-2-q4_k.gguf",
     # model_path="models/qwen3-asr-0.6b-q4_k.gguf",
+    model_path="models/cohere-transcribe-2-q4_k.gguf",
     lib_path=library_path,
     # n_threads=4,
     use_gpu=not file_only,
     # flash_attn=True,
     n_gpu_layers=0 if file_only else None,
 ) as session:
+    session.set_transcript_mode("clean")
+    session.set_word_timestamps(False)
     print("Streaming kind:", session.stream_kind())
     start_time = time.time()
     # segments = session.transcribe(audio.samples, sample_rate=audio.sample_rate)

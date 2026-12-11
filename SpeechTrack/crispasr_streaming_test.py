@@ -1,82 +1,83 @@
-# from crispasr import Session, load_audio, set_gpu_backend
-# import time
-# import os
-# # MODEL_PATH = "models/qwen3-asr-0.6b-q4_k.gguf"
+from crispasr import Session, load_audio, set_gpu_backend
+import time
+import os
 # MODEL_PATH = "models/qwen3-asr-0.6b-q4_k.gguf"
-# AUDIO_PATH = "audio/20260408140049_20m_3.wav"
-#
-# FEED_MS = 32
-#
-# # 串流入口需要 16 kHz 單聲道 PCM。load_audio() 預設即為此格式。
-# audio = load_audio(AUDIO_PATH)
-# chunk_size = audio.sample_rate * FEED_MS // 1000
-#
-# # 範例使用 Vulkan wheel，開啟模型前先設定 GPU 偏好。
-# set_gpu_backend("vulkan")
-# os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
-#
-# with Session(
-#     MODEL_PATH,
-#     n_threads=4,
-#     use_gpu=True,
-# ) as session:
-#
-#     print("Streaming kind:", session.stream_kind())
-#
-#     # 實際開啟串流。原生程式庫不支援時會拋出 RuntimeError。
-#     with session.stream_open(
-#         step_ms=1000,
-#         length_ms=5000,
-#         keep_ms=200,
-#     ) as stream:
-#
-#         # 只顯示更新過的暫時結果。
-#         last_counter = -1
-#         start = time.time()
-#         for offset in range(0, 160000, chunk_size):
-#
-#             chunk = audio.samples[offset:offset + chunk_size]
-#             # print(f"{offset // audio.sample_rate} ~ {(offset + chunk_size) // audio.sample_rate}")
-#             # print("Now processed audio length:")
-#
-#             status = stream.feed(chunk)
-#             # print(f"status: {status}")
-#             if status == 1:
-#
-#                 result = stream.get_text()
-#                 print(f"Result: {result}")
-#                 if result["counter"] != last_counter:
-#                     print("Partial:", result["text"])
-#                     last_counter = result["counter"]
-#                 print(f"Cost Time: {time.time() - start}")
-#                 print("===================================")
-#                 start = time.time()
-#         # 音訊餵完後，處理緩衝區內剩餘的資料。
-#         stream.flush()
-#
-#         result = stream.get_text()
-#         print("Flushed:", result["text"])
-#         # for offset in range(0, 160000, chunk_size):
-#         #
-#         #     chunk = audio.samples[offset:offset + chunk_size]
-#         #     print(f"{offset // audio.sample_rate} ~ {(offset + chunk_size) // audio.sample_rate}")
-#         #     # print("Now processed audio length:")
-#         #     start = time.time()
-#         #     status = stream.feed(chunk)
-#         #     print(f"status: {status}")
-#         #     if status == 1:
-#         #
-#         #         result = stream.get_text()
-#         #         print(f"Result: {result}")
-#         #         if result["counter"] != last_counter:
-#         #             print("Partial:", result["text"])
-#         #             last_counter = result["counter"]
-#         #         print(f"Cost Time: {time.time() - start}")
-#         #         print("===================================")
-#         # stream.flush()
-#         #
-#         # result = stream.get_text()
-#         # print("Flushed:", result["text"])
+MODEL_PATH = "models/cohere-transcribe-2-q4_k.gguf"
+# MODEL_PATH = "models/cohere-transcribe-2-q4_k.gguf",
+AUDIO_PATH = "audio/20260408140049_20m_3.wav"
+
+FEED_MS = 32
+
+# 串流入口需要 16 kHz 單聲道 PCM。load_audio() 預設即為此格式。
+audio = load_audio(AUDIO_PATH)
+chunk_size = audio.sample_rate * FEED_MS // 1000
+
+# 範例使用 Vulkan wheel，開啟模型前先設定 GPU 偏好。
+set_gpu_backend("vulkan")
+os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
+
+with Session(
+    MODEL_PATH,
+    n_threads=4,
+    use_gpu=True,
+) as session:
+
+    print("Streaming kind:", session.stream_kind())
+
+    # 實際開啟串流。原生程式庫不支援時會拋出 RuntimeError。
+    with session.stream_open(
+        step_ms=500,
+        length_ms=5000,
+        keep_ms=200,
+    ) as stream:
+
+        # 只顯示更新過的暫時結果。
+        last_counter = -1
+        start = time.time()
+        for offset in range(0, len(audio.samples), chunk_size):
+
+            chunk = audio.samples[offset:offset + chunk_size]
+            # print(f"{offset // audio.sample_rate} ~ {(offset + chunk_size) // audio.sample_rate}")
+            # print("Now processed audio length:")
+
+            status = stream.feed(chunk)
+            # print(f"status: {status}")
+            if status == 1:
+
+                result = stream.get_text()
+                print(f"Result: {result}")
+                if result["counter"] != last_counter:
+                    print("Partial:", result["text"])
+                    last_counter = result["counter"]
+                print(f"Cost Time: {time.time() - start}")
+                print("===================================")
+                start = time.time()
+        # 音訊餵完後，處理緩衝區內剩餘的資料。
+        stream.flush()
+
+        result = stream.get_text()
+        print("Flushed:", result["text"])
+        # for offset in range(0, 160000, chunk_size):
+        #
+        #     chunk = audio.samples[offset:offset + chunk_size]
+        #     print(f"{offset // audio.sample_rate} ~ {(offset + chunk_size) // audio.sample_rate}")
+        #     # print("Now processed audio length:")
+        #     start = time.time()
+        #     status = stream.feed(chunk)
+        #     print(f"status: {status}")
+        #     if status == 1:
+        #
+        #         result = stream.get_text()
+        #         print(f"Result: {result}")
+        #         if result["counter"] != last_counter:
+        #             print("Partial:", result["text"])
+        #             last_counter = result["counter"]
+        #         print(f"Cost Time: {time.time() - start}")
+        #         print("===================================")
+        # stream.flush()
+        #
+        # result = stream.get_text()
+        # print("Flushed:", result["text"])
 
 
 # from crispasr import Session, load_audio, set_gpu_backend
@@ -165,34 +166,73 @@
 #         print(confirmed_text)
 
 
-from crispasr import Session, load_audio
-import time
-import os
-from crispasr._binding import _find_lib
+# from crispasr import Session, load_audio, detect_language_pcm
+# import time
+# import os
+# from crispasr._binding import _find_lib, LidMethod
+# import soundfile as sf
+# import time
+# import numpy as np
+# import wave
+#
+# data, samplerate = sf.read('audio/20260408140049_20m_3.wav')
+# print(type(bytearray(data)))
+# print(type(data))
+# print(type(np.frombuffer(bytearray(data), dtype=np.float64)[0]))
+# os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
+#
+# # audio = load_audio("audio/output.wav")
+# with wave.open("audio/20260408140049_20m_3.wav", "rb") as wf:
+#     # Read all frames as raw PCM bytes (excludes WAV headers)
+#     audio = wf.readframes(wf.getnframes())
+#
+#     # Optional: check metadata needed to interpret the bytes
+#     sample_rate = wf.getframerate()
+#     channels = wf.getnchannels()
+#     sample_width = wf.getsampwidth()
+#     # nframes = wf.getnframes()
+# print(len(audio))
+# print(f"sample_rate:{sample_rate}")
+# print(f"channels:{channels}")
+# print(f"sample_width:{sample_width}")
+# # print(f"nframes:{nframes}")
+# print(type(audio[0]))
+# # library_path = _find_lib()
+# file_only = False
+# with Session("models/cohere-transcribe-2-q4_k.gguf",
+#                 # lib_path=library_path,
+#                 use_gpu=not file_only,
+#              ) as session:
+#     session.set_transcript_mode("clean")
+#     session.set_word_timestamps(False)
+#     # for offset in range(0, len(audio.samples), 16000):
+#     #     start = time.time()
+#     #     start_lid = time.time()
+#     #     chunk = audio.samples[0:offset + 16000]
+#     #     print(time.time() - start_lid)
+#     #     # lid_result = detect_language_pcm(pcm=chunk, method=LidMethod.WHISPER ,model_path="models/ggml-tiny.bin")
+#     #     lid_result = session.detect_language(pcm=np.frombuffer(bytearray(data), dtype=np.float64), method=3, lid_model_path="models/ecapa-lid-107-f16.gguf")
+#     #     print(lid_result)
+#     #     print(lid_result[0])
+#     #     print(lid_result[1])
+#     for offset in range(0, len(audio), 1024):
+#         start = time.time()
+#         chunk = audio[0:offset + 1024]
+#         print(len(chunk))
+#         if len(chunk) > 32000:
+#             lid_result = session.detect_language(pcm=np.frombuffer(chunk, dtype="<i2").astype(np.float32) / 32768.0, method=0,
+#                                                  lid_model_path="models/ggml-tiny.bin")
+#             print(lid_result)
+#         print(time.time() - start)
 
-os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
-
-audio = load_audio("audio/output.wav")
-# library_path = _find_lib()
-file_only = False
-with Session("models/cohere-transcribe-2-q4_k.gguf",
-                # lib_path=library_path,
-                use_gpu=not file_only,
-             ) as session:
-    session.set_transcript_mode("clean")
-    session.set_word_timestamps(False)
-    for offset in range(0, len(audio.samples), 16000):
-        start = time.time()
-        chunk = audio.samples[0:offset + 16000]
-
-        segments = session.transcribe(
-            chunk,
-            sample_rate=audio.sample_rate,
-        )
-
-        for segment in segments:
-            print(segment.text)
-        print(f"[{len(chunk) // 16000}] Cost Time: {time.time() - start}")
+        # segments = session.transcribe(
+        #     chunk,
+        #     sample_rate=audio.sample_rate,
+        # )
+        #
+        # for segment in segments:
+        #     print(segment.text)
+        # print(f"[{len(chunk) // 16000}] Cost Time: {time.time() - start}")
 
 # from crispasr import Session, load_audio, vad_slices
 # import time

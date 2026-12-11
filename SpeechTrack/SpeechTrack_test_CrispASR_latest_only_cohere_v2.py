@@ -61,8 +61,8 @@ MAX_PENDING_RESULTS = 32
 REALTIME_ASR_TIMEOUT = 30.0
 IDLE_TIMEOUT_SECONDS = 3
 
-# PROJECT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = Path(sys.executable).parent
+PROJECT_DIR = Path(__file__).resolve().parent
+# PROJECT_DIR = Path(sys.executable).parent
 # print(type(PROJECT_DIR))
 MODEL_DIR = PROJECT_DIR / "models"
 FRONTEND_DIR = PROJECT_DIR / "frontend"
@@ -168,6 +168,8 @@ LANGUAGE_RELATION = {
     "zh-Hant": "Traditional Chinese",
     "zh-Hans": "Chinese",
 }
+
+TRANSCRIPTION_LANGUAGE = ["ar", "de", "el", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "vi", "zh" ]
 TRANSLATION_TARGETS = tuple(LANGUAGE_RELATION.keys())
 logger = logging.getLogger("uvicorn.error")
 os.environ["GGML_VK_VISIBLE_DEVICES"] = "0"
@@ -253,6 +255,7 @@ class ModelProcess:
                 self._connection.send((command, args))
                 return self._receive(timeout)
             except (EOFError, OSError) as error:
+                print("1231241515")
                 self._close()
                 raise ModelWorkerError(f"模型子程序通訊失敗：{error}") from error
 
@@ -695,6 +698,7 @@ def asr_commands(name: str, file_only: bool = False):
 
         def transcribe_samples(samples) -> str:
             """將 CrispASR 的文字片段依序合併成轉錄結果。"""
+            print("[DBG] RUN IN transcribe_samples")
             if not samples.any():
                 return ""
             segments = session.transcribe(samples, sample_rate=SAMPLE_RATE)
@@ -702,10 +706,12 @@ def asr_commands(name: str, file_only: bool = False):
 
         def recognize(pcm: bytes) -> str:
             """辨識目前即時段落累積的 PCM。"""
+            print("[DBG] RUN IN recognize")
             return transcribe_samples(pcm16_samples(pcm))
 
         def recognize_file(file_path: str) -> list[dict]:
             """用 CrispASR 做全檔 VAD，再逐段辨識並回傳原始時間戳。"""
+            print("[DBG] RUN IN recognize_file")
             start_time = time.time()
             audio, sample_rate = sf.read(file_path, dtype="float32", always_2d=True)
             samples = np.ascontiguousarray(audio.mean(axis=1), dtype=np.float32)
@@ -765,8 +771,17 @@ def asr_commands(name: str, file_only: bool = False):
             return segments
 
         def warmup():
+            print("[DBG] RUN IN warmup")
             dummy_audio = np.zeros(16000, dtype=np.float32)
             segments = session.transcribe(dummy_audio, sample_rate=SAMPLE_RATE)
+
+        def language_detect(pcm: bytes): # 12345
+            print("[DBG] RUN IN language_detect")
+            print(f"PCM Len: {len(pcm)}")
+            print(type(pcm[0]))
+            lid_result = session.detect_language(pcm=pcm16_samples(pcm), method=0,
+                                                     lid_model_path="models/ggml-tiny.bin")
+            return lid_result[0], lid_result[1]
 
         # 音檔子程序只接收音檔辨識指令。
         if file_only:
@@ -779,6 +794,7 @@ def asr_commands(name: str, file_only: bool = False):
             "score": score,
             "recognize": recognize,
             "warmup": warmup,
+            "language_detect": language_detect,
         }
 
 
@@ -1227,10 +1243,15 @@ async def prepare_asr_tasks(state: ModelState, recording: Recording, stream_id: 
             if probability is not None:
                 silence_chunk = silence_chunk + 1 if probability < 0.9 else 0
             pcm.extend(frame)
+        # 12345
+
 
         final = stopping or silence_chunk >= SILENCE_CHUNK or len(pcm) >= SEGMENT_BYTES
         new_audio_bytes = len(pcm) - last_size
         if pcm and (final or new_audio_bytes >= UPDATE_BYTES):
+            # lang, prob = await run_in_threadpool(state.model.call, "language_detect", bytes(pcm))
+            # print(f"lang: {lang}, prob: {prob}")
+            # if (lang in TRANSCRIPTION_LANGUAGE and prob > 0.6):
             revision += 1
             state.scheduler.submit(ASRTask(
                 stream_id=stream_id,
@@ -1354,8 +1375,8 @@ async def audio_transcribe(websocket: WebSocket):
         await close_with_error(websocket, str(error), 1008, model=state.name)
     except asyncio.QueueFull:
         await close_with_error(websocket, "待處理音訊或結果過多。", 1013)
-    except Exception:
-        logger.exception("音訊辨識失敗：%s", stream_id)
+    except Exception as exec:
+        logger.exception("%s, 音訊辨識失敗：%s",exec, stream_id)
         await close_with_error(websocket, "音訊辨識失敗。請確認模型後再錄音。", 1011)
     finally:
         if admitted:
